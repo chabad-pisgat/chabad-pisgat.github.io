@@ -12,7 +12,7 @@ address: רחוב יוסף נדבה 1, פסגת זאב מזרח, ירושלים
 # --- פניות בנושא פרטיות (עיון, תיקון, מחיקה) ---
 privacy_contact_name: הרב סימן קלימיאן
 privacy_contact_phone: 058-4577055
-privacy_contact_email: "[TODO] מייל לפניות פרטיות (לא חובה, אבל מומלץ)"
+privacy_contact_email: Chabadmizrach@gmail.com
 # תוך כמה ימים עונים לבקשה (החוק קובע 30 יום לבקשת עיון)
 response_days: "30"
 
@@ -30,7 +30,7 @@ terms_updated: "2026-12-07"
 # --- נגישות ---
 accessibility_coordinator: הרב סימן קלימיאן
 accessibility_phone: 058-4577055
-accessibility_email: "[TODO] מייל לפניות נגישות (לא חובה)"
+accessibility_email: Chabadmizrach@gmail.com
 accessibility_updated: "2026-12-07"
 # מגבלות נגישות ידועות באתר (ריק = אין ידועות)
 accessibility_known_issues: []

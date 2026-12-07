@@ -11,7 +11,9 @@ permalink: /llms.txt
 - כתובת: {{ s.street }}, {{ s.area }}, {{ s.city }}
 - {{ s.rabbi_name }}{% if s.rabbi_title %} ({{ s.rabbi_title }}){% endif %}: {{ s.rabbi_phone }}
 - {{ s.rebbetzin_name }}: {{ s.rebbetzin_phone }}
-{% if s.gabbaim.size > 0 %}- גבאי בית הכנסת: {% for g in s.gabbaim %}{{ g.name }}{% if g.phone != "" and g.phone %} {{ g.phone }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+{% if s.email != "" and s.email %}- מייל: {{ s.email }}
+{% endif %}{% if s.facebook != "" and s.facebook %}- פייסבוק: {{ s.facebook }}
+{% endif %}{% if s.gabbaim.size > 0 %}- גבאי בית הכנסת: {% for g in s.gabbaim %}{{ g.name }}{% if g.phone != "" and g.phone %} {{ g.phone }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
 {% endif %}
 - אתר: {{ site.url }}{{ site.baseurl }}/
 - עמודים: תפילות ושיעורים {{ site.url }}{{ site.baseurl }}/weekly/ · לאורך השנה {{ site.url }}{{ site.baseurl }}/year/ · אירועים {{ site.url }}{{ site.baseurl }}/events/ · במעגל החיים {{ site.url }}{{ site.baseurl }}/services/ · לתרומה {{ site.url }}{{ site.baseurl }}/donate/ · עלינו {{ site.url }}{{ site.baseurl }}/about/ · שאלות נפוצות {{ site.url }}{{ site.baseurl }}/faq/
