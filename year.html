@@ -4,18 +4,31 @@ title: לאורך השנה
 permalink: /year/
 description: "חגים ומועדים בבית חב\"ד פסגת זאב: ימים נוראים, פדיון כפרות, סוכה, חנוכה בכיכר, מצות, ל\"ג בעומר ושבועות."
 ---
-{% include vars.html %}
+{% include vars.html %}{%- assign zz = site.data.zmanim -%}{%- assign used = "," -%}
 <header class="page-head wrap">
 <h1 class="h2 rv"><span class="lt">לאורך</span> <b>השנה</b></h1>
 <a class="lnk rv" href="{{ '/events/' | relative_url }}">לאירועים הקרובים{{ arr }}</a>
 </header>
 <section class="inner-sec wrap" aria-label="חגים ומועדים">
 <ul class="cards cards-grid">
-{% for a in site.data.activities %}{% if a.category == "מועדים" %}<li class="card rv">
+{% for a in site.data.activities %}{% if a.category == "מועדים" %}
+{%- assign aid = "" -%}{%- assign hdate = "" -%}
+{%- if a.holiday != "" and a.holiday -%}
+{%- capture kk %},{{ a.holiday }},{% endcapture -%}{%- unless used contains kk -%}{%- assign aid = a.holiday -%}{%- assign used = used | append: a.holiday | append: "," -%}{%- endunless -%}
+{%- assign hh = nil -%}{%- for h in zz.holidays -%}{% if h.key == a.holiday and h.end >= today and hh == nil %}{% assign hh = h %}{% endif %}{%- endfor -%}
+{%- if hh -%}{%- assign m1 = hh.start | date: "%m" | plus: -1 -%}{%- assign m2 = hh.end | date: "%m" | plus: -1 -%}
+{%- capture hdate %}{{ hh.start | date: "%-d" }}{% if hh.end != hh.start %}{% if m1 == m2 %}–{{ hh.end | date: "%-d" }} ב{{ months[m1] }}{% else %} ב{{ months[m1] }} – {{ hh.end | date: "%-d" }} ב{{ months[m2] }}{% endif %}{% else %} ב{{ months[m1] }}{% endif %} {{ hh.end | date: "%Y" }}{% endcapture -%}
+{%- endif -%}
+{%- endif -%}
+<li class="card rv"{% if aid != "" %} id="{{ aid }}"{% endif %}>
 <div class="tile t{% cycle '1','2','3','4' %}{% if a.image != "" and a.image %} has-img{% endif %}" aria-hidden="true">{% if a.image != "" and a.image %}<img src="{{ a.image | relative_url }}" alt="" loading="lazy">{% endif %}<span class="tile-w">{{ a.when }}</span>{% unless a.image != "" and a.image %}<span class="tile-f">{% include flag.html %}</span>{% endunless %}<span class="notch">{{ arr }}</span></div>
 <h2>{{ a.title }}</h2>
+{% if hdate != "" %}<p class="card-date">{{ hh.name }}: {{ hdate }}</p>{% endif %}
+{% if a.intro != "" and a.intro %}<p class="card-intro"><b>בקצרה:</b> {{ a.intro }}</p>{% endif %}
 <p class="card-t">{{ a.text }}{% if a.phone %} {% if a.contact %}{{ a.contact }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone }}</a>{% endif %}</p>
 {% if a.why != "" and a.why %}<p class="card-why">{{ a.why }}</p>{% endif %}
+{% if a.link != "" and a.link %}<p class="card-link-out"><a class="lnk" href="{{ a.link }}" rel="noopener">{{ a.link_label | default: "לפרטים" }}{{ arr }}</a></p>{% endif %}
 </li>
 {% endif %}{% endfor %}</ul>
+<p class="year-more">רוצים לקרוא עוד על החגים? <a href="https://he.chabad.org/holidays/default.htm" rel="noopener">מדריכים לכל חגי השנה באתר חב"ד</a>.</p>
 </section>

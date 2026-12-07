@@ -14,9 +14,10 @@ permalink: /llms.txt
 {% if s.gabbaim.size > 0 %}- גבאי בית הכנסת: {% for g in s.gabbaim %}{{ g.name }}{% if g.phone != "" and g.phone %} {{ g.phone }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
 {% endif %}
 - אתר: {{ site.url }}{{ site.baseurl }}/
-- עמודים: תפילות ושיעורים {{ site.url }}{{ site.baseurl }}/weekly/ · לאורך השנה {{ site.url }}{{ site.baseurl }}/year/ · אירועים {{ site.url }}{{ site.baseurl }}/events/ · עלינו {{ site.url }}{{ site.baseurl }}/about/ · שאלות נפוצות {{ site.url }}{{ site.baseurl }}/faq/
+- עמודים: תפילות ושיעורים {{ site.url }}{{ site.baseurl }}/weekly/ · לאורך השנה {{ site.url }}{{ site.baseurl }}/year/ · אירועים {{ site.url }}{{ site.baseurl }}/events/ · במעגל החיים {{ site.url }}{{ site.baseurl }}/services/ · לתרומה {{ site.url }}{{ site.baseurl }}/donate/ · עלינו {{ site.url }}{{ site.baseurl }}/about/ · שאלות נפוצות {{ site.url }}{{ site.baseurl }}/faq/
 - מידע משפטי: מדיניות פרטיות {{ site.url }}{{ site.baseurl }}/privacy/ · תנאי שימוש {{ site.url }}{{ site.baseurl }}/terms/ · הצהרת נגישות {{ site.url }}{{ site.baseurl }}/accessibility/
 - עודכן: {{ site.time | date: "%Y-%m-%d" }}
+- יומן אירועים (iCal): {{ site.url }}{{ site.baseurl }}/calendar.ics
 
 ## אירועים ופעילויות קרובים
 {% assign evs = site.data.events | sort: "date" -%}
@@ -29,6 +30,12 @@ permalink: /llms.txt
 - התוועדות: מיד אחרי תפילת שחרית בשבת
 {% for p in s.shabbat_prayers %}- {{ p.name }}: {{ p.time }}{% if p.note != "" and p.note %} ({{ p.note }}){% endif %}
 {% endfor %}
+## שיעורים
+{% for c in site.data.classes %}- {{ c.title }}: {{ c.day }}{% if c.time != "" and c.time %}, {{ c.time }}{% endif %} ({{ c.audience }}). {{ c.text }}
+{% endfor %}
+## שירותים
+{% for v in site.data.services %}{% if v.active %}- {{ v.title }}: {{ v.text }}{% if v.when != "" and v.when %} מתי לפנות: {{ v.when }}{% endif %}
+{% endif %}{% endfor %}
 ## פעילות קבועה
 {% for a in site.data.activities %}- {{ a.title }}{% if a.when %} ({{ a.when }}){% endif %}: {{ a.text }}{% if a.why %} {{ a.why }}{% endif %}{% if a.phone %} טלפון: {{ a.contact }} {{ a.phone }}.{% endif %}
 {% endfor %}

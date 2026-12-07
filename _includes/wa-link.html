@@ -1,0 +1,1 @@
+{% capture _wp %}{% include wa.html p=include.p %}{% endcapture %}https://wa.me/{{ _wp | strip }}{% if include.t %}?text={{ include.t | url_encode }}{% endif %}

@@ -1,0 +1,47 @@
+---
+layout: default
+title: לתרומה
+permalink: /donate/
+description: "איך תורמים לבית חב\"ד פסגת זאב: קמחא דפסחא, עזרה לנזקקים, שפרה ופועה והקדשות."
+---
+{% include vars.html %}{% assign L = site.data.legal %}
+{%- capture org %}{% include lv.html v=L.org_name fallback="" %}{% endcapture -%}
+{%- capture oid %}{% include lv.html v=L.org_id fallback="" %}{% endcapture -%}
+<header class="page-head wrap">
+<h1 class="h2 rv"><span class="lt">לתרומה</span> <b>ולהקדשות</b></h1>
+<a class="lnk rv" href="tel:{% include tel.html p=s.rabbi_phone %}">שאלות? {{ s.rabbi_phone }}{{ arr }}</a>
+</header>
+<section class="wrap don" aria-labelledby="how-h">
+<div class="don-main">
+<h2 id="how-h" class="don-h">איך תורמים</h2>
+<ul class="don-ways">
+{% if s.donate_link != "" and s.donate_link %}<li><h3>בכרטיס אשראי</h3><p><a class="btn" href="{{ s.donate_link }}" rel="noopener">{{ s.donate_link_label | default: "לתרומה באתר מאובטח" }}{{ arr }}</a></p><p class="don-note">התשלום מתבצע באתר של חברת הסליקה, לפי מדיניות הפרטיות שלה. אנחנו לא רואים את פרטי הכרטיס.</p></li>{% endif %}
+{% if s.donate_bit != "" and s.donate_bit %}<li><h3>בביט</h3><p class="don-num" dir="ltr">{{ s.donate_bit }}</p></li>{% endif %}
+{% if s.donate_bank_account != "" and s.donate_bank_account %}<li><h3>בהעברה בנקאית</h3><p>{% if s.donate_bank_name != "" %}בנק {{ s.donate_bank_name }}{% endif %}{% if s.donate_bank_branch != "" %} · סניף {{ s.donate_bank_branch }}{% endif %} · חשבון <span dir="ltr">{{ s.donate_bank_account }}</span>{% if s.donate_bank_owner != "" %}<br>על שם {{ s.donate_bank_owner }}{% endif %}</p></li>{% endif %}
+<li><h3>ישירות מול הרב</h3><p>במזומן, בצ'ק או בכל דרך אחרת – דברו עם {{ s.rabbi_name }}: <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone }}</a>.</p><p><a class="lnk" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, אני רוצה לתרום לבית חב״ד." %}" rel="noopener">הודעה לרב בוואטסאפ{{ arr }}</a></p></li>
+</ul>
+{% if s.donate_section46 %}<p class="don-legal">התרומות מוכרות לצורכי מס לפי סעיף 46 לפקודת מס הכנסה.</p>{% endif %}
+{% if org != "" %}<p class="don-legal">{{ org }}{% if oid != "" %} · {{ L.org_type }} מספר {{ oid }}{% endif %}</p>{% endif %}
+</div>
+<div class="don-side">
+<h2 class="don-h">לאן התרומה הולכת</h2>
+<ul class="don-list">
+<li><b>קמחא דפסחא ועזרה לנזקקים</b> – סלים ועזרה למשפחות בשכונה לפני פסח ולפני החגים.</li>
+<li><b>פדיון כפרות</b> – הכסף של הכפרות עובר לצדקה לפני יום כיפור.</li>
+<li><b>שפרה ופועה</b> – עזרה ליולדות ולמשפחות אחרי לידה.</li>
+<li><b>בית הכנסת והפעילות</b> – תפילות, שיעורים, וחגים לילדים ולמשפחות.</li>
+</ul>
+<p class="don-note">רוצים שהתרומה תלך למטרה מסוימת? כתבו לרב, ונדאג לכך.</p>
+</div>
+</section>
+
+<section class="wrap don-ded" id="dedications" aria-labelledby="ded-h">
+<h2 id="ded-h" class="h2 one rv"><b>הקדשות</b> <span class="lt">ולעילוי נשמה</span></h2>
+<p class="svc-lead">אפשר להקדיש קידוש בשבת, שיעור או יום לימוד – לרפואה, להצלחה, לשמחה, או לעילוי נשמת יקיריכם. שלחו לרב הודעה, והוא יתאם איתכם את הפרטים.</p>
+<p class="svc-btns">
+<a class="lnk" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, אני רוצה להקדיש קידוש בשבת." %}" rel="noopener">הקדשת קידוש בשבת{{ arr }}</a>
+<a class="lnk" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, אני רוצה להקדיש שיעור." %}" rel="noopener">הקדשת שיעור{{ arr }}</a>
+<a class="lnk" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, אני רוצה להקדיש לימוד לעילוי נשמה." %}" rel="noopener">לעילוי נשמה{{ arr }}</a>
+</p>
+<p class="don-note">שם המקדיש או הנפטר יפורסם רק אם תבקשו זאת.</p>
+</section>

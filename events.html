@@ -7,7 +7,7 @@ description: "אירועים קרובים בבית חב\"ד פסגת זאב: מ�
 {% include vars.html %}
 <header class="page-head wrap">
 <h1 class="h2 rv"><span class="lt">אירועים</span> <b>קרובים</b></h1>
-<a class="lnk rv" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener">לקבלת עדכונים{{ arr }}</a>
+{% if s.whatsapp_group != "" and s.whatsapp_group %}<a class="lnk rv" href="{{ s.whatsapp_group }}" rel="noopener">לערוץ העדכונים בוואטסאפ{{ arr }}</a>{% else %}<a class="lnk rv" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, אשמח לקבל עדכונים על אירועים." %}" rel="noopener">לקבלת עדכונים{{ arr }}</a>{% endif %}
 </header>
 <section class="news-sec wrap" aria-label="אירועים ופעילויות">
 {% if nx %}{%- assign nd = nx.date | date: "%Y-%m-%d" -%}
@@ -21,13 +21,21 @@ description: "אירועים קרובים בבית חב\"ד פסגת זאב: מ�
 <li class="nw event" data-date="{{ d }}" tabindex="0">
 <div class="nw-in"><h2>{{ e.title }}</h2>
 <p class="nw-meta">יום {{ days[wd] }}, {{ e.date | date: "%-d" }} ב{{ months[mi] }}{% if e.start_time != "" and e.start_time %} · {{ e.start_time }}{% endif %}{% if e.place != "" and e.place %} · {{ e.place }}{% endif %}</p>
-<p class="nw-t">{{ e.description }}{% if e.audience != "" and e.audience %} {{ e.audience }}.{% endif %}{% if e.free %} ללא עלות.{% elsif e.price != "" and e.price %} {{ e.price }}.{% endif %}</p></div>
+<p class="nw-t">{{ e.description }}{% if e.audience != "" and e.audience %} {{ e.audience }}.{% endif %}{% if e.free %} ללא עלות.{% elsif e.price != "" and e.price %} {{ e.price }}.{% endif %}</p>
+{%- capture gstart %}{{ d | remove: "-" }}{% if e.start_time != "" and e.start_time %}T{{ e.start_time | prepend: "0" | slice: -5, 5 | remove: ":" }}00{% endif %}{% endcapture -%}
+{%- capture gend %}{% if e.start_time != "" and e.start_time %}{{ d | remove: "-" }}T{% if e.end_time != "" and e.end_time %}{{ e.end_time | prepend: "0" | slice: -5, 5 | remove: ":" }}00{% else %}{% assign eh = e.start_time | split: ":" | first | plus: 2 %}{% if eh > 23 %}{% assign eh = 23 %}{% endif %}{{ eh | prepend: "0" | slice: -2, 2 }}{{ e.start_time | split: ":" | last }}00{% endif %}{% else %}{% assign nd1 = e.date | date: "%s" | plus: 129600 | date: "%Y%m%d" %}{{ nd1 }}{% endif %}{% endcapture -%}
+{%- capture eplace %}{{ e.place | default: s.name }}, {{ s.street }}, {{ s.city }}{% endcapture -%}
+<p class="nw-act"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ e.title | url_encode }}&amp;dates={{ gstart }}/{{ gend }}&amp;ctz=Asia/Jerusalem&amp;location={{ eplace | url_encode }}&amp;details={{ e.description | strip | truncate: 600 | url_encode }}" rel="noopener">יומן גוגל</a><button type="button" class="linkbtn addcal" hidden data-title="{{ e.title | escape }}" data-date="{{ d }}" data-start="{{ e.start_time }}" data-end="{{ e.end_time }}" data-place="{{ eplace | escape }}" data-desc="{{ e.description | strip | escape }}">קובץ ליומן</button>{% if e.register_link != "" and e.register_link %}<a href="{{ e.register_link }}" rel="noopener">להרשמה</a>{% elsif e.register_whatsapp %}{% capture rmsg %}שלום, אני רוצה להירשם ל{{ e.title }} ({{ e.date | date: "%-d.%-m" }}). מספר משתתפים: {% endcapture %}<a href="{% include wa-link.html p=s.rabbi_phone t=rmsg %}" rel="noopener">הרשמה בוואטסאפ</a>{% endif %}</p></div>
 <span class="notch">{{ arr }}</span>
 </li>
 {%- endif -%}{%- endfor -%}
 {%- for a in site.data.activities -%}{% if a.category == "שירותים" and a.when %}
 <li class="nw alt" tabindex="0"><div class="nw-in"><h2>{{ a.title }}</h2><p class="nw-meta">{{ a.when }}</p><p class="nw-t">{{ a.text }}</p></div><span class="notch">{{ arr }}</span></li>
 {% endif %}{%- endfor -%}
+{%- for c in site.data.classes -%}{% if c.day != "שבת" %}
+<li class="nw alt" tabindex="0"><div class="nw-in"><h2>{{ c.title }}</h2><p class="nw-meta">{{ c.day }}{% if c.time != "" and c.time %} · {{ c.time }}{% endif %} · {{ c.audience }}</p><p class="nw-t">{{ c.text }}</p></div><span class="notch">{{ arr }}</span></li>
+{% endif %}{%- endfor -%}
 </ul>
+<p class="cal-sub">רוצים שכל האירועים יופיעו לבד ביומן שלכם? <a href="webcal://{{ site.url | remove: "https://" | remove: "http://" }}{{ site.baseurl }}/calendar.ics">הרשמה ליומן האירועים</a> (או <a href="{{ '/calendar.ics' | relative_url }}" download>הורדת הקובץ</a>). היומן מתעדכן לבד כשמתווספים אירועים.</p>
 {% if n == 0 %}<p class="none">כרגע אין אירועים מתוכננים. לפרטים: <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone }}</a></p>{% endif %}
 </section>

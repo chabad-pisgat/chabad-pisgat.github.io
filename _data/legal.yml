@@ -19,7 +19,7 @@ response_days: "30"
 # --- מדיניות הפרטיות ---
 # להעלות את הגרסה ולעדכן את התאריך בכל שינוי מהותי במדיניות.
 # שינוי גרסה מבקש מחדש הסכמה מכל מי שכבר אישר סטטיסטיקה.
-policy_version: "1.0"
+policy_version: "1.1"
 policy_updated: "2026-12-07"
 hosting_provider: GitHub Pages (חברת GitHub, Inc., בבעלות Microsoft)
 hosting_country: ארצות הברית

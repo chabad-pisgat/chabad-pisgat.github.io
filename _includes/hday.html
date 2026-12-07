@@ -1,0 +1,18 @@
+{%- comment -%}
+  חישובי לוח לעמוד: תאריך עברי של היום, פרשת השבוע, מה מדליקים הערב בחנוכה, והחג הקרוב / הנוכחי.
+  משתמשים: hd_hebrew, hd_parasha, hd_candles, hd_hol (חג), hd_hol_days (בעוד כמה ימים; 0 = היום/עכשיו), hd_hol_now (true בזמן החג).
+  הכול מ-_data/zmanim.json (מתעדכן אוטומטית מ-Hebcal). בדפדפן assets/zmanim.js מרענן את אותם ערכים.
+{%- endcomment -%}
+{%- assign zz = site.data.zmanim -%}
+{%- assign td = site.time | date: "%Y-%m-%d" -%}
+{%- assign hd_day = zz.days[td] -%}
+{%- assign hd_hebrew = hd_day.hebrew -%}
+{%- assign hd_candles = hd_day.candles_tonight -%}
+{%- assign hd_parasha = nil -%}{%- for x in zz.shabbat -%}{%- assign fx = x[0] | date: "%s" | plus: 129600 | date: "%Y-%m-%d" -%}{% if fx >= td and hd_parasha == nil %}{% assign hd_parasha = x[1].parasha | default: "" %}{% endif %}{%- endfor -%}
+{%- assign hd_hol = nil -%}{%- assign hd_hol_now = false -%}
+{%- for h in zz.holidays -%}{%- if h.end >= td and hd_hol == nil -%}{%- assign hd_hol = h -%}{%- endif -%}{%- endfor -%}
+{%- if hd_hol -%}
+{%- assign t0 = td | date: "%s" | plus: 0 -%}{%- assign t1 = hd_hol.start | date: "%s" | plus: 0 -%}
+{%- assign hd_hol_days = t1 | minus: t0 | plus: 43200 | divided_by: 86400 -%}
+{%- if hd_hol_days <= 0 -%}{%- assign hd_hol_days = 0 -%}{%- assign hd_hol_now = true -%}{%- endif -%}
+{%- endif -%}

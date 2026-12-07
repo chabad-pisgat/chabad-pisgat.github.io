@@ -39,8 +39,19 @@
       if (k === 'mincha') z.textContent = mincha;
       else if (k === 'mincha-shabbat') z.textContent = candles;
       else if (k === 'havdalah-note') z.textContent = havdalah ? 'ערבית במוצאי שבת: ' + havdalah : 'ערבית בצאת השבת';
+      else if (k === 'hebrew') { if (day && day.hebrew) z.textContent = day.hebrew; }
+      else if (k === 'parasha') { if (sb && sb.parasha) z.textContent = sb.parasha; }
+      else if (k === 'holiday-when') holidayWhen(z);
       else if (off && z.hasAttribute('data-winter')) z.textContent = z.getAttribute(summer ? 'data-summer' : 'data-winter');
     });
+    function holidayWhen(z) {
+      var box = z.closest('[data-hol-start]'); if (!box) return;
+      var s0 = box.getAttribute('data-hol-start'), e0 = box.getAttribute('data-hol-end');
+      if (e0 < td) { box.hidden = true; return; }
+      var n = Math.round((Date.parse(s0) - Date.parse(td)) / 864e5);
+      if (n <= 0) z.textContent = day && day.candles_tonight ? 'הערב מדליקים ' + day.candles_tonight : 'חג שמח!';
+      else z.textContent = n === 1 ? 'מחר' : 'בעוד ' + n + ' ימים';
+    }
     if (el) { el.textContent = 'היום: שקיעה ב־' + sunset + ', מנחה וערבית ב־' + mincha + '.'; el.hidden = false; }
     if (sh) { sh.textContent = 'השבת: הדלקת נרות ב־' + candles + ' – ומנחה בשבת בשעה הזו.' + (havdalah ? ' ערבית במוצאי שבת ב־' + havdalah + '.' : ' ערבית מיד בצאת השבת.'); sh.hidden = false; }
   }

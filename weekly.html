@@ -4,13 +4,38 @@ title: תפילות ושיעורים
 permalink: /weekly/
 description: "זמני תפילה בחול ובשבת ושיעורי תורה לגברים ולנשים בבית חב\"ד פסגת זאב."
 ---
-{% include vars.html %}
+{% include vars.html %}{% include hday.html %}
 <header class="page-head wrap">
 <h1 class="h2 rv"><span class="lt">תפילות</span> <b>ושיעורים</b></h1>
-<a class="lnk rv" href="#contact">שאלות? דברו עם הרב{{ arr }}</a>
+<p class="head-links rv"><button type="button" class="lnk linkbtn print-btn" data-print hidden>הדפסת הלוח{{ arr }}</button><a class="lnk" href="#contact">שאלות? דברו עם הרב{{ arr }}</a></p>
 </header>
-<div class="wrap"><p class="today" id="today-mincha" hidden></p>
-<p class="today" id="shabbat-note" hidden></p></div>
+<div class="wrap week-top">
+<p class="stats-date">{% if hd_hebrew %}<span data-z="hebrew">{{ hd_hebrew }}</span>{% endif %}{% if hd_parasha != "" and hd_parasha %}<span data-z="parasha">{{ hd_parasha }}</span>{% endif %}</p>
+<p class="today" id="today-mincha" hidden></p>
+<p class="today" id="shabbat-note" hidden></p>
+{% include special-times.html %}
+{% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication }}</p>{% endif %}
+</div>
+
+<section class="wrap cls-sec" id="classes" aria-labelledby="classes-h">
+<div class="sec-head one"><h2 id="classes-h" class="h2 one rv"><b>שיעורי</b> <span class="lt">תורה</span></h2></div>
+<div class="cls-filter" role="group" aria-label="סינון שיעורים" hidden>
+<button type="button" aria-pressed="true" data-aud="">הכול</button><button type="button" aria-pressed="false" data-aud="גברים">גברים</button><button type="button" aria-pressed="false" data-aud="נשים">נשים</button><button type="button" aria-pressed="false" data-aud="שבת">שבת</button>
+</div>
+<div class="tbl cls-tbl"><table>
+<thead><tr><th scope="col">שיעור</th><th scope="col">מתי</th><th scope="col">למי</th><th scope="col">איפה ומי</th><th scope="col"><span class="vh">פרטים</span></th></tr></thead>
+<tbody>
+{%- for c in site.data.classes -%}{% if c.contact == "rebbetzin" %}{% assign cp = s.rebbetzin_phone %}{% else %}{% assign cp = s.rabbi_phone %}{% endif %}
+<tr data-aud="{{ c.audience }}" data-day="{{ c.day }}">
+<th scope="row">{{ c.title }}<span class="cls-t">{{ c.text }}</span></th>
+<td>{{ c.day }}{% if c.time != "" and c.time %}<br><b>{{ c.time }}</b>{% endif %}</td>
+<td>{{ c.audience }}</td>
+<td>{% if c.place != "" and c.place %}{{ c.place }}{% endif %}{% if c.teacher != "" and c.teacher %}<br>{{ c.teacher }}{% endif %}</td>
+<td class="cls-act">{% capture cmsg %}שלום, אשמח לפרטים על השיעור "{{ c.title }}".{% endcapture %}<a href="{% include wa-link.html p=cp t=cmsg %}" rel="noopener">לפרטים</a>{% if c.weekday and c.start != "" and c.start %}<button type="button" class="linkbtn addcal" hidden data-title="{{ c.title | escape }}" data-weekday="{{ c.weekday }}" data-start="{{ c.start }}" data-place="{{ c.place | default: s.name | escape }}, {{ s.street }}, {{ s.city }}" data-desc="{{ c.text | escape }}">ליומן</button>{% endif %}</td>
+</tr>
+{%- endfor -%}
+</tbody></table></div>
+</section>
 <section class="adv wrap" id="weekly" aria-labelledby="weekly-h">
 <div class="mosaic rv" aria-hidden="true">
 <div class="m1 bn"><span class="bn-flame">{% include flag.html %}</span><p><b>בית הכנסת</b><span>תפילות בכל יום</span></p></div>
@@ -25,3 +50,16 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 </div>
 </div>
 </section>
+{%- assign vids = site.data.videos.items -%}
+{%- if vids and vids.size > 0 %}
+
+<section class="wrap vid-sec" id="videos" aria-labelledby="videos-h">
+<div class="sec-head"><h2 id="videos-h" class="h2 rv"><span class="lt">שיעורים</span> <b>מוקלטים</b></h2>{% if s.youtube != "" and s.youtube %}<a class="lnk rv" href="{{ s.youtube }}" rel="noopener">לכל השיעורים ביוטיוב{{ arr }}</a>{% endif %}</div>
+<p class="vid-note">שיעורים של {{ s.rabbi_name }} מערוץ היוטיוב. הנגן של YouTube (חברת Google) נטען רק אחרי שלוחצים על "צפייה" – ומאותו רגע Google עשויה לקבל מידע על הצפייה.</p>
+<ul class="vids">
+{%- for v in vids -%}
+<li class="vid rv"><div class="vid-box" data-yt="{{ v.id }}" data-title="{{ v.title | escape }}"><span class="vid-play" aria-hidden="true"></span><a class="vid-out" href="https://www.youtube.com/watch?v={{ v.id }}" rel="noopener">צפייה ביוטיוב</a></div><h3>{{ v.title }}</h3></li>
+{%- endfor -%}
+</ul>
+</section>
+{%- endif %}
