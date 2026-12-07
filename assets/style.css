@@ -552,3 +552,22 @@ main > .about:nth-child(2),main > .adv,main > .news-sec,main > .faq-sec{padding-
   a{text-decoration:none}
 }
 a[href^="tel:"]{white-space:nowrap}
+
+/* ===== פתיח: תמונת השכונה בלילה (במקום הפס) ===== */
+.hero-art.hero-map{aspect-ratio:1920/1072;background:#0b1630}
+.hero-map .scene{position:absolute;inset:0}
+.hero-map .scene img{width:100%;height:100%;object-fit:cover;object-position:center;animation:heroin 1.4s var(--ease) both}
+.hero-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 45%,rgba(8,16,40,.35) 100%)}
+.hero-slogan{position:absolute;z-index:2;left:6%;top:9%;width:44%;margin:0;text-align:right;color:#fff;line-height:.9;animation:fadein 1.2s .2s var(--ease) both}
+.hero-slogan .lt,.hero-slogan b{display:block}
+.hero-slogan .lt{font-size:clamp(40px,7vw,96px);font-weight:300;color:#fff}
+.hero-slogan b{font-size:clamp(44px,7.6vw,104px);font-weight:700;color:#f3c565;text-shadow:0 0 28px rgba(255,170,40,.35)}
+.hero-slogan small{display:block;font-size:clamp(15px,1.6vw,22px);font-weight:400;line-height:1.3;margin-top:18px;padding-top:12px;border-top:1px solid rgba(243,197,101,.6);color:#f2e6cf}
+@keyframes heroin{from{opacity:0;transform:scale(1.06)}}
+@media (max-width:767px){
+  .hero-art.hero-map{aspect-ratio:4/5}
+  .hero-map::after{background:linear-gradient(180deg,rgba(6,12,32,.88) 0%,rgba(6,12,32,.55) 28%,transparent 48%)}
+  .hero-slogan{left:24px;right:24px;top:28px;width:auto}
+  .hero-slogan .lt{font-size:44px}.hero-slogan b{font-size:50px}
+}
+@media (max-width:767px){.hero-slogan small{display:none}}

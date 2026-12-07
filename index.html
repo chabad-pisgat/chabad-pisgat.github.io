@@ -8,8 +8,9 @@ layout: default
 <p class="hero-sub rv">בית כנסת, שיעורי תורה ופעילות<br>לכל המשפחה. בואו כמו שאתם.</p>
 <a class="lnk rv" href="{{ '/about/' | relative_url }}">על בית חב"ד{{ arr }}</a>
 </div>
-<div class="hero-art hero-strip" data-hero="{{ s.hero_style | default: 'auto' }}" data-three="{{ '/assets/vendor/three.module.min.js' | relative_url }}">
-<div class="scene bn bn-strip"><p class="bn-slogan">כל הלב לכל אחד</p></div>
+<div class="hero-art hero-map" data-hero="{{ s.hero_style | default: 'auto' }}" data-three="{{ '/assets/vendor/three.module.min.js' | relative_url }}">
+<picture class="scene"><source media="(max-width:767px)" srcset="{{ '/assets/images/hero-map-mobile.webp' | relative_url }}"><source media="(max-width:1300px)" srcset="{{ '/assets/images/hero-map-1280.webp' | relative_url }}"><img src="{{ '/assets/images/hero-map-1920.webp' | relative_url }}" alt="פסגת זאב מזרח מלמעלה בלילה: הרחובות מוארים באור זהוב, ובמרכזם סימון של בית חב&quot;ד" width="1920" height="1072" fetchpriority="high"></picture>
+<p class="hero-slogan"><span class="lt">כל הלב</span> <b>לכל אחד</b><small>בית חב"ד פסגת זאב מזרח</small></p>
 <p class="hero-cap" hidden></p>
 </div>
 {%- assign bdays = s.banner_days | default: "14" | plus: 0 -%}

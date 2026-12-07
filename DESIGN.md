@@ -75,3 +75,10 @@ CSP `frame-src https://www.youtube-nocookie.com`), print styles. Year: holiday d
 Calendar / .ics buttons, optional WhatsApp/form registration. Header nav: 8 links at 16px/18px gap (15px/13px ≤1180px), "בית"
 only in the burger menu. Behaviour in `assets/site.js`; no data leaves the browser.
 Gallery was not added: the owner decided on no photos.
+
+## Hero image (owner-supplied, Dec 2026)
+The 150px slogan strip was replaced by the owner's night image of Pisgat Ze'ev East with golden streets and a "בית חב"ד" pin
+(`assets/images/hero-map-1920/1280.webp`, portrait crop `hero-map-mobile.webp` around the pin). The image's own lettering
+(top-left) was removed by inpainting; on it sits our text in Fredoka: "כל הלב" 300 white / "לכל אחד" 700 gold #f3c565,
+hairline + "בית חב"ד פסגת זאב מזרח" (hidden on mobile so the pin stays clear). Mobile adds a dark top gradient for contrast.
+This is the one photo on the site; the "no photos" rule still holds elsewhere.
