@@ -64,3 +64,14 @@ Image fields were removed from the CMS (`.pages.yml`); only the logo field remai
 `/year/` לאורך השנה (4‑column card grid), `/events/` אירועים (expanding panels + countdown), `/about/` עלינו ("מעל 30 שנה" + people),
 `/faq/` שאלות נפוצות. Each inner page opens with `.page-head` (two‑tone 64px h1 + link, burgundy rule). Shared Liquid setup in
 `_includes/vars.html`; the footer (contact) is on every page and "צרו קשר" links to `#contact`.
+
+## After the design review (Dec 2026)
+- **Phone contact first:** under the header (≤1100px) a two‑button strip `.qc` – "חיוג לרב" (filled) / "וואטסאפ" (outline). The burger menu ends with a filled "חיוג לרב" button.
+- **Accessibility button:** floating bottom‑left on desktop only; ≤1100px it sits in the header next to the burger (never covers text). Switches show state in words and shape: off = white track, grey square right, "כבוי"; on = burgundy track, white ✓ square left, "פועל".
+- **Opening strip** keeps the owner's slogan "כל הלב לכל אחד" and adds this Shabbat's candle lighting / havdalah (`data-z`, updated by `zmanim.js`).
+- **No count‑up on prayer times** – a time must never show a wrong value.
+- **Tiles say one fact, not the title again** (כל יום / כל החגים / next event date / 30+ שנה / N תשובות); the logo watermark on tiles is 14% (hidden on phones ≤460px, where tiles are 342×170).
+- **/weekly/** opens with a schedule (`.sched`): weekdays / Shabbat, big hanging times; mosaic is sticky beside the accordion; "בית הכנסת" first.
+- **/events/** shows dated events only (+ a link to the weekly page); a single event is one 320px panel; optional `hebrew_date` field.
+- **/about/** 42px only for one lead sentence, body text 20px. **/faq/** sticky contact card with call/WhatsApp; first answer open.
+- **Footer:** one "עמודים" column identical to the menu; legal links only in the bottom row. Text links get a 44px touch area on phones.

@@ -38,6 +38,7 @@
       var k = z.getAttribute('data-z');
       if (k === 'mincha') z.textContent = mincha;
       else if (k === 'mincha-shabbat') z.textContent = candles;
+      else if (k === 'havdalah') z.textContent = havdalah || 'בצאת השבת';
       else if (k === 'havdalah-note') z.textContent = havdalah ? 'ערבית במוצאי שבת: ' + havdalah : 'ערבית בצאת השבת';
       else if (off && z.hasAttribute('data-winter')) z.textContent = z.getAttribute(summer ? 'data-summer' : 'data-winter');
     });
@@ -62,7 +63,8 @@
     var ms = target - Date.now();
     if (ms <= 0) { box.hidden = true; return; }
     var mins = Math.floor(ms / 60000);
-    box.querySelector('[data-u=d]').textContent = Math.floor(mins / 1440);
+    var dd = Math.floor(mins / 1440); box.querySelector('[data-u=d]').textContent = dd;
+    var du = box.querySelector('[data-unit=d]'); if (du) du.hidden = dd === 0;
     box.querySelector('[data-u=h]').textContent = Math.floor(mins / 60) % 24;
     box.querySelector('[data-u=m]').textContent = mins % 60;
     box.hidden = false;

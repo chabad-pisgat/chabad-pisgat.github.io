@@ -47,9 +47,10 @@
 <a href="{{ '/events/' | relative_url }}"{% if page.url == "/events/" %} aria-current="page"{% endif %}>אירועים</a>
 <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>עלינו</a>
 <a href="{{ '/faq/' | relative_url }}"{% if page.url == "/faq/" %} aria-current="page"{% endif %}>שאלות נפוצות</a>
-<a href="#contact">צרו קשר</a>
+<a class="menu-call" href="tel:{% include tel.html p=s.rabbi_phone %}">חיוג לרב · {{ s.rabbi_phone }}</a>
 </nav></details>
 </div></header>
+<p class="qc wrap"><a class="qc-call" href="tel:{% include tel.html p=s.rabbi_phone %}">חיוג לרב</a><a class="qc-wa" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener">וואטסאפ</a></p>
 <main id="main">
 {{ content }}
 </main>
@@ -63,10 +64,8 @@
 <p>{{ s.rabbi_name }}: <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone }}</a><br>{{ s.rebbetzin_name }}: <a href="tel:{% include tel.html p=s.rebbetzin_phone %}">{{ s.rebbetzin_phone }}</a>{% if s.email != "" and s.email %}<br>מייל: <a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}</p>
 <p>כתובת: {{ s.street }}, {{ s.area }}, {{ s.city }}</p>
 </div>
-<nav class="ft-col" aria-labelledby="fn1"><h2 class="ft-h" id="fn1">ניווט</h2>
-<a href="{{ '/' | relative_url }}">בית</a><a href="{{ '/about/' | relative_url }}">עלינו</a><a href="{{ '/events/' | relative_url }}">אירועים</a><a href="{{ '/faq/' | relative_url }}">שאלות נפוצות</a><a href="{{ '/accessibility/' | relative_url }}">הצהרת נגישות</a><a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a></nav>
-<nav class="ft-col" aria-labelledby="fn2"><h2 class="ft-h" id="fn2">פעילות</h2>
-<a href="{{ '/weekly/' | relative_url }}">תפילות ושיעורים</a><a href="{{ '/year/' | relative_url }}">חגים ומועדים</a><a href="{{ '/about/#people' | relative_url }}">הרב והרבנית</a></nav>
+<nav class="ft-col" aria-labelledby="fn1"><h2 class="ft-h" id="fn1">עמודים</h2>
+<a href="{{ '/' | relative_url }}">בית</a><a href="{{ '/weekly/' | relative_url }}">תפילות ושיעורים</a><a href="{{ '/year/' | relative_url }}">לאורך השנה</a><a href="{{ '/events/' | relative_url }}">אירועים</a><a href="{{ '/about/' | relative_url }}">עלינו</a><a href="{{ '/faq/' | relative_url }}">שאלות נפוצות</a></nav>
 <div class="ft-go">
 <ul class="uline">
 <li><a href="https://waze.com/ul?q={{ wazeq | url_encode }}&amp;navigate=yes" rel="noopener">ניווט בוויז</a></li>

@@ -9,8 +9,21 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <h1 class="h2 rv"><span class="lt">תפילות</span> <b>ושיעורים</b></h1>
 <a class="lnk rv" href="#contact">שאלות? דברו עם הרב{{ arr }}</a>
 </header>
-<div class="wrap"><p class="today" id="today-mincha" hidden></p>
-<p class="today" id="shabbat-note" hidden></p></div>
+{%- assign sp = s.shabbat_prayers -%}{%- assign td = site.time | date: "%Y-%m-%d" -%}{%- assign zd = site.data.zmanim.days[td] -%}
+{%- assign mo = site.time | date: "%m" | plus: 0 -%}{%- if mo >= 4 and mo <= 10 %}{% assign shs = sp[1] %}{% else %}{% assign shs = sp[0] %}{% endif %}
+{%- assign nsh = nil -%}{%- for x in site.data.zmanim.shabbat -%}{% if x[0] >= td and nsh == nil %}{% assign nsh = x[1] %}{% endif %}{%- endfor -%}
+<section class="sched wrap" aria-label="לוח זמני התפילות">
+<div><h2>ימי חול</h2><dl>
+<div><dt>שחרית</dt><dd>{{ s.prayers[0].time }}</dd></div>
+<div><dt>מנחה וערבית ברצף<small>5 דקות לפני השקיעה · היום</small></dt><dd data-z="mincha">{% if zd %}{{ zd.mincha }}{% else %}–{% endif %}</dd></div>
+</dl></div>
+<div><h2>שבת</h2><dl>
+<div><dt>הדלקת נרות ומנחה בשבת<small>קבלת שבת: {% if s.kabbalat_shabbat != "" and s.kabbalat_shabbat %}{{ s.kabbalat_shabbat }}{% else %}השעה מתעדכנת כל שבוע{% endif %}</small></dt><dd data-z="mincha-shabbat">{% if nsh %}{{ nsh.candles }}{% else %}–{% endif %}</dd></div>
+<div><dt>שחרית<small data-z="mevarchim" data-winter="{{ sp[0].note }}" data-summer="{{ sp[1].note }}">{{ shs.note }}</small></dt><dd data-z="shacharit-shabbat" data-winter="{{ sp[0].time }}" data-summer="{{ sp[1].time }}">{{ shs.time }}</dd></div>
+<div><dt>ערבית במוצאי שבת<small>מיד אחרי שחרית בשבת – התוועדות</small></dt><dd data-z="havdalah">{% if nsh.havdalah %}{{ nsh.havdalah }}{% else %}–{% endif %}</dd></div>
+</dl></div>
+</section>
+<div class="wrap"><p class="sched-foot">הזמנים מתעדכנים אוטומטית לפי השקיעה בפסגת זאב.</p></div>
 <section class="adv wrap" id="weekly" aria-labelledby="weekly-h">
 <div class="mosaic rv" aria-hidden="true">
 <div class="m1 bn"><span class="bn-flame">{% include flag.html %}</span><p><b>בית הכנסת</b><span>תפילות בכל יום</span></p></div>
@@ -20,8 +33,9 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <div class="acc-col">
 <h2 id="weekly-h" class="h2 one rv"><b>פעילות</b> <span class="lt">קבועה</span></h2>
 <div class="acc">
-{% assign k = 0 %}{% for a in site.data.activities %}{% if a.category == "שירותים" %}<details name="weekly"{% if k == 0 %} open{% endif %}>{% assign k = 1 %}<summary><h3>{{ arr }}{{ a.title }}</h3></summary><div class="acc-b"><p>{% if a.when %}<b>{{ a.when }}.</b> {% endif %}{{ a.text }}{% if a.phone %} {% if a.contact %}{{ a.contact }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone }}</a>{% endif %}</p></div></details>
-{% endif %}{% endfor %}<details name="weekly"><summary><h3>{{ arr }}בית הכנסת</h3></summary><div class="acc-b"><p>בבית הכנסת שלנו מתפללים בכל יום, באווירה חמה ופשוטה. {% for p in s.prayers %}{{ p.name }}: {{ p.time }}. {% endfor %}קבלת שבת: {% if s.kabbalat_shabbat != "" and s.kabbalat_shabbat %}{{ s.kabbalat_shabbat }}{% else %}מתעדכן כל שבוע{% endif %}. {% for p in s.shabbat_prayers %}{{ p.name }}: {{ p.time }}{% if p.note != "" and p.note %} ({{ p.note }}){% endif %}. {% endfor %}התוועדות מיד אחרי שחרית בשבת.</p></div></details>
+<details name="weekly" open><summary><h3>{{ arr }}בית הכנסת</h3></summary><div class="acc-b"><p>בבית הכנסת שלנו מתפללים בכל יום, באווירה חמה ופשוטה – השעות בלוח למעלה. קבלת שבת: {% if s.kabbalat_shabbat != "" and s.kabbalat_shabbat %}{{ s.kabbalat_shabbat }}{% else %}השעה מתעדכנת כל שבוע{% endif %}. בשבת, מיד אחרי שחרית – התוועדות. כולם מוזמנים, בלי קשר לרמת השמירה.</p></div></details>
+{% for a in site.data.activities %}{% if a.category == "שירותים" %}<details name="weekly"><summary><h3>{{ arr }}{{ a.title }}</h3></summary><div class="acc-b"><p>{% if a.when %}<b>{{ a.when }}.</b> {% endif %}{{ a.text }}{% if a.phone %} {% if a.contact %}{{ a.contact }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone }}</a>{% endif %}</p></div></details>
+{% endif %}{% endfor %}
 </div>
 </div>
 </section>

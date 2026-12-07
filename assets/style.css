@@ -236,7 +236,7 @@ h1,h2,h3,.h2,.big,.brand,.stats b,.lnk,.nav a,.ft-h,.meta.links a,.reveal .c.on,
 
 /* ===== footer ===== */
 .ft{margin-top:200px}
-.ft-grid{display:grid;grid-template-columns:1fr 150px 190px 320px;gap:0 40px;align-items:start}
+.ft-grid{display:grid;grid-template-columns:1fr 220px 320px;gap:0 40px;align-items:start}
 .ft .brand .emblem{width:56px;height:auto}
 .ft .brand-t{font-size:21px}.ft .brand-t b{font-size:24px}
 .sq{display:flex;gap:12px;margin:44px 0 52px}
@@ -334,8 +334,13 @@ h1,h2,h3,.h2,.big,.brand,.stats b,.lnk,.nav a,.ft-h,.meta.links a,.reveal .c.on,
 .a11y-top h2{font-size:22px;font-weight:700}
 .a11y-close{width:44px;height:44px;font-size:30px;line-height:1;background:none;border:0;color:var(--navy);cursor:pointer}
 .a11y-opts button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:17px;color:var(--ink);text-align:start;cursor:pointer}
-.a11y-opts button::after{content:"";width:34px;height:18px;border:1px solid var(--navy);background:linear-gradient(var(--navy),var(--navy)) right 2px center/14px 14px no-repeat;flex:none}
-.a11y-opts button[aria-pressed=true]::after{background:linear-gradient(#fff,#fff) left 2px center/14px 14px no-repeat,var(--navy)}
+/* מתג: כבוי = מסלול לבן, ריבוע אפור מימין, "כבוי"; פועל = מסלול בורדו, ריבוע לבן משמאל עם ✓, "פועל" */
+.a11y-opts .sw{display:flex;align-items:center;gap:8px;flex:none;font-size:14px;color:var(--mute)}
+.a11y-opts .sw::before{content:"כבוי";min-width:2.6em;text-align:left}
+.a11y-opts .sw::after{content:"";width:44px;height:24px;border:1px solid #8a8a8a;background:linear-gradient(#8a8a8a,#8a8a8a) right 3px center/16px 16px no-repeat,#fff;transition:background-position .2s}
+.a11y-opts button[aria-pressed=true] .sw{color:var(--navy);font-weight:700}
+.a11y-opts button[aria-pressed=true] .sw::before{content:"פועל"}
+.a11y-opts button[aria-pressed=true] .sw::after{border-color:var(--navy);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23650B24' stroke-width='2'/%3E%3C/svg%3E") left 3px center/16px 16px no-repeat,var(--navy)}
 .a11y-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:16px}
 .a11y-reset{background:none;border:0;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer;min-height:44px}
 .a11y-foot a{font-weight:600;color:var(--navy)}
@@ -349,7 +354,9 @@ html.a11y-font{--f:Arial,"Segoe UI",system-ui,sans-serif}
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important}
 html.a11y-still .rv{opacity:1!important;transform:none!important}
 html.a11y-still .reveal .c{color:var(--navy)}
-@media (max-width:767px){.a11y-btn{left:12px;bottom:12px;width:44px;height:44px}.a11y-panel{left:12px;bottom:64px}}
+/* כשיש המבורגר – כפתור הנגישות עובר לכותרת, ליד ההמבורגר, ולא מכסה טקסט בגלילה */
+@media (max-width:1100px){.a11y-btn{position:absolute;left:76px;top:18px;bottom:auto;width:44px;height:44px;border:0;box-shadow:none;z-index:30}.a11y-panel{position:absolute;left:24px;top:72px;bottom:auto}}
+@media (max-width:767px){.a11y-btn{top:14px}.a11y-panel{top:66px}}
 
 /* ===== עמודים פנימיים ===== */
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:72px 0 30px;border-bottom:1px solid var(--navy)}
@@ -424,3 +431,59 @@ main > .about:nth-child(2),main > .adv,main > .news-sec,main > .faq-sec{padding-
 .stats small{display:block;font-size:15px;line-height:1.35;color:var(--mute);margin-top:2px}
 .stats-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:var(--mute)}
 @media (max-width:767px){.stats ul{grid-template-columns:1fr 1fr;gap:28px 16px}.stats b{font-size:24px}.stats-foot{flex-direction:column;align-items:flex-start}}
+
+/* ---- תיקונים אחרי ביקורת העיצוב (דצמבר 2026) ---- */
+/* יצירת קשר מהירה – רק כשיש המבורגר */
+.qc{display:none}
+@media (max-width:1100px){
+  .qc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .qc a{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:18px;font-weight:700;text-decoration:none;border:1px solid var(--navy)}
+  .qc-call{background:var(--navy);color:#fff}.qc-wa{color:var(--navy)}
+}
+.menu-pop a.menu-call{margin-top:16px;border:0;background:var(--navy);color:#fff;text-align:center;font-size:20px;font-weight:700;padding:12px}
+/* פס הפתיחה: הסלוגן + זמני השבת הקרובה */
+.hero-art .scene.bn-strip{gap:48px}
+.bn-sh{color:#fff;font-size:18px;line-height:1.5;border-inline-start:1px solid rgba(255,255,255,.6);padding-inline-start:40px}
+.bn-sh b{display:block;font-size:15px;font-weight:600;opacity:.85}
+@media (max-width:767px){.hero-art.hero-strip{height:auto;padding:0}.hero-art .scene.bn-strip{position:relative;flex-direction:column;gap:12px;padding:22px 16px}.bn-sh{border:0;border-top:1px solid rgba(255,255,255,.5);padding:10px 0 0;text-align:center;font-size:16px}}
+/* אריחים: עובדה אחת באריח (ולא הכותרת שוב), לוגו־רקע עדין יותר */
+.tile-f{opacity:.14}
+.card:hover .tile-f,.person:hover .tile-f{opacity:.2}
+.person .tile-w.big-w{font-weight:700}
+@media (max-width:460px){.cards.cards-grid .tile{aspect-ratio:342/170}.cards.cards-grid .tile-f{display:none}}
+/* תפילות ושיעורים: לוח זמנים */
+.sched{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;padding:40px 0 8px}
+.sched h2{font-size:24px;font-weight:700;line-height:1;padding-bottom:14px;border-bottom:1px solid var(--navy)}
+.sched dl{margin:0}
+.sched dl>div{display:grid;grid-template-columns:max-content 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.sched dt{grid-column:2;grid-row:1;font-size:18px}
+.sched dd{grid-column:1;grid-row:1;margin:0;font-size:25.6px;font-weight:700;color:var(--navy);min-width:3.2ch;white-space:nowrap}
+.sched dd small,.sched dt small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.sched-foot{font-size:15px;color:var(--mute);margin-top:14px}
+@media (min-width:768px){.adv .mosaic{position:sticky;top:24px;align-self:start}}
+@media (max-width:767px){.sched{grid-template-columns:1fr;gap:32px;padding-top:28px}.sched dd{font-size:24px}}
+/* אירועים: אירוע יחיד ברוחב מלא; קישור לפעילות הקבועה */
+.news-more{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:18px}
+/* עלינו: משפט פתיחה גדול, ושאר הטקסט בגודל קריאה */
+.ab-body{font-size:20px;line-height:1.55;margin-top:32px;max-width:36em}
+@media (max-width:767px){.ab-body{font-size:18px;margin-top:20px}}
+/* שאלות נפוצות: כרטיס יצירת קשר דביק */
+.faq-card{position:sticky;top:24px}
+.faq-card h2{font-size:24px;font-weight:700;line-height:1.15}
+.faq-card p{font-size:18px;line-height:1.45;margin-top:10px;color:var(--mute)}
+.faq-card .btn{margin-top:24px}
+.faq-card .btn-o{display:flex;justify-content:center;align-items:center;height:50px;margin-top:10px;border:1px solid var(--navy);color:var(--navy);font-weight:700;text-decoration:none}
+@media (max-width:767px){.faq-card{position:static}}
+/* כרטיסי "לאורך השנה": הסבר ארוך נפתח בלחיצה */
+.card-why summary{cursor:pointer;color:var(--navy);font-weight:600;list-style:none}
+.card-why summary::-webkit-details-marker{display:none}
+.card-why summary::after{content:" +"}.card-why[open] summary::after{content:" −"}
+.card-why p{margin-top:8px}
+/* אזור מגע של 44px לקישורי טקסט בטלפון (בלי שינוי במראה) */
+@media (max-width:767px){
+  .lnk{min-height:44px}.ft-col a,.meta.links a,.ft-brand p a,.ft-legal a,.card-t a{display:inline-flex;align-items:center;min-height:44px}
+  .ft-col{gap:0}
+}
+.news:has(> .nw:only-child){height:320px}
+.nw:only-child .nw-in{max-width:640px}
+@media (max-width:767px){.news:has(> .nw:only-child){height:auto}}

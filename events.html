@@ -12,7 +12,7 @@ description: "אירועים קרובים בבית חב\"ד פסגת זאב: מ�
 <section class="news-sec wrap" aria-label="אירועים ופעילויות">
 {% if nx %}{%- assign nd = nx.date | date: "%Y-%m-%d" -%}
 <div class="count" data-date="{{ nd }}" data-time="{{ nx.start_time }}" aria-hidden="true" hidden>
-<span>עד {{ nx.title }}:</span> <span><b data-u="d">0</b> ימים</span> <span><b data-u="h">0</b> שעות</span> <span><b data-u="m">0</b> דקות</span>
+<span>עד {{ nx.title }}:</span> <span data-unit="d"><b data-u="d">0</b> ימים</span> <span><b data-u="h">0</b> שעות</span> <span><b data-u="m">0</b> דקות</span>
 </div>{% endif %}
 <ul class="news">
 {%- assign n = 0 -%}
@@ -20,14 +20,12 @@ description: "אירועים קרובים בבית חב\"ד פסגת זאב: מ�
 {%- assign wd = e.date | date: "%w" | plus: 0 -%}{%- assign mi = e.date | date: "%m" | plus: -1 -%}
 <li class="nw event" data-date="{{ d }}" tabindex="0">
 <div class="nw-in"><h2>{{ e.title }}</h2>
-<p class="nw-meta">יום {{ days[wd] }}, {{ e.date | date: "%-d" }} ב{{ months[mi] }}{% if e.start_time != "" and e.start_time %} · {{ e.start_time }}{% endif %}{% if e.place != "" and e.place %} · {{ e.place }}{% endif %}</p>
+<p class="nw-meta">יום {{ days[wd] }}, {% if e.hebrew_date != "" and e.hebrew_date %}{{ e.hebrew_date }} ({{ e.date | date: "%-d.%-m" }}){% else %}{{ e.date | date: "%-d" }} ב{{ months[mi] }}{% endif %}{% if e.start_time != "" and e.start_time %} · {{ e.start_time }}{% endif %}{% if e.place != "" and e.place %} · {{ e.place }}{% endif %}</p>
 <p class="nw-t">{{ e.description }}{% if e.audience != "" and e.audience %} {{ e.audience }}.{% endif %}{% if e.free %} ללא עלות.{% elsif e.price != "" and e.price %} {{ e.price }}.{% endif %}</p></div>
 <span class="notch">{{ arr }}</span>
 </li>
 {%- endif -%}{%- endfor -%}
-{%- for a in site.data.activities -%}{% if a.category == "שירותים" and a.when %}
-<li class="nw alt" tabindex="0"><div class="nw-in"><h2>{{ a.title }}</h2><p class="nw-meta">{{ a.when }}</p><p class="nw-t">{{ a.text }}</p></div><span class="notch">{{ arr }}</span></li>
-{% endif %}{%- endfor -%}
 </ul>
+<p class="news-more"><span>וכל השבוע: תפילות בכל יום, שיחת הרבי ושיעורים לגברים ולנשים.</span><a class="lnk" href="{{ '/weekly/' | relative_url }}">תפילות ושיעורים{{ arr }}</a></p>
 {% if n == 0 %}<p class="none">כרגע אין אירועים מתוכננים. לפרטים: <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone }}</a></p>{% endif %}
 </section>

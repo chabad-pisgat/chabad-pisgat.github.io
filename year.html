@@ -15,7 +15,7 @@ description: "חגים ומועדים בבית חב\"ד פסגת זאב: ימי�
 <div class="tile t{% cycle '1','2','3','4' %}{% if a.image != "" and a.image %} has-img{% endif %}" aria-hidden="true">{% if a.image != "" and a.image %}<img src="{{ a.image | relative_url }}" alt="" loading="lazy">{% endif %}<span class="tile-w">{{ a.when }}</span>{% unless a.image != "" and a.image %}<span class="tile-f">{% include flag.html %}</span>{% endunless %}<span class="notch">{{ arr }}</span></div>
 <h2>{{ a.title }}</h2>
 <p class="card-t">{{ a.text }}{% if a.phone %} {% if a.contact %}{{ a.contact }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone }}</a>{% endif %}</p>
-{% if a.why != "" and a.why %}<p class="card-why">{{ a.why }}</p>{% endif %}
+{% if a.why != "" and a.why %}<details class="card-why"><summary>{{ a.why_q | default: "למה?" }}</summary><p>{{ a.why }}</p></details>{% endif %}
 </li>
 {% endif %}{% endfor %}</ul>
 </section>

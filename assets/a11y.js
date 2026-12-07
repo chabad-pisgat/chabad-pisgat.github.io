@@ -15,7 +15,9 @@
     if (!btn || !panel) return;
     var list = panel.querySelector('.a11y-opts');
     opts.forEach(function (o) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = o[1];
+      var b = document.createElement('button'); b.type = 'button';
+      var t = document.createElement('span'); t.textContent = o[1]; b.appendChild(t);
+      var sw = document.createElement('span'); sw.className = 'sw'; sw.setAttribute('aria-hidden', 'true'); b.appendChild(sw);
       b.setAttribute('aria-pressed', prefs[o[0]] ? 'true' : 'false');
       b.addEventListener('click', function () {
         prefs[o[0]] = !prefs[o[0]]; b.setAttribute('aria-pressed', prefs[o[0]] ? 'true' : 'false'); apply(); save();

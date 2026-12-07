@@ -21,6 +21,10 @@ content:
         required: true
         options:
           format: yyyy-MM-dd
+      - name: hebrew_date
+        label: תאריך עברי (לא חובה)
+        description: לדוגמה כ"ח בכסלו. מוצג ליד התאריך הלועזי.
+        type: string
       - name: start_time
         label: שעת התחלה
         description: לדוגמה 17:30. אפשר להשאיר ריק אם עוד לא ידוע.
@@ -128,7 +132,8 @@ content:
       - { name: when, label: מתי, type: string, description: "למשל: לקראת סוכות / כל יום רביעי, 20:30" }
       - { name: text, label: תיאור, type: text }
       - { name: image, label: תמונה (לא חובה), type: image, description: "מופיעה בכרטיס בשורת החגים. ילדים – רק באישור ההורים" }
-      - { name: why, label: הסבר (לא חובה), type: text, description: "מופיע מתחת לתיאור בכרטיס" }
+      - { name: why_q, label: כותרת ההסבר (לא חובה), type: string, description: "לדוגמה: למה בכסף? – נפתח בלחיצה" }
+      - { name: why, label: הסבר (לא חובה), type: text, description: "נפתח בלחיצה מתחת לתיאור בכרטיס" }
       - { name: contact, label: איש קשר (אם לא הרב), type: string }
       - { name: phone, label: טלפון איש הקשר, type: string }
   - name: faq
