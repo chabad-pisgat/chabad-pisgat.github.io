@@ -1,0 +1,3 @@
+{%- comment -%}מחזיר את include.u רק אם הוא מתחיל בקידומת include.p (למשל "https://"). אחרת – כלום. חוסם javascript:, data: וכו'. הפלט לא מוברח – להוסיף | escape במקום השימוש.{%- endcomment -%}
+{%- assign _u = include.u | default: "" | strip -%}{%- assign _n = include.p | size -%}{%- assign _h = _u | slice: 0, _n | downcase -%}
+{%- if _h == include.p and _u.size > _n -%}{%- unless _u contains " " or _u contains '"' or _u contains "<" or _u contains ">" -%}{{ _u }}{%- endunless -%}{%- endif -%}

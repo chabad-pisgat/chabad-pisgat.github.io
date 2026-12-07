@@ -7,3 +7,6 @@ timezone: Asia/Jerusalem
 markdown: kramdown
 exclude: [scripts, chabad-pisgat-upload.zip, README.md, DESIGN.md, "מדריך-השקה.md", Gemfile, Gemfile.lock, vendor]
 include: [".well-known"]
+# סטטיסטיקה (GoatCounter): שם החשבון בלבד (אותיות לטיניות קטנות, ספרות ומקף), למשל chabad-pisgat. ריק = כבוי.
+# בכוונה לא באפליקציית הניהול: הערך נכנס למדיניות האבטחה (CSP) של האתר.
+goatcounter: ""

@@ -4,8 +4,8 @@
   כשאין כלי לא־הכרחי – אין באנר, ויש רק חלון "הגדרות פרטיות ועוגיות" שמסביר ומאפשר מחיקה.
 {%- endcomment -%}
 {%- assign s = site.data.site -%}{%- assign L = site.data.legal -%}
-{%- assign gc_on = false -%}{%- if s.goatcounter_code != "" and s.goatcounter_code -%}{%- assign gc_on = true -%}{%- endif -%}
-<div id="privacy-cfg" hidden data-version="{{ L.policy_version | escape }}"{% if gc_on %} data-gc="https://{{ s.goatcounter_code | escape }}.goatcounter.com/count"{% endif %}></div>
+{%- include gc.html -%}{%- assign gc_on = false -%}{%- if gcode != "" -%}{%- assign gc_on = true -%}{%- endif -%}
+<div id="privacy-cfg" hidden data-version="{{ L.policy_version | escape }}"{% if gc_on %} data-gc="https://{{ gcode }}.goatcounter.com/count"{% endif %}></div>
 {%- if gc_on %}
 <dialog class="pv pv-banner" id="pv-banner" aria-labelledby="pv-banner-h" aria-describedby="pv-banner-d">
 <h2 id="pv-banner-h">פרטיות באתר</h2>
