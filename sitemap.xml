@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ site.url }}{{ site.baseurl }}/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{% for u in "weekly,year,events,about,faq" | split: "," %}<url><loc>{{ site.url }}{{ site.baseurl }}/{{ u }}/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{% endfor %}<url><loc>{{ site.url }}{{ site.baseurl }}/llms.txt</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+<url><loc>{{ site.url }}{{ site.baseurl }}/accessibility/</loc></url>
+<url><loc>{{ site.url }}{{ site.baseurl }}/privacy/</loc></url>
+<url><loc>{{ site.url }}{{ site.baseurl }}/terms/</loc></url>
+</urlset>

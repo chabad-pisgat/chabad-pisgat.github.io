@@ -1,0 +1,19 @@
+---
+layout: default
+title: שאלות נפוצות
+permalink: /faq/
+description: "שאלות ותשובות על בית חב\"ד פסגת זאב: תפילות, שיעורים, שבת, נגישות, תרומות ואיך מגיעים."
+---
+{% include vars.html %}
+<header class="page-head wrap">
+<h1 class="h2 rv"><span class="lt">שאלות</span> <b>נפוצות</b></h1>
+
+</header>
+<section class="adv faq-sec wrap" id="faq" aria-label="שאלות ותשובות">
+<div class="acc-col">
+<p class="faq-lead">לא מצאתם תשובה? <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone }}</a></p>
+</div>
+<div class="acc">
+{% for f in site.data.faq %}<details name="faq"><summary><h2>{{ arr }}{{ f.q }}</h2></summary><div class="acc-b"><p>{{ f.a }}</p></div></details>
+{% endfor %}</div>
+</section>

@@ -1,0 +1,66 @@
+{%- assign s = site.data.site -%}
+{%- capture base -%}{{ site.url }}{{ site.baseurl }}{%- endcapture -%}
+{%- capture rt -%}{% include tel.html p=s.rabbi_phone %}{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["PlaceOfWorship", "Synagogue"],
+  "@id": {{ base | append: "/#place" | jsonify }},
+  "name": {{ s.name | jsonify }},
+  "alternateName": ["Chabad House Pisgat Zeev", "Chabad of Pisgat Ze'ev East, Jerusalem", "חב\"ד פסגת זאב מזרח"],
+  "description": {{ s.about | strip | jsonify }},
+  "url": {{ base | append: "/" | jsonify }},
+  "telephone": {{ rt | jsonify }},
+  {%- if s.email != "" %}"email": {{ s.email | jsonify }},{% endif %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ s.street | remove: "רחוב " | jsonify }},
+    "addressLocality": {{ s.city | jsonify }},
+    "addressRegion": {{ s.area | jsonify }},
+    "addressCountry": "IL"
+  },
+  "areaServed": ["פסגת זאב", "פסגת זאב מזרח", "צפון ירושלים", "ירושלים"],
+  "employee": [
+    {"@type": "Person", "name": {{ s.rabbi_name | jsonify }}, "jobTitle": {{ s.rabbi_title | default: "שליח חב\"ד" | jsonify }}},
+    {"@type": "Person", "name": {{ s.rebbetzin_name | jsonify }}, "jobTitle": "שלוחה"}{% for g in s.gabbaim %},
+    {"@type": "Person", "name": {{ g.name | jsonify }}, "jobTitle": "גבאי בית הכנסת"}{% endfor %}
+  ]
+  {%- assign same = "" | split: "" -%}
+  {%- if s.facebook != "" %}{% assign same = same | push: s.facebook %}{% endif -%}
+  {%- if s.instagram != "" %}{% assign same = same | push: s.instagram %}{% endif -%}
+  {%- if s.youtube != "" and s.youtube %}{% assign same = same | push: s.youtube %}{% endif -%}
+  {%- if same.size > 0 %},
+  "sameAs": {{ same | jsonify }}{% endif %}
+}
+</script>
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- for e in site.data.events -%}
+{%- assign d = e.date | date: "%Y-%m-%d" -%}
+{%- if d >= today -%}
+{%- assign m = e.date | date: "%m" | plus: 0 -%}
+{%- if m >= 4 and m <= 10 %}{% assign off = "+03:00" %}{% else %}{% assign off = "+02:00" %}{% endif -%}
+{%- if e.start_time != "" and e.start_time %}{% assign sd = d | append: "T" | append: e.start_time | append: ":00" | append: off %}{% else %}{% assign sd = d %}{% endif -%}
+{%- if e.end_time != "" and e.end_time %}{% assign ed = d | append: "T" | append: e.end_time | append: ":00" | append: off %}{% else %}{% assign ed = "" %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ e.title | append: " – " | append: s.name | jsonify }},
+  "description": {{ e.description | default: e.title | jsonify }},
+  "startDate": {{ sd | jsonify }},
+  {%- if ed != "" %}"endDate": {{ ed | jsonify }},{% endif %}
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "inLanguage": "he",
+  {%- if e.audience != "" and e.audience %}"audience": {"@type": "Audience", "audienceType": {{ e.audience | jsonify }}},{% endif %}
+  {%- if e.free %}"isAccessibleForFree": true,{% endif %}
+  "location": {
+    "@type": "Place",
+    "name": {{ e.place | default: s.name | jsonify }},
+    "address": {{ s.street | append: ", " | append: s.area | append: ", " | append: s.city | jsonify }}
+  },
+  "organizer": {"@id": {{ base | append: "/#place" | jsonify }}}
+}
+</script>
+{%- endif -%}
+{%- endfor -%}

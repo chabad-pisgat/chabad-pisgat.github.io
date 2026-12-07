@@ -1,0 +1,1 @@
+{% assign _t = include.p | remove: "-" | remove: " " %}{% assign _f = _t | slice: 0 %}{% if _f == "0" %}{% assign _t = _t | slice: 1, 20 | prepend: "+972" %}{% endif %}{{ _t }}

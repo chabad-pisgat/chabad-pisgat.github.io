@@ -1,0 +1,46 @@
+{%- comment -%}
+  ניהול הסכמה (Consent Manager). מופעל ע"י assets/consent.js.
+  כלים לא־הכרחיים (כרגע רק GoatCounter, אם הוזן קוד ב-site.yml) נטענים רק אחרי הסכמה אקטיבית.
+  כשאין כלי לא־הכרחי – אין באנר, ויש רק חלון "הגדרות פרטיות ועוגיות" שמסביר ומאפשר מחיקה.
+{%- endcomment -%}
+{%- assign s = site.data.site -%}{%- assign L = site.data.legal -%}
+{%- assign gc_on = false -%}{%- if s.goatcounter_code != "" and s.goatcounter_code -%}{%- assign gc_on = true -%}{%- endif -%}
+<div id="privacy-cfg" hidden data-version="{{ L.policy_version | escape }}"{% if gc_on %} data-gc="https://{{ s.goatcounter_code | escape }}.goatcounter.com/count"{% endif %}></div>
+{%- if gc_on %}
+<dialog class="pv pv-banner" id="pv-banner" aria-labelledby="pv-banner-h" aria-describedby="pv-banner-d">
+<h2 id="pv-banner-h">פרטיות באתר</h2>
+<p id="pv-banner-d">אין באתר עוגיות או פרסומות. נשמח להפעיל סטטיסטיקת ביקורים אנונימית (GoatCounter, בלי עוגיות) כדי לדעת אילו עמודים מועילים. היא תופעל רק אם תאשרו. <a href="{{ '/privacy/' | relative_url }}">מדיניות הפרטיות</a></p>
+<div class="pv-btns">
+<button type="button" class="pv-b" data-pv="all">אישור הכל</button>
+<button type="button" class="pv-b" data-pv="none">דחיית לא־הכרחיים</button>
+<button type="button" class="pv-b" data-pv="custom">התאמה אישית</button>
+</div>
+</dialog>
+{%- endif %}
+<dialog class="pv pv-settings" id="pv-settings" aria-labelledby="pv-h">
+<div class="pv-top"><h2 id="pv-h">הגדרות פרטיות ועוגיות</h2><button type="button" class="pv-x" data-pv="close" aria-label="סגירה">×</button></div>
+<p>האתר <b>לא משתמש בעוגיות</b>. אלה הדברים שנשמרים במכשיר שלכם, ושום דבר מהם לא נשלח אלינו:</p>
+<fieldset class="pv-cat">
+<legend>הכרחיים – תמיד פעילים</legend>
+<p>העדפות תפריט הנגישות, וזכירת הבחירה בחלון הזה (כולל תאריך וגרסת המדיניות).</p>
+</fieldset>
+<fieldset class="pv-cat">
+<legend>סטטיסטיקה</legend>
+{%- if gc_on %}
+<label class="pv-sw"><input type="checkbox" id="pv-analytics"> סטטיסטיקת ביקורים אנונימית (GoatCounter): כתובת העמוד, מאיפה הגעתם, סוג הדפדפן וגודל המסך. בלי עוגיות ובלי שמירת כתובת IP.</label>
+{%- else %}
+<p>אין באתר כלי סטטיסטיקה, מעקב או פרסום. אין מה להפעיל או לכבות.</p>
+{%- endif %}
+</fieldset>
+<p class="pv-status" id="pv-status" role="status"></p>
+<div class="pv-btns">
+{%- if gc_on %}
+<button type="button" class="pv-b" data-pv="all">אישור הכל</button>
+<button type="button" class="pv-b" data-pv="none">דחיית לא־הכרחיים</button>
+<button type="button" class="pv-b" data-pv="save">שמירת הבחירה</button>
+{%- else %}
+<button type="button" class="pv-b" data-pv="close">סגירה</button>
+{%- endif %}
+</div>
+<p class="pv-foot"><button type="button" class="linkbtn" data-pv="clear">מחיקת כל מה שנשמר במכשיר</button> · <a href="{{ '/privacy/' | relative_url }}">מדיניות הפרטיות</a></p>
+</dialog>

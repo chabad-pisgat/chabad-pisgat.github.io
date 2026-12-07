@@ -1,0 +1,21 @@
+---
+layout: default
+title: לאורך השנה
+permalink: /year/
+description: "חגים ומועדים בבית חב\"ד פסגת זאב: ימים נוראים, פדיון כפרות, סוכה, חנוכה בכיכר, מצות, ל\"ג בעומר ושבועות."
+---
+{% include vars.html %}
+<header class="page-head wrap">
+<h1 class="h2 rv"><span class="lt">לאורך</span> <b>השנה</b></h1>
+<a class="lnk rv" href="{{ '/events/' | relative_url }}">לאירועים הקרובים{{ arr }}</a>
+</header>
+<section class="inner-sec wrap" aria-label="חגים ומועדים">
+<ul class="cards cards-grid">
+{% for a in site.data.activities %}{% if a.category == "מועדים" %}<li class="card rv">
+<div class="tile t{% cycle '1','2','3','4' %}{% if a.image != "" and a.image %} has-img{% endif %}" aria-hidden="true">{% if a.image != "" and a.image %}<img src="{{ a.image | relative_url }}" alt="" loading="lazy">{% endif %}<span class="tile-w">{{ a.when }}</span>{% unless a.image != "" and a.image %}<span class="tile-f">{% include flag.html %}</span>{% endunless %}<span class="notch">{{ arr }}</span></div>
+<h2>{{ a.title }}</h2>
+<p class="card-t">{{ a.text }}{% if a.phone %} {% if a.contact %}{{ a.contact }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone }}</a>{% endif %}</p>
+{% if a.why != "" and a.why %}<p class="card-why">{{ a.why }}</p>{% endif %}
+</li>
+{% endif %}{% endfor %}</ul>
+</section>

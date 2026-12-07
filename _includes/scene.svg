@@ -1,0 +1,24 @@
+<svg class="{{ include.c | default: 'scene' }}" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"{% if include.p %} aria-hidden="true" focusable="false"{% else %} role="img" aria-label="איור: בית חב&quot;ד מואר בערב על רקע בנייני פסגת זאב"{% endif %}>
+<defs>
+<linearGradient id="{{ include.p }}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#690020"/><stop offset=".6" stop-color="#b8475a"/><stop offset="1" stop-color="#F68B29"/></linearGradient>
+<linearGradient id="{{ include.p }}stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6cc"/><stop offset="1" stop-color="#cdb791"/></linearGradient>
+<radialGradient id="{{ include.p }}lt"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+<g id="{{ include.p }}win"><rect width="14" height="18" rx="7" fill="#ffd77a"/></g>
+<g id="{{ include.p }}bld"><rect width="46" height="90" fill="#b9a37e"/><rect width="6" height="90" x="40" fill="#9d8866"/></g>
+</defs>
+<rect width="640" height="360" fill="url(#{{ include.p }}sky)"/>
+<circle cx="120" cy="250" r="46" fill="#ffd28a" opacity=".85"/>
+<path d="M0 250 Q120 205 240 240 T470 225 T640 235 V360 H0Z" fill="#7a2a3c"/>
+<use href="#{{ include.p }}bld" x="40" y="200"/><use href="#{{ include.p }}bld" x="96" y="215"/><use href="#{{ include.p }}bld" x="470" y="190"/><use href="#{{ include.p }}bld" x="530" y="210"/><use href="#{{ include.p }}bld" x="585" y="198"/>
+<path d="M0 290 Q160 250 320 280 T640 275 V360 H0Z" fill="#55152a"/>
+<rect x="215" y="160" width="210" height="160" fill="url(#{{ include.p }}stone)"/>
+<rect x="405" y="160" width="20" height="160" fill="#b59f78"/>
+<path d="M205 162 L320 108 L435 162Z" fill="#690020"/>
+<path d="M320 108 L435 162 L420 162 L320 116Z" fill="#4a0016"/>
+<circle cx="320" cy="225" r="85" fill="url(#{{ include.p }}lt)" opacity=".55"/>
+<g class="glow"><use href="#{{ include.p }}win" x="240" y="190"/><use href="#{{ include.p }}win" x="275" y="190"/><use href="#{{ include.p }}win" x="352" y="190"/><use href="#{{ include.p }}win" x="387" y="190"/></g>
+<rect x="298" y="246" width="44" height="74" rx="22" fill="#ffd77a"/><rect x="302" y="250" width="36" height="70" rx="18" fill="#9c2a22"/>
+<rect x="246" y="137" width="148" height="26" rx="4" fill="#fffaf1"/>
+<text x="320" y="156" text-anchor="middle" font-family="Frank Ruhl Libre,serif" font-size="17" font-weight="700" fill="#690020">בית חב"ד</text>
+<path d="M0 320 H640 V360 H0Z" fill="#3a0d1c"/>
+</svg>

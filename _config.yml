@@ -1,0 +1,9 @@
+# הגדרות טכניות. לשנות רק את url אם הכתובת של האתר משתנה.
+title: בית חב"ד פסגת זאב
+url: "https://yehudakalimian.github.io"
+baseurl: "/chabad-pisgat"
+lang: he
+timezone: Asia/Jerusalem
+markdown: kramdown
+exclude: [scripts, chabad-pisgat-upload.zip, README.md, DESIGN.md, "מדריך-השקה.md", Gemfile, Gemfile.lock, vendor]
+include: [".well-known"]

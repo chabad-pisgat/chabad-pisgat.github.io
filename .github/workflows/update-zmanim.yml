@@ -1,0 +1,20 @@
+# מעדכן את זמני השקיעה, המנחה והדלקת הנרות (מ־Hebcal) פעם בחודש, ל־13 החודשים הבאים
+name: update-zmanim
+on:
+  schedule:
+    - cron: "11 2 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_zmanim.py
+      - run: |
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git config user.name "zmanim-bot"
+          git config user.email "zmanim-bot@users.noreply.github.com"
+          git commit -am "עדכון זמני תפילה אוטומטי (Hebcal)"
+          git push

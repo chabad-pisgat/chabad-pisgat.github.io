@@ -1,0 +1,61 @@
+name: בית חב"ד פסגת זאב
+area: פסגת זאב מזרח
+street: רחוב יוסף נדבה 1
+city: ירושלים
+rabbi_name: הרב סימן קלימיאן
+rabbi_phone: 058-4577055
+rabbi_title: שליח הרבי ורב בית הכנסת
+rebbetzin_name: הרבנית אילה קלימיאן
+rebbetzin_phone: 058-4577066
+email: ""
+whatsapp_group: ""
+facebook: ""
+instagram: ""
+youtube: "https://www.youtube.com/@Rabbi-Siman-Kalmian"
+logo: /assets/images/logo.webp
+about: >-
+  בית חב"ד פסגת זאב מזרח – בית חם לכל יהודי: בית כנסת עם תפילות בכל יום,
+  שיעורי תורה, פעילות לילדים ולמשפחות בחגים ובחופשות, וקמחא דפסחא ועזרה לנזקקים לפני החגים.
+  פועלים בשכונה כבר מעל 30 שנה. לא צריך להיות דתי כדי להגיע – בואו כמו שאתם.
+prayers:
+  - name: שחרית
+    time: "9:20"
+    note: ""
+  - name: מנחה וערבית
+    time: 5 דקות לפני השקיעה
+    note: מנחה וערבית ברצף
+# שחרית בשבת (חורף / קיץ). בשבת מברכים – בהערה
+shabbat_prayers:
+  - name: שחרית שבת – חורף
+    time: "9:00"
+    note: "שבת מברכים: 9:30"
+  - name: שחרית שבת – קיץ
+    time: "9:30"
+    note: "שבת מברכים: 10:00"
+  - name: מנחה בשבת
+    time: בשעת הדלקת הנרות
+    note: ""
+  - name: ערבית במוצאי שבת
+    time: מיד בצאת השבת
+    note: ""
+# קבלת שבת – האחראי מעדכן כל שבוע (למשל 16:20). ריק = "מתעדכן כל שבוע"
+kabbalat_shabbat: ""
+# כמה שנים בית חב"ד פועל בשכונה (למשפט "מעל 30 שנה")
+years: "30"
+building_accessibility: הכניסה לבית חב"ד היא במדרגות, ואין כרגע גישה נגישה לכיסא גלגלים. אם קשה לכם לעלות מדרגות – התקשרו לפני ההגעה, ונשמח לעזור או למצוא פתרון אחר.
+google_site_verification: ""
+bing_site_verification: ""
+# באנגלית – לבוטים ולתיירים
+name_en: Chabad House of Pisgat Ze'ev East
+address_en: 1 Yosef Nadava St., Pisgat Ze'ev East, Jerusalem, Israel
+staff_en: Rabbi Siman Klimian and Rebbetzin Ayala Klimian
+# עיצוב הכותרת: auto = חנוכייה בתלת־ממד בימי חנוכה (מעל תמונת הפתיחה); illustration = בלי חנוכייה; menorah3d = תמיד חנוכייה
+hero_style: illustration
+# סטטיסטיקה (GoatCounter) – להדביק כאן את שם החשבון אחרי פתיחתו. ריק = כבוי
+goatcounter_code: ""
+# גבאי בית הכנסת (טלפון לא חובה)
+gabbaim:
+  - name: ציון אילוז
+    phone: ""
+  - name: שמעון חסון
+    phone: ""

@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- assign s = site.data.site -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+# {{ s.name }} ({{ s.area }}, {{ s.city }})
+
+> {{ s.about | strip }}
+
+- כתובת: {{ s.street }}, {{ s.area }}, {{ s.city }}
+- {{ s.rabbi_name }}{% if s.rabbi_title %} ({{ s.rabbi_title }}){% endif %}: {{ s.rabbi_phone }}
+- {{ s.rebbetzin_name }}: {{ s.rebbetzin_phone }}
+{% if s.gabbaim.size > 0 %}- גבאי בית הכנסת: {% for g in s.gabbaim %}{{ g.name }}{% if g.phone != "" and g.phone %} {{ g.phone }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+{% endif %}
+- אתר: {{ site.url }}{{ site.baseurl }}/
+- עמודים: תפילות ושיעורים {{ site.url }}{{ site.baseurl }}/weekly/ · לאורך השנה {{ site.url }}{{ site.baseurl }}/year/ · אירועים {{ site.url }}{{ site.baseurl }}/events/ · עלינו {{ site.url }}{{ site.baseurl }}/about/ · שאלות נפוצות {{ site.url }}{{ site.baseurl }}/faq/
+- מידע משפטי: מדיניות פרטיות {{ site.url }}{{ site.baseurl }}/privacy/ · תנאי שימוש {{ site.url }}{{ site.baseurl }}/terms/ · הצהרת נגישות {{ site.url }}{{ site.baseurl }}/accessibility/
+- עודכן: {{ site.time | date: "%Y-%m-%d" }}
+
+## אירועים ופעילויות קרובים
+{% assign evs = site.data.events | sort: "date" -%}
+{% for e in evs -%}{% assign d = e.date | date: "%Y-%m-%d" -%}{% if d >= today -%}
+- {{ d }}{% if e.start_time != "" and e.start_time %} {{ e.start_time }}{% if e.end_time != "" and e.end_time %}-{{ e.end_time }}{% endif %}{% endif %}: {{ e.title }}{% if e.audience != "" and e.audience %} ({{ e.audience }}){% endif %}{% if e.free %}, ללא עלות{% elsif e.price != "" and e.price %}, {{ e.price }}{% endif %}. {{ e.description }}
+{% endif %}{% endfor %}
+## זמני תפילה
+{% for p in s.prayers %}- {{ p.name }}: {{ p.time }}{% if p.note != "" %} ({{ p.note }}){% endif %}
+{% endfor %}- קבלת שבת: {% if s.kabbalat_shabbat != "" and s.kabbalat_shabbat %}{{ s.kabbalat_shabbat }}{% else %}מתעדכן כל שבוע{% endif %}
+- התוועדות: מיד אחרי תפילת שחרית בשבת
+{% for p in s.shabbat_prayers %}- {{ p.name }}: {{ p.time }}{% if p.note != "" and p.note %} ({{ p.note }}){% endif %}
+{% endfor %}
+## פעילות קבועה
+{% for a in site.data.activities %}- {{ a.title }}{% if a.when %} ({{ a.when }}){% endif %}: {{ a.text }}{% if a.why %} {{ a.why }}{% endif %}{% if a.phone %} טלפון: {{ a.contact }} {{ a.phone }}.{% endif %}
+{% endfor %}
+## English
+{{ s.name_en }}, {{ s.address_en }}. Led by {{ s.staff_en }}. Prayers, Torah classes, holiday and school-vacation activities for children and families. Everyone welcome. Phone: {% include tel.html p=s.rabbi_phone %}.

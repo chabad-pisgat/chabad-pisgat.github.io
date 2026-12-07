@@ -1,0 +1,3 @@
+{%- comment -%}ערך מ-legal.yml: אם ריק או מסומן [TODO] – מציג טקסט חלופי (ברירת מחדל "יעודכן בקרוב"; fallback="" = לא להציג כלום).{%- endcomment -%}
+{%- assign lv_v = include.v | default: "" | strip -%}
+{%- if lv_v == "" or lv_v contains "[TODO]" -%}{%- if include.fallback == nil -%}יעודכן בקרוב{%- else -%}{{ include.fallback }}{%- endif -%}{%- else -%}{{ lv_v }}{%- endif -%}
