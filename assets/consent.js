@@ -27,7 +27,10 @@
     if (!gcUrl || gcLoaded) return;
     gcLoaded = true;
     var sc = document.createElement('script');
-    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    /* גרסה קבועה + SRI: אם הקובץ בשרת של GoatCounter ישתנה, הדפדפן יסרב להריץ אותו */
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.v4.js';
+    sc.integrity = 'sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+';
+    sc.crossOrigin = 'anonymous';
     sc.setAttribute('data-goatcounter', gcUrl);
     document.body.appendChild(sc);
   }

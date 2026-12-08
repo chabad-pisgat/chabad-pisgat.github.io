@@ -5,32 +5,31 @@
 {
   "@context": "https://schema.org",
   "@type": ["PlaceOfWorship", "Synagogue"],
-  "@id": {{ base | append: "/#place" | jsonify }},
-  "name": {{ s.name | jsonify }},
+  "@id": {{ base | append: "/#place" | jsonify | replace: "<", "\u003c" }},
+  "name": {{ s.name | jsonify | replace: "<", "\u003c" }},
   "alternateName": ["Chabad House Pisgat Zeev", "Chabad of Pisgat Ze'ev East, Jerusalem", "חב\"ד פסגת זאב מזרח"],
-  "description": {{ s.about | strip | jsonify }},
-  "url": {{ base | append: "/" | jsonify }},
-  "telephone": {{ rt | jsonify }},
-  {%- if s.email != "" %}"email": {{ s.email | jsonify }},{% endif %}
+  "description": {{ s.about | strip | jsonify | replace: "<", "\u003c" }},
+  "url": {{ base | append: "/" | jsonify | replace: "<", "\u003c" }},
+  "telephone": {{ rt | jsonify | replace: "<", "\u003c" }},
+  {%- comment %}em = המייל אחרי הבדיקה ב-_layouts/default.html{% endcomment -%}
+  {%- if em != "" and em contains "." %}"email": {{ em | jsonify | replace: "<", "\u003c" }},{% endif %}
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": {{ s.street | remove: "רחוב " | jsonify }},
-    "addressLocality": {{ s.city | jsonify }},
-    "addressRegion": {{ s.area | jsonify }},
+    "streetAddress": {{ s.street | remove: "רחוב " | jsonify | replace: "<", "\u003c" }},
+    "addressLocality": {{ s.city | jsonify | replace: "<", "\u003c" }},
+    "addressRegion": {{ s.area | jsonify | replace: "<", "\u003c" }},
     "addressCountry": "IL"
   },
   "areaServed": ["פסגת זאב", "פסגת זאב מזרח", "צפון ירושלים", "ירושלים"],
   "employee": [
-    {"@type": "Person", "name": {{ s.rabbi_name | jsonify }}, "jobTitle": {{ s.rabbi_title | default: "שליח חב\"ד" | jsonify }}},
-    {"@type": "Person", "name": {{ s.rebbetzin_name | jsonify }}, "jobTitle": "שלוחה"}{% for g in s.gabbaim %},
-    {"@type": "Person", "name": {{ g.name | jsonify }}, "jobTitle": "גבאי בית הכנסת"}{% endfor %}
+    {"@type": "Person", "name": {{ s.rabbi_name | jsonify | replace: "<", "\u003c" }}, "jobTitle": {{ s.rabbi_title | default: 'שליח חב"ד' | jsonify | replace: "<", "\u003c" }}},
+    {"@type": "Person", "name": {{ s.rebbetzin_name | jsonify | replace: "<", "\u003c" }}, "jobTitle": "שלוחה"}
   ]
   {%- assign same = "" | split: "" -%}
-  {%- if s.facebook != "" %}{% assign same = same | push: s.facebook %}{% endif -%}
-  {%- if s.instagram != "" %}{% assign same = same | push: s.instagram %}{% endif -%}
-  {%- if s.youtube != "" and s.youtube %}{% assign same = same | push: s.youtube %}{% endif -%}
+  {%- assign _links = "" | split: "" | push: s.facebook | push: s.instagram | push: s.youtube -%}
+  {%- for _l in _links %}{% capture _su %}{% include safe-url.html u=_l p="https://" %}{% endcapture %}{% if _su != "" %}{% assign same = same | push: _su %}{% endif %}{% endfor -%}
   {%- if same.size > 0 %},
-  "sameAs": {{ same | jsonify }}{% endif %}
+  "sameAs": {{ same | jsonify | replace: "<", "\u003c" }}{% endif %}
 }
 </script>
 {%- assign today = site.time | date: "%Y-%m-%d" -%}
@@ -45,21 +44,21 @@
 {
   "@context": "https://schema.org",
   "@type": "Event",
-  "name": {{ e.title | append: " – " | append: s.name | jsonify }},
-  "description": {{ e.description | default: e.title | jsonify }},
-  "startDate": {{ sd | jsonify }},
-  {%- if ed != "" %}"endDate": {{ ed | jsonify }},{% endif %}
+  "name": {{ e.title | append: " – " | append: s.name | jsonify | replace: "<", "\u003c" }},
+  "description": {{ e.description | default: e.title | jsonify | replace: "<", "\u003c" }},
+  "startDate": {{ sd | jsonify | replace: "<", "\u003c" }},
+  {%- if ed != "" %}"endDate": {{ ed | jsonify | replace: "<", "\u003c" }},{% endif %}
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "inLanguage": "he",
-  {%- if e.audience != "" and e.audience %}"audience": {"@type": "Audience", "audienceType": {{ e.audience | jsonify }}},{% endif %}
+  {%- if e.audience != "" and e.audience %}"audience": {"@type": "Audience", "audienceType": {{ e.audience | jsonify | replace: "<", "\u003c" }}},{% endif %}
   {%- if e.free %}"isAccessibleForFree": true,{% endif %}
   "location": {
     "@type": "Place",
-    "name": {{ e.place | default: s.name | jsonify }},
-    "address": {{ s.street | append: ", " | append: s.area | append: ", " | append: s.city | jsonify }}
+    "name": {{ e.place | default: s.name | jsonify | replace: "<", "\u003c" }},
+    "address": {{ s.street | append: ", " | append: s.area | append: ", " | append: s.city | jsonify | replace: "<", "\u003c" }}
   },
-  "organizer": {"@id": {{ base | append: "/#place" | jsonify }}}
+  "organizer": {"@id": {{ base | append: "/#place" | jsonify | replace: "<", "\u003c" }}}
 }
 </script>
 {%- endif -%}

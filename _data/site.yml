@@ -51,8 +51,6 @@ address_en: 1 Yosef Nadava St., Pisgat Ze'ev East, Jerusalem, Israel
 staff_en: Rabbi Siman Klimian and Rebbetzin Ayala Klimian
 # עיצוב הכותרת: auto = חנוכייה בתלת־ממד בימי חנוכה (מעל תמונת הפתיחה); illustration = בלי חנוכייה; menorah3d = תמיד חנוכייה
 hero_style: illustration
-# סטטיסטיקה (GoatCounter) – להדביק כאן את שם החשבון אחרי פתיחתו. ריק = כבוי
-goatcounter_code: ""
 # גבאי בית הכנסת (טלפון לא חובה)
 gabbaim:
   - name: ציון אילוז

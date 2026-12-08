@@ -1,0 +1,4 @@
+{%- comment -%}קוד GoatCounter מ-_config.yml (goatcounter). מאושר רק אם הוא אותיות לטיניות קטנות, ספרות ומקף (עד 63 תווים) – אחרת הסטטיסטיקה כבויה. מגדיר את המשתנה gcode.{%- endcomment -%}
+{%- assign gcode = site.goatcounter | default: "" | strip | downcase -%}
+{%- assign _rest = gcode -%}{%- assign _ok = "abcdefghijklmnopqrstuvwxyz0123456789-" | split: "" -%}{%- for _c in _ok -%}{%- assign _rest = _rest | remove: _c -%}{%- endfor -%}
+{%- if _rest != "" or gcode.size > 63 -%}{%- assign gcode = "" -%}{%- endif -%}

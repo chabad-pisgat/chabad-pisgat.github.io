@@ -7,18 +7,18 @@ description: "שאלות ותשובות על בית חב\"ד פסגת זאב: ת
 {% include vars.html %}
 <header class="page-head wrap">
 <h1 class="h2 rv"><span class="lt">שאלות</span> <b>נפוצות</b></h1>
-<a class="lnk rv" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener">שאלו את הרב{{ arr }}</a>
+<a class="lnk rv" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener noreferrer">שאלו את הרב{{ arr }}</a>
 </header>
 <section class="adv faq-sec wrap" id="faq" aria-label="שאלות ותשובות">
 <div class="acc-col">
 <div class="faq-card">
 <h2>לא מצאתם תשובה?</h2>
-<p>{{ s.rabbi_name }} ישמח לענות – בטלפון או בוואטסאפ.</p>
-<a class="btn" href="tel:{% include tel.html p=s.rabbi_phone %}">חיוג לרב · {{ s.rabbi_phone }}</a>
-<a class="btn-o" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener">וואטסאפ</a>
+<p>{{ s.rabbi_name | escape }} ישמח לענות – בטלפון או בוואטסאפ.</p>
+<a class="btn" href="tel:{% include tel.html p=s.rabbi_phone %}">חיוג לרב · {{ s.rabbi_phone | escape }}</a>
+<a class="btn-o" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener noreferrer">וואטסאפ</a>
 </div>
 </div>
 <div class="acc">
-{% for f in site.data.faq %}<details name="faq"{% if forloop.first %} open{% endif %}><summary><h2>{{ arr }}{{ f.q }}</h2></summary><div class="acc-b"><p>{{ f.a }}</p></div></details>
+{% for f in site.data.faq %}<details name="faq"{% if forloop.first %} open{% endif %}><summary><h2>{{ arr }}{{ f.q | escape }}</h2></summary><div class="acc-b"><p>{{ f.a | escape }}</p></div></details>
 {% endfor %}</div>
 </section>

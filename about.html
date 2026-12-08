@@ -11,42 +11,42 @@ description: "בית חב\"ד פסגת זאב מזרח – מעל 30 שנה בש
 </header>
 <section class="about wrap" id="about" aria-labelledby="about-h">
 <div class="ab-side">
-<p class="big rv"><span class="big-1">מעל</span><span class="stack" aria-hidden="true"><i class="chev"></i></span><br><span>{{ s.years | default: "30" }} שנה</span></p>
+<p class="big rv"><span class="big-1">מעל</span><span class="stack" aria-hidden="true"><i class="chev"></i></span><br><span>{{ s.years | default: "30" | escape }} שנה</span></p>
 <h2 id="about-h" class="h2 rv">של בית חם לכל יהודי<br>בפסגת זאב</h2>
 <a class="lnk lnk-lg rv" href="{{ '/weekly/' | relative_url }}">מה יש אצלנו{{ arr }}</a>
 </div>
 <div class="ab-text">
 <p class="reveal">תפילה, לימוד ושמחה – לגברים, לנשים, לילדים ולכל המשפחה.</p>
-<p class="ab-body">{{ s.about }}</p>
+<p class="ab-body">{{ s.about | escape }}</p>
 </div>
 </section>
 
 <section class="sec wrap" id="people" aria-labelledby="people-h">
 <div class="sec-head">
 <h2 id="people-h" class="h2 rv"><span class="lt">הרב</span> <b>והרבנית</b></h2>
-<a class="lnk rv" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener">שלחו הודעה{{ arr }}</a>
+<a class="lnk rv" href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener noreferrer">שלחו הודעה{{ arr }}</a>
 </div>
 <div class="people">
 <article class="person rv">
 <div class="tile t1" aria-hidden="true"><span class="tile-w big-w">הרב</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div>
-<h3>{{ s.rabbi_name }}</h3>
-<p class="meta"><span>{{ s.rabbi_title | default: 'שליח חב"ד בפסגת זאב מזרח' }}</span></p>
+<h3>{{ s.rabbi_name | escape }}</h3>
+<p class="meta"><span>{{ s.rabbi_title | default: 'שליח חב"ד בפסגת זאב מזרח' | escape }}</span></p>
 <p>מוסר שיעורי תורה, מלווה משפחות ושמח לעזור בכל שאלה – מבדיקת תפילין ומזוזות ועד שיחה טובה. אפשר לצפות בשיעורים שלו ביוטיוב.</p>
-<p class="meta links"><a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone }}</a><a href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener">וואטסאפ</a>{% if s.youtube != "" and s.youtube %}<a href="{{ s.youtube }}" rel="noopener">יוטיוב</a>{% endif %}</p>
+<p class="meta links"><a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone | escape }}</a><a href="https://wa.me/{% include wa.html p=s.rabbi_phone %}" rel="noopener noreferrer">וואטסאפ</a>{% capture yt %}{% include safe-url.html u=s.youtube p="https://" %}{% endcapture %}{% if yt != "" %}<a href="{{ yt | escape }}" rel="noopener noreferrer">יוטיוב</a>{% endif %}</p>
 </article>
 <article class="person rv">
 <div class="tile t2" aria-hidden="true"><span class="tile-w big-w">הרבנית</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div>
-<h3>{{ s.rebbetzin_name }}</h3>
+<h3>{{ s.rebbetzin_name | escape }}</h3>
 <p class="meta"><span>שלוחה</span><span>שפרה ופועה</span></p>
 <p>מובילה את הפעילות לנשים ולמשפחות, ואת "שפרה ופועה" – עזרה ליולדות ולמשפחות אחרי לידה. תמיד אפשר לפנות אליה, בכל עניין.</p>
-<p class="meta links"><a href="tel:{% include tel.html p=s.rebbetzin_phone %}">{{ s.rebbetzin_phone }}</a><a href="https://wa.me/{% include wa.html p=s.rebbetzin_phone %}" rel="noopener">וואטסאפ</a></p>
+<p class="meta links"><a href="tel:{% include tel.html p=s.rebbetzin_phone %}">{{ s.rebbetzin_phone | escape }}</a><a href="https://wa.me/{% include wa.html p=s.rebbetzin_phone %}" rel="noopener noreferrer">וואטסאפ</a></p>
 </article>
 {% if s.gabbaim.size > 0 %}<article class="person rv">
 <div class="tile t3" aria-hidden="true"><span class="tile-w big-w">הגבאים</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div>
-<h3>{% for g in s.gabbaim %}{{ g.name }}{% unless forloop.last %}{% if forloop.rindex == 2 %} ו{% else %}, {% endif %}{% endunless %}{% endfor %}</h3>
+<h3>{% for g in s.gabbaim %}{{ g.name | escape }}{% unless forloop.last %}{% if forloop.rindex == 2 %} ו{% else %}, {% endif %}{% endunless %}{% endfor %}</h3>
 <p class="meta"><span>גבאי בית הכנסת</span></p>
 <p>גבאי בית הכנסת. מוזמנים לפנות אליהם בכל עניין של התפילות בבית הכנסת.</p>
-{% capture gp %}{% for g in s.gabbaim %}{% if g.phone != "" and g.phone %}<a href="tel:{% include tel.html p=g.phone %}">{{ g.name | split: " " | first }}: {{ g.phone }}</a>{% endif %}{% endfor %}{% endcapture %}{% if gp != "" %}<p class="meta links">{{ gp }}</p>{% endif %}
+{% capture gp %}{% for g in s.gabbaim %}{% if g.phone != "" and g.phone %}<a href="tel:{% include tel.html p=g.phone %}">{{ g.name | split: " " | first | escape }}: {{ g.phone | escape }}</a>{% endif %}{% endfor %}{% endcapture %}{% if gp != "" %}<p class="meta links">{{ gp }}</p>{% endif %}
 </article>{% endif %}
 </div>
 </section>
