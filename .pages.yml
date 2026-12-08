@@ -58,6 +58,9 @@ content:
         label: קישור לטופס הרשמה חיצוני (לא חובה)
         description: רק אם צריך. טופס חיצוני אוסף מידע אישי – לבקש מינימום פרטים ולמחוק אחרי האירוע
         type: string
+        pattern:
+          regex: '^$|^https://[^\s"<>]+$'
+          message: קישור שמתחיל ב־https://
       - name: description
         label: תיאור
         description: כתבו במשפטים מלאים מה יהיה. ככל שמפורט יותר – הבוטים של הבינה המלאכותית ימליצו טוב יותר.
@@ -73,15 +76,15 @@ content:
       - { name: city, label: עיר, type: string }
       - { name: about, label: משפט פתיחה / אודות, type: text }
       - { name: rabbi_name, label: שם הרב, type: string }
-      - { name: rabbi_phone, label: טלפון הרב, type: string }
+      - { name: rabbi_phone, label: טלפון הרב, type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
       - { name: rabbi_title, label: תפקיד הרב, type: string }
       - { name: rebbetzin_name, label: שם הרבנית, type: string }
-      - { name: rebbetzin_phone, label: טלפון הרבנית, type: string }
-      - { name: email, label: מייל (לא חובה), type: string }
-      - { name: whatsapp_group, label: קישור לערוץ העדכונים בוואטסאפ, type: string, description: "מומלץ ערוץ ולא קבוצה – בערוץ המספרים של המצטרפים לא גלויים. ריק = הודעה לרב" }
-      - { name: facebook, label: קישור לפייסבוק, type: string }
-      - { name: instagram, label: קישור לאינסטגרם, type: string }
-      - { name: youtube, label: קישור ליוטיוב, type: string }
+      - { name: rebbetzin_phone, label: טלפון הרבנית, type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
+      - { name: email, label: מייל (לא חובה), type: string, pattern: { regex: '^$|^[^@\s:/<>"]+@[^@\s:/<>"]+\.[a-zA-Z]{2,}$', message: 'כתובת מייל, למשל info@example.co.il' } }
+      - { name: whatsapp_group, label: קישור לערוץ העדכונים בוואטסאפ, type: string, description: "מומלץ ערוץ ולא קבוצה – בערוץ המספרים של המצטרפים לא גלויים. ריק = הודעה לרב", pattern: { regex: '^$|^https://(chat\.whatsapp\.com/[A-Za-z0-9]+|(www\.)?whatsapp\.com/channel/[A-Za-z0-9]+)$', message: 'קישור שמתחיל ב־https://whatsapp.com/channel/ או https://chat.whatsapp.com/' } }
+      - { name: facebook, label: קישור לפייסבוק, type: string, pattern: { regex: '^$|^https://(www\.)?facebook\.com/\S+$', message: 'קישור שמתחיל ב־https://www.facebook.com/' } }
+      - { name: instagram, label: קישור לאינסטגרם, type: string, pattern: { regex: '^$|^https://(www\.)?instagram\.com/\S+$', message: 'קישור שמתחיל ב־https://www.instagram.com/' } }
+      - { name: youtube, label: קישור ליוטיוב, type: string, pattern: { regex: '^$|^https://(www\.)?(youtube\.com|youtu\.be)/\S+$', message: 'קישור שמתחיל ב־https://www.youtube.com/' } }
       - name: logo
         label: לוגו (לא חובה)
         description: להעלות רק לוגו שיש לכם זכות להשתמש בו.
@@ -122,10 +125,10 @@ content:
         list: true
         fields:
           - { name: name, label: שם, type: string }
-          - { name: phone, label: טלפון (לא חובה), type: string }
-      - { name: donate_link, label: "תרומה: קישור לדף תרומה מאובטח", type: string, description: "ריק = לא מוצג" }
+          - { name: phone, label: טלפון (לא חובה), type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
+      - { name: donate_link, label: "תרומה: קישור לדף תרומה מאובטח", type: string, description: "ריק = לא מוצג", pattern: { regex: '^$|^https://[^\s"<>]+$', message: 'קישור שמתחיל ב־https://' } }
       - { name: donate_link_label, label: "תרומה: טקסט הכפתור", type: string }
-      - { name: donate_bit, label: "תרומה: מספר לביט", type: string }
+      - { name: donate_bit, label: "תרומה: מספר לביט", type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
       - { name: donate_bank_name, label: "תרומה: שם הבנק", type: string }
       - { name: donate_bank_branch, label: "תרומה: סניף", type: string }
       - { name: donate_bank_account, label: "תרומה: מספר חשבון", type: string }
@@ -134,10 +137,9 @@ content:
       - { name: kiddush_dedication, label: הקדשת הקידוש השבוע, type: string, description: "שורה בזמני השבוע. רק בהסכמת המקדיש. ריק = לא מוצג" }
       - { name: banner_days, label: "באנר החג הקרוב: כמה ימים לפני", type: string }
       - { name: mikveh, label: מקווה קרוב (כתובת ושעות), type: string }
-      - { name: chametz_link, label: קישור למכירת חמץ אונליין, type: string, description: "מוצג בבאנר לפני פסח. ריק = לא מוצג" }
-      - { name: goatcounter_code, label: קוד סטטיסטיקה GoatCounter (ריק = כבוי), type: string }
-      - { name: google_site_verification, label: קוד אימות גוגל (Search Console), type: string }
-      - { name: bing_site_verification, label: קוד אימות בינג, type: string }
+      - { name: chametz_link, label: קישור למכירת חמץ אונליין, type: string, description: "מוצג בבאנר לפני פסח. ריק = לא מוצג", pattern: { regex: '^$|^https://[^\s"<>]+$', message: 'קישור שמתחיל ב־https://' } }
+      - { name: google_site_verification, label: קוד אימות גוגל (Search Console), type: string, pattern: { regex: '^[A-Za-z0-9_-]{0,100}$', message: 'רק הקוד עצמו, בלי תגית meta' } }
+      - { name: bing_site_verification, label: קוד אימות בינג, type: string, pattern: { regex: '^[A-Za-z0-9_-]{0,100}$', message: 'רק הקוד עצמו, בלי תגית meta' } }
   - name: activities
     label: פעילות קבועה
     type: file
@@ -148,7 +150,7 @@ content:
       - { name: category, label: סוג, type: select, options: { values: [מועדים, שירותים] }, description: "מועדים = לפי סדר השנה; שירותים = כל השנה" }
       - { name: when, label: מתי, type: string, description: "למשל: לקראת סוכות / כל יום רביעי, 20:30" }
       - { name: text, label: תיאור, type: text }
-      - { name: image, label: תמונה (לא חובה), type: image, description: "מופיעה בכרטיס בשורת החגים. ילדים – רק באישור ההורים" }
+      - { name: image, label: תמונה (לא חובה), type: image, description: "מופיעה בכרטיס בשורת החגים. ילדים – רק באישור ההורים. נתוני מיקום (GPS) נמחקים מהתמונה אוטומטית" }
       - name: holiday
         label: החג בלוח (לא חובה)
         description: מציג את תאריך החג השנה ומחבר לבאנר "החג הקרוב"
@@ -157,10 +159,10 @@ content:
           values: [rosh-hashana, yom-kippur, sukkot, simchat-torah, chanukah, tu-bishvat, purim, pesach, lag-baomer, shavuot]
       - { name: intro, label: בקצרה על החג (לא חובה), type: text }
       - { name: why, label: הסבר (לא חובה), type: text, description: "מופיע מתחת לתיאור בכרטיס" }
-      - { name: link, label: קישור חיצוני (לא חובה), type: string, description: "למשל פדיון כפרות אונליין" }
+      - { name: link, label: קישור חיצוני (לא חובה), type: string, description: "למשל פדיון כפרות אונליין", pattern: { regex: '^$|^https://[^\s"<>]+$', message: 'קישור שמתחיל ב־https://' } }
       - { name: link_label, label: טקסט הקישור, type: string }
       - { name: contact, label: איש קשר (אם לא הרב), type: string }
-      - { name: phone, label: טלפון איש הקשר, type: string }
+      - { name: phone, label: טלפון איש הקשר, type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
   - name: classes
     label: שיעורים
     type: file
@@ -181,8 +183,8 @@ content:
         label: למי פונים לפרטים
         type: select
         options: { values: [rabbi, rebbetzin] }
-      - { name: weekday, label: "להוספה ליומן: יום בשבוע (0=ראשון ... 6=שבת)", type: number }
-      - { name: start, label: "להוספה ליומן: שעת התחלה (למשל 20:30)", type: string }
+      - { name: weekday, label: "להוספה ליומן: יום בשבוע (0=ראשון ... 6=שבת)", type: number, options: { min: 0, max: 6 } }
+      - { name: start, label: "להוספה ליומן: שעת התחלה (למשל 20:30)", type: string, pattern: { regex: '^$|^([01]?\d|2[0-3]):[0-5]\d$', message: 'שעה בצורה 20:30' } }
   - name: services
     label: במעגל החיים (שירותים)
     type: file
@@ -190,7 +192,7 @@ content:
     list: true
     fields:
       - { name: title, label: שם, type: string, required: true }
-      - { name: id, label: מזהה לכתובת (באנגלית, בלי רווחים), type: string, required: true }
+      - { name: id, label: מזהה לכתובת (באנגלית, בלי רווחים), type: string, required: true, pattern: { regex: '^[a-z0-9-]{1,40}$', message: 'אותיות באנגלית קטנות, ספרות ומקף' } }
       - { name: active, label: מוצג באתר, type: boolean, description: "להפעיל רק לשירות שבאמת ניתן ושהנוסח שלו אושר" }
       - { name: question, label: שאלה לדף הבית (לא חובה), type: string, description: "למשל: עברתם דירה?" }
       - { name: text, label: תיאור, type: text }
@@ -250,7 +252,7 @@ content:
       - { name: org_id, label: מספר עמותה / ח.פ, type: string }
       - { name: address, label: כתובת למכתבים, type: string }
       - { name: privacy_contact_name, label: איש קשר לפניות פרטיות, type: string }
-      - { name: privacy_contact_phone, label: טלפון לפניות פרטיות, type: string }
+      - { name: privacy_contact_phone, label: טלפון לפניות פרטיות, type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
       - { name: privacy_contact_email, label: מייל לפניות פרטיות (לא חובה), type: string }
       - { name: response_days, label: תוך כמה ימים עונים לבקשת עיון/מחיקה, type: string }
       - { name: policy_version, label: גרסת מדיניות הפרטיות, type: string, description: "להעלות (1.0 → 1.1) בכל שינוי מהותי. שינוי מבקש מחדש הסכמה מהמבקרים" }
@@ -259,7 +261,7 @@ content:
       - { name: hosting_country, label: מדינת השרתים, type: string }
       - { name: terms_updated, label: תאריך עדכון תנאי השימוש, type: date, options: { format: yyyy-MM-dd } }
       - { name: accessibility_coordinator, label: רכז/ת נגישות, type: string }
-      - { name: accessibility_phone, label: טלפון רכז/ת הנגישות, type: string }
+      - { name: accessibility_phone, label: טלפון רכז/ת הנגישות, type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
       - { name: accessibility_email, label: מייל לפניות נגישות (לא חובה), type: string }
       - { name: accessibility_updated, label: תאריך עדכון הצהרת הנגישות, type: date, options: { format: yyyy-MM-dd } }
       - { name: accessibility_known_issues, label: מגבלות נגישות ידועות, type: string, list: true, description: "ריק = אין מגבלות ידועות" }

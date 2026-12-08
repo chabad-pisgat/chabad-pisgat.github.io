@@ -10,11 +10,11 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <p class="head-links rv"><button type="button" class="lnk linkbtn print-btn" data-print hidden>הדפסת הלוח{{ arr }}</button><a class="lnk" href="#contact">שאלות? דברו עם הרב{{ arr }}</a></p>
 </header>
 <div class="wrap week-top">
-<p class="stats-date">{% if hd_hebrew %}<span data-z="hebrew">{{ hd_hebrew }}</span>{% endif %}{% if hd_parasha != "" and hd_parasha %}<span data-z="parasha">{{ hd_parasha }}</span>{% endif %}</p>
+<p class="stats-date">{% if hd_hebrew %}<span data-z="hebrew">{{ hd_hebrew | escape }}</span>{% endif %}{% if hd_parasha != "" and hd_parasha %}<span data-z="parasha">{{ hd_parasha | escape }}</span>{% endif %}</p>
 <p class="today" id="today-mincha" hidden></p>
 <p class="today" id="shabbat-note" hidden></p>
 {% include special-times.html %}
-{% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication }}</p>{% endif %}
+{% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication | escape }}</p>{% endif %}
 </div>
 
 <section class="wrap cls-sec" id="classes" aria-labelledby="classes-h">
@@ -26,12 +26,12 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <thead><tr><th scope="col">שיעור</th><th scope="col">מתי</th><th scope="col">למי</th><th scope="col">איפה ומי</th><th scope="col"><span class="vh">פרטים</span></th></tr></thead>
 <tbody>
 {%- for c in site.data.classes -%}{% if c.contact == "rebbetzin" %}{% assign cp = s.rebbetzin_phone %}{% else %}{% assign cp = s.rabbi_phone %}{% endif %}
-<tr data-aud="{{ c.audience }}" data-day="{{ c.day }}">
-<th scope="row">{{ c.title }}<span class="cls-t">{{ c.text }}</span></th>
-<td>{{ c.day }}{% if c.time != "" and c.time %}<br><b>{{ c.time }}</b>{% endif %}</td>
-<td>{{ c.audience }}</td>
-<td>{% if c.place != "" and c.place %}{{ c.place }}{% endif %}{% if c.teacher != "" and c.teacher %}<br>{{ c.teacher }}{% endif %}</td>
-<td class="cls-act">{% capture cmsg %}שלום, אשמח לפרטים על השיעור "{{ c.title }}".{% endcapture %}<a href="{% include wa-link.html p=cp t=cmsg %}" rel="noopener">לפרטים</a>{% if c.weekday and c.start != "" and c.start %}<button type="button" class="linkbtn addcal" hidden data-title="{{ c.title | escape }}" data-weekday="{{ c.weekday }}" data-start="{{ c.start }}" data-place="{{ c.place | default: s.name | escape }}, {{ s.street }}, {{ s.city }}" data-desc="{{ c.text | escape }}">ליומן</button>{% endif %}</td>
+<tr data-aud="{{ c.audience | escape }}" data-day="{{ c.day | escape }}">
+<th scope="row">{{ c.title | escape }}<span class="cls-t">{{ c.text | escape }}</span></th>
+<td>{{ c.day | escape }}{% if c.time != "" and c.time %}<br><b>{{ c.time | escape }}</b>{% endif %}</td>
+<td>{{ c.audience | escape }}</td>
+<td>{% if c.place != "" and c.place %}{{ c.place | escape }}{% endif %}{% if c.teacher != "" and c.teacher %}<br>{{ c.teacher | escape }}{% endif %}</td>
+<td class="cls-act">{% capture cmsg %}שלום, אשמח לפרטים על השיעור "{{ c.title }}".{% endcapture %}<a href="{% include wa-link.html p=cp t=cmsg %}" rel="noopener noreferrer">לפרטים</a>{% if c.weekday and c.start != "" and c.start %}<button type="button" class="linkbtn addcal" hidden data-title="{{ c.title | escape }}" data-weekday="{{ c.weekday | escape }}" data-start="{{ c.start | escape }}" data-place="{{ c.place | default: s.name | escape }}, {{ s.street | escape }}, {{ s.city | escape }}" data-desc="{{ c.text | escape }}">ליומן</button>{% endif %}</td>
 </tr>
 {%- endfor -%}
 </tbody></table></div>
@@ -45,8 +45,8 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <div class="acc-col">
 <h2 id="weekly-h" class="h2 one rv"><b>פעילות</b> <span class="lt">קבועה</span></h2>
 <div class="acc">
-{% assign k = 0 %}{% for a in site.data.activities %}{% if a.category == "שירותים" %}<details name="weekly"{% if k == 0 %} open{% endif %}>{% assign k = 1 %}<summary><h3>{{ arr }}{{ a.title }}</h3></summary><div class="acc-b"><p>{% if a.when %}<b>{{ a.when }}.</b> {% endif %}{{ a.text }}{% if a.phone %} {% if a.contact %}{{ a.contact }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone }}</a>{% endif %}</p></div></details>
-{% endif %}{% endfor %}<details name="weekly"><summary><h3>{{ arr }}בית הכנסת</h3></summary><div class="acc-b"><p>בבית הכנסת שלנו מתפללים בכל יום, באווירה חמה ופשוטה. {% for p in s.prayers %}{{ p.name }}: {{ p.time }}. {% endfor %}קבלת שבת: {% if s.kabbalat_shabbat != "" and s.kabbalat_shabbat %}{{ s.kabbalat_shabbat }}{% else %}מתעדכן כל שבוע{% endif %}. {% for p in s.shabbat_prayers %}{{ p.name }}: {{ p.time }}{% if p.note != "" and p.note %} ({{ p.note }}){% endif %}. {% endfor %}התוועדות מיד אחרי שחרית בשבת.</p></div></details>
+{% assign k = 0 %}{% for a in site.data.activities %}{% if a.category == "שירותים" %}<details name="weekly"{% if k == 0 %} open{% endif %}>{% assign k = 1 %}<summary><h3>{{ arr }}{{ a.title | escape }}</h3></summary><div class="acc-b"><p>{% if a.when %}<b>{{ a.when | escape }}.</b> {% endif %}{{ a.text | escape }}{% if a.phone %} {% if a.contact %}{{ a.contact | escape }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone | escape }}</a>{% endif %}</p></div></details>
+{% endif %}{% endfor %}<details name="weekly"><summary><h3>{{ arr }}בית הכנסת</h3></summary><div class="acc-b"><p>בבית הכנסת שלנו מתפללים בכל יום, באווירה חמה ופשוטה. {% for p in s.prayers %}{{ p.name | escape }}: {{ p.time | escape }}. {% endfor %}קבלת שבת: {% if s.kabbalat_shabbat != "" and s.kabbalat_shabbat %}{{ s.kabbalat_shabbat | escape }}{% else %}מתעדכן כל שבוע{% endif %}. {% for p in s.shabbat_prayers %}{{ p.name | escape }}: {{ p.time | escape }}{% if p.note != "" and p.note %} ({{ p.note | escape }}){% endif %}. {% endfor %}התוועדות מיד אחרי שחרית בשבת.</p></div></details>
 </div>
 </div>
 </section>
@@ -54,11 +54,11 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 {%- if vids and vids.size > 0 %}
 
 <section class="wrap vid-sec" id="videos" aria-labelledby="videos-h">
-<div class="sec-head"><h2 id="videos-h" class="h2 rv"><span class="lt">שיעורים</span> <b>מוקלטים</b></h2>{% if s.youtube != "" and s.youtube %}<a class="lnk rv" href="{{ s.youtube }}" rel="noopener">לכל השיעורים ביוטיוב{{ arr }}</a>{% endif %}</div>
-<p class="vid-note">שיעורים של {{ s.rabbi_name }} מערוץ היוטיוב. הנגן של YouTube (חברת Google) נטען רק אחרי שלוחצים על "צפייה" – ומאותו רגע Google עשויה לקבל מידע על הצפייה.</p>
+<div class="sec-head"><h2 id="videos-h" class="h2 rv"><span class="lt">שיעורים</span> <b>מוקלטים</b></h2>{% capture yt %}{% include safe-url.html u=s.youtube p="https://" %}{% endcapture %}{% if yt != "" %}<a class="lnk rv" href="{{ yt }}" rel="noopener noreferrer">לכל השיעורים ביוטיוב{{ arr }}</a>{% endif %}</div>
+<p class="vid-note">שיעורים של {{ s.rabbi_name | escape }} מערוץ היוטיוב. הנגן של YouTube (חברת Google) נטען רק אחרי שלוחצים על "צפייה" – ומאותו רגע Google עשויה לקבל מידע על הצפייה.</p>
 <ul class="vids">
 {%- for v in vids -%}
-<li class="vid rv"><div class="vid-box" data-yt="{{ v.id }}" data-title="{{ v.title | escape }}"><span class="vid-play" aria-hidden="true"></span><a class="vid-out" href="https://www.youtube.com/watch?v={{ v.id }}" rel="noopener">צפייה ביוטיוב</a></div><h3>{{ v.title }}</h3></li>
+<li class="vid rv"><div class="vid-box" data-yt="{{ v.id | escape }}" data-title="{{ v.title | escape }}"><span class="vid-play" aria-hidden="true"></span><a class="vid-out" href="https://www.youtube.com/watch?v={{ v.id | escape }}" rel="noopener noreferrer">צפייה ביוטיוב</a></div><h3>{{ v.title | escape }}</h3></li>
 {%- endfor -%}
 </ul>
 </section>

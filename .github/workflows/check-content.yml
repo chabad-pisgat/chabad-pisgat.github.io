@@ -1,0 +1,32 @@
+# בודק כל שינוי בתוכן (גם מאפליקציית הניהול):
+# 1. מוחק נתוני מיקום ומצלמה (EXIF/GPS/XMP) מתמונות חדשות ושומר בחזרה.
+# 2. מוודא שאין בקבצי _data קוד, קישורי javascript: או ערכים לא תקינים. אם יש – הבדיקה נכשלת ו־GitHub שולח מייל.
+name: check-content
+on:
+  push:
+    branches: [main]
+    paths: ["assets/images/**", "_data/**", ".pages.yml", "_config.yml"]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: check-content
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: מחיקת EXIF מתמונות
+        run: |
+          sudo apt-get install -y -qq libimage-exiftool-perl >/dev/null
+          exiftool -q -overwrite_original -all= -r -ext jpg -ext jpeg -ext png -ext webp assets/images
+          if git diff --quiet; then echo "no metadata"; exit 0; fi
+          git config user.name "content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          git commit -am "מחיקת נתוני מיקום ומצלמה מתמונות (אוטומטי)"
+          git push
+      - name: בדיקת תוכן
+        run: ruby scripts/validate_data.rb

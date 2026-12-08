@@ -5,10 +5,10 @@ permalink: /calendar.ics
 {%- assign s = site.data.site -%}{%- assign today = site.time | date: "%Y-%m-%d" -%}{%- assign stamp = site.time | date: "%Y%m%dT%H%M%S" -%}
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//{{ s.name_en }}//Events//HE
+PRODID:-//{{ s.name_en | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}//Events//HE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:{{ s.name }}
+X-WR-CALNAME:{{ s.name | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
 X-WR-TIMEZONE:Asia/Jerusalem
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VTIMEZONE
@@ -40,9 +40,9 @@ DTSTART;TZID=Asia/Jerusalem:{{ dd }}T{{ e.start_time | prepend: "0" | slice: -5,
 {% else -%}
 DTSTART;VALUE=DATE:{{ dd }}
 {% endif -%}
-SUMMARY:{{ e.title | replace: ",", "\," | replace: ";", "\;" }}
-LOCATION:{{ e.place | default: s.name | replace: ",", "\," }}\, {{ s.street }}\, {{ s.city }}
-DESCRIPTION:{{ e.description | strip | strip_newlines | replace: ",", "\," | replace: ";", "\;" }}
+SUMMARY:{{ e.title | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
+LOCATION:{{ e.place | default: s.name | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}\, {{ s.street | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}\, {{ s.city | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
+DESCRIPTION:{{ e.description | strip | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
 END:VEVENT
 {% endif -%}{% endfor -%}
 {% for c in site.data.classes -%}{%- if c.weekday and c.start != "" and c.start -%}
@@ -55,9 +55,9 @@ DTSTAMP:{{ stamp }}
 DTSTART;TZID=Asia/Jerusalem:{{ first }}T{{ c.start | prepend: "0" | slice: -5, 5 | remove: ":" }}00
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY={{ byday[wd] }}
-SUMMARY:{{ c.title | replace: ",", "\," }}
-LOCATION:{{ c.place | default: s.name | replace: ",", "\," }}\, {{ s.street }}\, {{ s.city }}
-DESCRIPTION:{{ c.text | strip | replace: ",", "\," | replace: ";", "\;" }}
+SUMMARY:{{ c.title | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
+LOCATION:{{ c.place | default: s.name | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}\, {{ s.street | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}\, {{ s.city | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
+DESCRIPTION:{{ c.text | strip | strip_newlines | replace: "\", "\\" | replace: ",", "\," | replace: ";", "\;" }}
 END:VEVENT
 {% endif -%}{% endfor -%}
 END:VCALENDAR

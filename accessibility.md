@@ -11,11 +11,11 @@ permalink: /accessibility/
 
 <p class="page-meta">עודכנה בתאריך {{ L.accessibility_updated | date: "%d/%m/%Y" }}</p>
 
-{{ s.name }} רואה חשיבות רבה בכך שכל אדם, כולל אנשים עם מוגבלות, יוכל להשתמש באתר ולהגיע לפעילויות שלנו.
+{{ s.name | escape }} רואה חשיבות רבה בכך שכל אדם, כולל אנשים עם מוגבלות, יוכל להשתמש באתר ולהגיע לפעילויות שלנו.
 
 {% if L.accessibility_exempt and L.accessibility_exempt_text != "" %}
 ## פטור
-{{ L.accessibility_exempt_text }}
+{{ L.accessibility_exempt_text | escape }}
 
 גם כך, האתר נבנה נגיש ככל האפשר, כמפורט כאן.
 {% endif %}
@@ -34,19 +34,19 @@ permalink: /accessibility/
 האתר נבדק בבדיקה אוטומטית (axe, לפי WCAG 2.1 AA) ובבדיקת ניווט מקלדת.
 
 ## מגבלות ידועות
-{% if L.accessibility_known_issues and L.accessibility_known_issues.size > 0 %}{% for i in L.accessibility_known_issues %}- {{ i }}
+{% if L.accessibility_known_issues and L.accessibility_known_issues.size > 0 %}{% for i in L.accessibility_known_issues %}- {{ i | escape }}
 {% endfor %}{% else %}לא ידועות לנו כרגע מגבלות נגישות באתר. מצאתם? נשמח לדעת.{% endif %}
 
 ## נגישות המקום
-{{ s.building_accessibility }}
+{{ s.building_accessibility | escape }}
 
 ## רכז/ת נגישות ופניות
 אם משהו באתר או במקום לא נגיש לכם, נשמח לשמוע ולתקן במהירות.
 
-- רכז/ת נגישות: {{ L.accessibility_coordinator }}
-- טלפון: <a href="tel:{% include tel.html p=L.accessibility_phone %}">{{ L.accessibility_phone }}</a> (אפשר גם בוואטסאפ)
+- רכז/ת נגישות: {{ L.accessibility_coordinator | escape }}
+- טלפון: <a href="tel:{% include tel.html p=L.accessibility_phone %}">{{ L.accessibility_phone | escape }}</a> (אפשר גם בוואטסאפ)
 {% if a_email != "" %}- מייל: <a href="mailto:{{ a_email }}">{{ a_email }}</a>
-{% endif %}- כתובת: {{ L.address }}
+{% endif %}- כתובת: {{ L.address | escape }}
 
 כדאי לציין באיזה עמוד הייתה הבעיה, מה ניסיתם לעשות, ובאיזה דפדפן או טכנולוגיה מסייעת השתמשתם.
 

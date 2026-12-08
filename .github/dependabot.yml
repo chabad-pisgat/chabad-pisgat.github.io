@@ -1,0 +1,7 @@
+# מעדכן את ה־SHA של ה־actions ב־workflows (פותח PR פעם בחודש)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -11,9 +11,9 @@ description: "שאלות ותשובות על בית חב\"ד פסגת זאב: ת
 </header>
 <section class="adv faq-sec wrap" id="faq" aria-label="שאלות ותשובות">
 <div class="acc-col">
-<p class="faq-lead">לא מצאתם תשובה? <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone }}</a></p>
+<p class="faq-lead">לא מצאתם תשובה? <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone | escape }}</a></p>
 </div>
 <div class="acc">
-{% for f in site.data.faq %}<details name="faq"><summary><h2>{{ arr }}{{ f.q }}</h2></summary><div class="acc-b"><p>{{ f.a }}</p></div></details>
+{% for f in site.data.faq %}<details name="faq"><summary><h2>{{ arr }}{{ f.q | escape }}</h2></summary><div class="acc-b"><p>{{ f.a | escape }}</p></div></details>
 {% endfor %}</div>
 </section>
