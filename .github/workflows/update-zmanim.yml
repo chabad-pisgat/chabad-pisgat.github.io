@@ -1,8 +1,8 @@
-# מעדכן את זמני השקיעה, המנחה והדלקת הנרות (מ־Hebcal) פעם בחודש, ל־13 החודשים הבאים
+# מעדכן פעם בשבוע: זמני שקיעה, מנחה והדלקת נרות, תאריך עברי, פרשה וחגים (מ־Hebcal, ל־13 החודשים הבאים), ושיעורי היוטיוב האחרונים
 name: update-zmanim
 on:
   schedule:
-    - cron: "11 2 1 * *"
+    - cron: "11 2 * * 0"
   workflow_dispatch:
 permissions: {}
 concurrency:
@@ -20,8 +20,9 @@ jobs:
       - run: python3 -I scripts/update_zmanim.py
       - run: ruby scripts/validate_data.rb
       - run: |
-          if git diff --quiet; then echo "no change"; exit 0; fi
+          git add _data/zmanim.json _data/videos.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "zmanim-bot"
           git config user.email "zmanim-bot@users.noreply.github.com"
-          git commit -am "עדכון זמני תפילה אוטומטי (Hebcal)"
+          git commit -m "עדכון זמני תפילה, לוח ושיעורים אוטומטי"
           git push

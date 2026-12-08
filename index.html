@@ -1,20 +1,31 @@
 ---
 layout: default
 ---
-{% include vars.html %}
+{% include vars.html %}{% include hday.html %}
 <section class="hero wrap" aria-labelledby="hero-title">
 <div class="hero-top">
 <h1 id="hero-title" class="rv"><span class="lt">בית חב"ד</span> <b>פסגת זאב</b></h1>
 <p class="hero-sub rv">בית כנסת, שיעורי תורה ופעילות<br>לכל המשפחה. בואו כמו שאתם.</p>
 <a class="lnk rv" href="{{ '/about/' | relative_url }}">על בית חב"ד{{ arr }}</a>
 </div>
-<div class="hero-art hero-strip" data-hero="{{ s.hero_style | default: 'auto' | escape }}" data-three="{{ '/assets/vendor/three.module.min.js' | relative_url }}">
-<div class="scene bn bn-strip"><p class="bn-slogan">כל הלב לכל אחד</p></div>
+<div class="hero-art hero-map" data-hero="{{ s.hero_style | default: 'auto' | escape }}" data-three="{{ '/assets/vendor/three.module.min.js' | relative_url }}">
+<picture class="scene"><source media="(max-width:767px)" srcset="{{ '/assets/images/hero-map-mobile.webp' | relative_url }}"><source media="(max-width:1300px)" srcset="{{ '/assets/images/hero-map-1280.webp' | relative_url }}"><img src="{{ '/assets/images/hero-map-1920.webp' | relative_url }}" alt="פסגת זאב מזרח מלמעלה בלילה: הרחובות מוארים באור זהוב, ובמרכזם סימון של בית חב&quot;ד" width="1920" height="1072" fetchpriority="high"></picture>
+<p class="hero-slogan"><span class="lt">כל הלב</span> <b>לכל אחד</b><small>בית חב"ד פסגת זאב מזרח</small></p>
 <p class="hero-cap" hidden></p>
 </div>
+{%- assign bdays = s.banner_days | default: "14" | plus: 0 -%}
+{%- if hd_hol and hd_hol_days <= bdays -%}
+{%- assign hact = nil -%}{%- for a in site.data.activities -%}{% if a.holiday == hd_hol.key and hact == nil %}{% assign hact = a %}{% endif %}{%- endfor -%}
+<div class="hol rv" data-hol-start="{{ hd_hol.start | escape }}" data-hol-end="{{ hd_hol.end | escape }}">
+<p class="hol-in"><b class="hol-k">{{ hd_hol.name | escape }}</b>
+<span class="hol-t" data-z="holiday-when">{% if hd_hol_now %}{% if hd_candles %}הערב מדליקים {{ hd_candles | escape }}{% else %}חג שמח!{% endif %}{% elsif hd_hol_days == 1 %}מחר{% else %}בעוד {{ hd_hol_days | escape }} ימים{% endif %}</span></p>
+<p class="hol-links">{% if hact %}<a class="lnk" href="{{ '/year/' | relative_url }}#{{ hd_hol.key | escape }}">מה עושים אצלנו{{ arr }}</a>{% endif %}{% capture chl %}{% include safe-url.html u=s.chametz_link p="https://" %}{% endcapture %}{% if hd_hol.key == "pesach" and chl != "" %}<a class="lnk" href="{{ chl | escape }}" rel="noopener noreferrer">מכירת חמץ אונליין{{ arr }}</a>{% endif %}<a class="lnk" href="{{ '/events/' | relative_url }}">אירועים קרובים{{ arr }}</a></p>
+</div>
+{%- endif %}
 
 <div class="stats" id="times" aria-labelledby="times-h">
-<h2 class="stats-h" id="times-h">זמני תפילה</h2>
+<div class="stats-top"><h2 class="stats-h" id="times-h">זמני תפילה</h2>
+<p class="stats-date">{% if hd_hebrew %}<span data-z="hebrew">{{ hd_hebrew | escape }}</span>{% endif %}{% if hd_parasha != "" and hd_parasha %}<span data-z="parasha">{{ hd_parasha | escape }}</span>{% endif %}</p></div>
 {%- assign sp = s.shabbat_prayers -%}
 {%- assign mo = site.time | date: "%m" | plus: 0 -%}
 {%- if mo >= 4 and mo <= 10 %}{% assign shs = sp[1] %}{% else %}{% assign shs = sp[0] %}{% endif %}
@@ -26,9 +37,19 @@ layout: default
 {%- assign nsh = nil -%}{%- for x in site.data.zmanim.shabbat -%}{% if x[0] >= td and nsh == nil %}{% assign nsh = x[1] %}{% endif %}{%- endfor -%}
 <li class="rv"><b data-z="mincha-shabbat">{% if nsh %}{{ nsh.candles | escape }}{% else %}–{% endif %}</b><span>מנחה בשבת<br><small data-z="havdalah-note">{% if nsh.havdalah %}ערבית במוצאי שבת: {{ nsh.havdalah | escape }}{% else %}ערבית בצאת השבת{% endif %}</small></span></li>
 </ul>
+{% include special-times.html days=7 %}
+{% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication | escape }}</p>{% endif %}
 <p class="stats-foot"><span>הזמנים מתעדכנים אוטומטית כל יום לפי השקיעה בפסגת זאב.</span> <a class="lnk" href="{{ '/weekly/' | relative_url }}">כל הזמנים והשיעורים{{ arr }}</a></p>
 </div>
 </section>
+
+{%- capture qs -%}{%- for v in site.data.services -%}{% if v.active and v.question != "" and v.question %}<li><a href="{{ '/services/' | relative_url }}#{{ v.id | escape }}">{{ v.question | escape }}</a></li>{% endif %}{%- endfor -%}{%- endcapture -%}
+{%- if qs != "" -%}
+<section class="wrap asks" aria-labelledby="asks-h">
+<h2 class="stats-h" id="asks-h">במה אפשר לעזור?</h2>
+<ul class="chips">{{ qs }}<li><a href="{{ '/services/' | relative_url }}">כל השירותים</a></li></ul>
+</section>
+{%- endif %}
 
 <section class="sec wrap home-pages" aria-labelledby="pages-h">
 <div class="sec-head">
@@ -39,7 +60,10 @@ layout: default
 <li class="card rv"><a class="card-link" href="{{ '/weekly/' | relative_url }}"><div class="tile t1" aria-hidden="true"><span class="tile-w big-w">תפילות<br>ושיעורים</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>תפילות ושיעורים</h3><p class="card-t">זמני התפילות בחול ובשבת, שיעורים לגברים ולנשים, ומה עוד יש כל השבוע.</p></a></li>
 <li class="card rv"><a class="card-link" href="{{ '/year/' | relative_url }}"><div class="tile t2" aria-hidden="true"><span class="tile-w big-w">לאורך<br>השנה</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>לאורך השנה</h3><p class="card-t">מהימים הנוראים, דרך הסוכה והחנוכייה בכיכר, ועד ל"ג בעומר ושבועות.</p></a></li>
 <li class="card rv"><a class="card-link" href="{{ '/events/' | relative_url }}"><div class="tile t3" aria-hidden="true"><span class="tile-w big-w">אירועים<br>קרובים</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>אירועים קרובים</h3><p class="card-t">{% if nx %}הבא בתור: {{ nx.title | escape }}, {{ nx.date | date: "%-d.%-m" }}.{% else %}מסיבות, הדלקות נרות, תהלוכות והתוועדויות.{% endif %}</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/about/' | relative_url }}"><div class="tile t4" aria-hidden="true"><span class="tile-w big-w">עלינו</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>עלינו</h3><p class="card-t">מעל {{ s.years | default: "30" | escape }} שנה בשכונה. הרב, הרבנית והגבאים.</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/faq/' | relative_url }}"><div class="tile t2" aria-hidden="true"><span class="tile-w big-w">שאלות<br>נפוצות</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>שאלות נפוצות</h3><p class="card-t">צריך להיות דתי? איך מגיעים? איך תורמים? כל התשובות.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/services/' | relative_url }}"><div class="tile t4" aria-hidden="true"><span class="tile-w big-w">במעגל<br>החיים</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>במעגל החיים</h3><p class="card-t">בדיקת מזוזות, הכשרת מטבח, עזרה ליולדות ולמשפחות, ושאלה לרב.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/donate/' | relative_url }}"><div class="tile t1" aria-hidden="true"><span class="tile-w big-w">לתרומה</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>לתרומה</h3><p class="card-t">קמחא דפסחא, עזרה לנזקקים והקדשות. כל הדרכים לתרום.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/about/' | relative_url }}"><div class="tile t2" aria-hidden="true"><span class="tile-w big-w">עלינו</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>עלינו</h3><p class="card-t">מעל {{ s.years | default: "30" | escape }} שנה בשכונה. הרב, הרבנית והגבאים.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/faq/' | relative_url }}"><div class="tile t3" aria-hidden="true"><span class="tile-w big-w">שאלות<br>נפוצות</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>שאלות נפוצות</h3><p class="card-t">צריך להיות דתי? איך מגיעים? איך תורמים? כל התשובות.</p></a></li>
+<li class="card rv"><a class="card-link" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, יש לי שאלה:" %}" rel="noopener noreferrer"><div class="tile t4" aria-hidden="true"><span class="tile-w big-w">שאלה<br>לרב</span><span class="tile-f">{% include flag.html %}</span><span class="notch">{{ arr }}</span></div><h3>שאלה לרב</h3><p class="card-t">שאלה בהלכה או צריכים עצה? שלחו לרב הודעה בוואטסאפ.</p></a></li>
 </ul>
 </section>

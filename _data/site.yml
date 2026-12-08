@@ -7,9 +7,10 @@ rabbi_phone: 058-4577055
 rabbi_title: שליח הרבי ורב בית הכנסת
 rebbetzin_name: הרבנית אילה קלימיאן
 rebbetzin_phone: 058-4577066
-email: ""
+email: Chabadmizrach@gmail.com
+# קישור לערוץ העדכונים בוואטסאפ (מומלץ ערוץ ולא קבוצה – בערוץ המספרים של המצטרפים לא גלויים לאחרים). ריק = הודעה לרב
 whatsapp_group: ""
-facebook: ""
+facebook: "https://www.facebook.com/people/%D7%91%D7%99%D7%AA-%D7%97%D7%91%D7%93-%D7%A4%D7%A1%D7%92%D7%AA-%D7%96%D7%90%D7%91-%D7%9E%D7%96%D7%A8%D7%97/61576099281886/"
 instagram: ""
 youtube: "https://www.youtube.com/@Rabbi-Siman-Kalmian"
 logo: /assets/images/logo.webp
@@ -57,3 +58,22 @@ gabbaim:
     phone: ""
   - name: שמעון חסון
     phone: ""
+
+# --- תרומות (עמוד /donate/). שדה ריק = לא מוצג. לא להמציא פרטים! ---
+donate_bit: ""            # מספר טלפון לביט / פייבוקס
+donate_bank_name: ""      # שם הבנק, למשל: לאומי
+donate_bank_branch: ""    # מספר סניף
+donate_bank_account: ""   # מספר חשבון
+donate_bank_owner: ""     # על שם (שם העמותה)
+donate_link: ""           # קישור לדף תרומה מאובטח (למשל דף השליח באתר חב"ד ישראל, נדרים פלוס וכו')
+donate_link_label: תרומה בכרטיס אשראי באתר מאובטח
+# true רק אם יש אישור בתוקף לפי סעיף 46 לפקודת מס הכנסה
+donate_section46: false
+# --- הקדשות ---
+# שורה קבועה בזמני השבוע, למשל: "הקידוש השבת הוקדש לעילוי נשמת ... ע״י משפחת ..." (רק בהסכמת המקדיש). ריק = לא מוצג
+kiddush_dedication: ""
+# --- באנר "החג הקרוב" בדף הבית: כמה ימים לפני החג להציג אותו ---
+banner_days: "14"
+# --- קישורים שימושיים (ריק = לא מוצג) ---
+mikveh: ""                # למשל: "מקווה ... – רחוב ..., פסגת זאב. שעות: ..."
+chametz_link: ""          # קישור למכירת חמץ אונליין (מוצג לפני פסח)

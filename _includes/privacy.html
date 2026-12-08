@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- assign s = site.data.site -%}{%- assign L = site.data.legal -%}
 {%- include gc.html -%}{%- assign gc_on = false -%}{%- if gcode != "" -%}{%- assign gc_on = true -%}{%- endif -%}
-<div id="privacy-cfg" hidden data-version="{{ L.policy_version | escape }}"{% if gc_on %} data-gc="https://{{ gcode }}.goatcounter.com/count"{% endif %}></div>
+<div id="privacy-cfg" hidden data-version="{{ L.policy_version | escape }}"{% if gc_on %} data-gc="https://{{ gcode | escape }}.goatcounter.com/count"{% endif %}></div>
 {%- if gc_on %}
 <dialog class="pv pv-banner" id="pv-banner" aria-labelledby="pv-banner-h" aria-describedby="pv-banner-d">
 <h2 id="pv-banner-h">פרטיות באתר</h2>

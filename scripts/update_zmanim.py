@@ -1,31 +1,39 @@
 #!/usr/bin/env python3
-"""מעדכן את _data/zmanim.json: שקיעה ומנחה (5 דק' לפני השקיעה) לכל יום, והדלקת נרות וצאת שבת לכל שבת,
-ל־13 החודשים הקרובים, מ־Hebcal (פסגת זאב, ירושלים – הדלקת נרות 40 דקות לפני השקיעה).
-מורץ פעם בחודש ע"י .github/workflows/update-zmanim.yml. רק ספריית התקן של פייתון.
-כל ערך מ־Hebcal נבדק (פורמט, טווח וכמות). אם משהו חריג – הסקריפט נכשל ולא נכתב כלום, וה־workflow לא דוחף."""
+"""מעדכן את _data/zmanim.json ל־13 החודשים הקרובים, מ־Hebcal (פסגת זאב, ירושלים; לוח ארץ ישראל):
+- לכל יום: שקיעה, מנחה (5 דק' לפני השקיעה), תאריך עברי, ומה מדליקים הערב בחנוכה.
+- לכל שבת: הדלקת נרות (40 דקות לפני השקיעה), צאת שבת, ופרשת השבוע.
+- רשימת החגים הקרובים (לבאנר "החג הקרוב" ולעמוד "לאורך השנה").
+וגם את _data/videos.json – השיעורים האחרונים מערוץ היוטיוב של הרב (פיד RSS ציבורי).
+מורץ פעם בשבוע ע"י .github/workflows/update-zmanim.yml. רק ספריית התקן של פייתון.
+כל ערך חיצוני נבדק (פורמט, טווח, אורך וכמות). אם משהו חריג – הסקריפט נכשל ולא נכתב כלום, וה־workflow לא דוחף."""
 import json, urllib.request, datetime, os, re
+import xml.etree.ElementTree as ET
+
 LAT, LNG, TZ = 31.827, 35.245, 'Asia/Jerusalem'
 MINCHA_BEFORE_SUNSET = 5
+YOUTUBE_CHANNEL = 'UCXIqBIQPPT0_9ivWZYvW5nA'   # https://www.youtube.com/@Rabbi-Siman-Kalmian
+HERE = os.path.dirname(__file__)
 MAX_BYTES = 2_000_000
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 HM_RE = re.compile(r'^([01]\d|2[0-3]):[0-5]\d$')
+VID_RE = re.compile(r'^[A-Za-z0-9_-]{11}$')
+# טקסט עברי מ־Hebcal (תאריך, פרשה, חג): אותיות, רווחים וסימני פיסוק בסיסיים בלבד
+TEXT_RE = re.compile(r'^[\u0590-\u05FF0-9 \'"״׳:()\-–,.]{1,60}$')
+
 
 class BadData(Exception):
     pass
+
 
 def check(cond, msg):
     if not cond:
         raise BadData(msg)
 
-def get(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'chabad-pisgat-site/1.0'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        check(r.status == 200, f'HTTP {r.status}')
-        body = r.read(MAX_BYTES + 1)
-    check(len(body) <= MAX_BYTES, 'response too large')
-    data = json.loads(body)
-    check(isinstance(data, dict), 'response is not an object')
-    return data
+
+def text(v, what):
+    check(isinstance(v, str) and TEXT_RE.match(v), f'bad {what}: {v!r}')
+    return v
+
 
 def parse_dt(iso):
     check(isinstance(iso, str) and len(iso) <= 40, 'bad timestamp')
@@ -33,47 +41,150 @@ def parse_dt(iso):
     check(dt.tzinfo is not None, 'timestamp without timezone')
     return dt
 
-def hm(dt, lo, hi):
-    """שעה כ־HH:MM, ובדיקה שהיא בטווח סביר (lo..hi)."""
+
+def hm_dt(dt, lo, hi):
     s = dt.strftime('%H:%M')
     check(HM_RE.match(s) and lo <= s <= hi, f'time out of range: {s}')
     return s
 
-today = datetime.date.today()
-days, shabbat = {}, {}
-for k in range(13):
-    y, m = today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1
-    start = datetime.date(y, m, 1)
-    end = (datetime.date(y + (m == 12), m % 12 + 1, 1) - datetime.timedelta(days=1))
-    z = get(f'https://www.hebcal.com/zmanim?cfg=json&latitude={LAT}&longitude={LNG}&tzid={TZ}&start={start}&end={end}')
-    sunsets = z.get('times', {}).get('sunset', {})
-    check(isinstance(sunsets, dict) and len(sunsets) <= 31, 'bad sunset list')
-    for d, iso in sunsets.items():
-        check(isinstance(d, str) and DATE_RE.match(d), f'bad date key: {d!r}')
-        datetime.date.fromisoformat(d)
-        t = parse_dt(iso)
-        check(t.date().isoformat() == d, 'sunset date mismatch')
-        days[d] = {'sunset': hm(t, '16:00', '20:15'),
-                   'mincha': hm(t - datetime.timedelta(minutes=MINCHA_BEFORE_SUNSET), '15:50', '20:10')}
-    h = get(f'https://www.hebcal.com/hebcal?v=1&cfg=json&year={y}&month={m}&c=on&b=40&latitude={LAT}&longitude={LNG}&tzid={TZ}'
-            '&maj=off&min=off&mod=off&nx=off&ss=off&mf=off&s=off')
-    items = h.get('items', [])
-    check(isinstance(items, list) and len(items) <= 200, 'bad items list')
-    for it in items:
-        if not isinstance(it, dict) or it.get('category') not in ('candles', 'havdalah'):
-            continue
-        dt = parse_dt(it.get('date'))
-        if it['category'] == 'candles' and dt.weekday() == 4:   # ערב שבת
-            shabbat.setdefault(dt.date().isoformat(), {})['candles'] = hm(dt, '15:30', '19:45')
-        elif it['category'] == 'havdalah' and dt.weekday() == 5:  # מוצאי שבת
-            fri = (dt.date() - datetime.timedelta(days=1)).isoformat()
-            shabbat.setdefault(fri, {})['havdalah'] = hm(dt, '16:30', '21:00')
+# חגים שמופיעים בבאנר "החג הקרוב". key = העוגן בעמוד "לאורך השנה" (השדה holiday בפעילות).
+# match: איך מזהים את הפריט של Hebcal (לפי תחילת השם בעברית); skip: פריטים שלא שייכים לחג.
+GROUPS = [
+    ('rosh-hashana', 'ראש השנה', ('ראש השנה',), ('ראש השנה למעשר', 'ראש השנה לאילנות')),
+    ('yom-kippur', 'יום כיפור', ('יום כיפור',), ()),
+    ('sukkot', 'סוכות', ('סוכות',), ()),
+    ('simchat-torah', 'שמחת תורה', ('שמיני עצרת', 'שמחת תורה'), ()),
+    ('chanukah', 'חנוכה', ('חנוכה',), ()),
+    ('tu-bishvat', 'ט״ו בשבט', ('ט״ו בשבט',), ()),
+    ('purim', 'פורים', ('שושן פורים',), ('שושן פורים קטן',)),   # בירושלים חוגגים בשושן פורים
+    ('pesach', 'פסח', ('פסח',), ('פסח שני',)),
+    ('lag-baomer', 'ל״ג בעומר', ('ל״ג בעומר',), ()),
+    ('shavuot', 'שבועות', ('שבועות',), ()),
+]
 
+
+def get(url, raw=False):
+    req = urllib.request.Request(url, headers={'User-Agent': 'chabad-pisgat-site/1.0'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        check(r.status == 200, f'HTTP {r.status}')
+        body = r.read(MAX_BYTES + 1)
+    check(len(body) <= MAX_BYTES, 'response too large')
+    if raw:
+        return body
+    data = json.loads(body)
+    check(isinstance(data, dict), 'response is not an object')
+    return data
+
+
+def hm(iso):
+    return iso[11:16]
+
+
+def month_ranges(today, n=13):
+    for k in range(n):
+        y, m = today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1
+        start = datetime.date(y, m, 1)
+        end = datetime.date(y + (m == 12), m % 12 + 1, 1) - datetime.timedelta(days=1)
+        yield y, m, start, end
+
+
+def zmanim(today):
+    days, shabbat, items = {}, {}, []
+    for y, m, start, end in month_ranges(today):
+        z = get(f'https://www.hebcal.com/zmanim?cfg=json&latitude={LAT}&longitude={LNG}&tzid={TZ}&start={start}&end={end}')
+        sunsets = z.get('times', {}).get('sunset', {})
+        check(isinstance(sunsets, dict) and len(sunsets) <= 31, 'bad sunset list')
+        for d, iso in sunsets.items():
+            check(isinstance(d, str) and DATE_RE.match(d), f'bad date key: {d!r}')
+            t = parse_dt(iso)
+            check(t.date().isoformat() == d, 'sunset date mismatch')
+            days[d] = {'sunset': hm_dt(t, '16:00', '20:15'),
+                       'mincha': hm_dt(t - datetime.timedelta(minutes=MINCHA_BEFORE_SUNSET), '15:50', '20:10')}
+        c = get(f'https://www.hebcal.com/converter?cfg=json&start={start}&end={end}&g2h=1')
+        hd = c.get('hdates', {})
+        check(isinstance(hd, dict) and len(hd) <= 31, 'bad hdates list')
+        for d, h in hd.items():
+            check(isinstance(d, str) and DATE_RE.match(d), f'bad date key: {d!r}')
+            p = h['heDateParts']
+            days.setdefault(d, {})['hebrew'] = text(f"{p['d']} ב{p['m']} {p['y']}", 'hebrew date')
+        h = get(f'https://www.hebcal.com/hebcal?v=1&cfg=json&year={y}&month={m}&c=on&b=40&i=on&s=on'
+                f'&latitude={LAT}&longitude={LNG}&tzid={TZ}&maj=on&min=on&mod=off&nx=off&ss=off&mf=on')
+        hitems = h.get('items', [])
+        check(isinstance(hitems, list) and len(hitems) <= 300, 'bad items list')
+        for it in hitems:
+            if not isinstance(it, dict) or it.get('category') not in ('candles', 'havdalah', 'parashat', 'holiday'):
+                continue
+            dt = parse_dt(it.get('date')) if 'T' in str(it.get('date')) else datetime.datetime.fromisoformat(str(it.get('date'))[:10])
+            day = dt.date().isoformat()
+            if it['category'] == 'candles' and dt.weekday() == 4:   # ערב שבת
+                shabbat.setdefault(day, {})['candles'] = hm_dt(dt, '15:30', '19:45')
+            elif it['category'] == 'havdalah' and dt.weekday() == 5:  # מוצאי שבת
+                fri = (dt.date() - datetime.timedelta(days=1)).isoformat()
+                shabbat.setdefault(fri, {})['havdalah'] = hm_dt(dt, '16:30', '21:00')
+            elif it['category'] == 'parashat':
+                fri = (dt.date() - datetime.timedelta(days=1)).isoformat()
+                shabbat.setdefault(fri, {})['parasha'] = text(it.get('hebrew'), 'parasha')
+            elif it['category'] == 'holiday':
+                name = text(it.get('hebrew'), 'holiday')
+                items.append((day, name))
+                if name.startswith('חנוכה') and 'נר' in name and ': ' in name:
+                    days.setdefault(day, {})['candles_tonight'] = text(name.split(': ', 1)[1], 'chanukah candles')
+    return days, shabbat, items
+
+
+def holidays(items):
+    out = []
+    for key, name, match, skip in GROUPS:
+        hits = sorted(d for d, t in items if t.startswith(match) and not t.startswith(skip) and not t.startswith('ערב'))
+        if not hits:
+            continue
+        # מפרידים מופעים בשנים שונות (רצף של ימים צמודים = חג אחד)
+        run = [hits[0]]
+        for d in hits[1:]:
+            if (datetime.date.fromisoformat(d) - datetime.date.fromisoformat(run[-1])).days > 2:
+                out.append({'key': key, 'name': name, 'start': run[0], 'end': run[-1]})
+                run = []
+            run.append(d)
+        out.append({'key': key, 'name': name, 'start': run[0], 'end': run[-1]})
+    return sorted(out, key=lambda x: x['start'])
+
+
+def videos(limit=6):
+    ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+    body = get(f'https://www.youtube.com/feeds/videos.xml?channel_id={YOUTUBE_CHANNEL}', raw=True)
+    check(b'<!DOCTYPE' not in body and b'<!ENTITY' not in body, 'DTD in feed')   # הגנה מ־XML bombs
+    root = ET.fromstring(body)
+    out = []
+    for e in root.findall('a:entry', ns)[:limit]:
+        vid = (e.find('yt:videoId', ns).text or '').strip()
+        title = ' '.join((e.find('a:title', ns).text or '').split())[:200]
+        pub = (e.find('a:published', ns).text or '')[:10]
+        check(VID_RE.match(vid), f'bad video id: {vid!r}')
+        check(DATE_RE.match(pub), f'bad video date: {pub!r}')
+        check(title and not re.search(r'[\x00-\x1f<>]', title), 'bad video title')
+        out.append({'id': vid, 'title': title, 'published': pub})
+    return out
+
+
+def write(name, data):
+    with open(os.path.join(HERE, '..', '_data', name), 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+
+
+today = datetime.date.today()
+days, shabbat, items = zmanim(today)
 check(300 <= len(days) <= 410, f'unexpected number of days: {len(days)}')
 check(40 <= len(shabbat) <= 60, f'unexpected number of shabbatot: {len(shabbat)}')
-out = {'updated': today.isoformat(), 'source': 'Hebcal.com – פסגת זאב, ירושלים (מנחה: 5 דקות לפני השקיעה; הדלקת נרות: 40 דקות לפני השקיעה)',
-       'days': dict(sorted(days.items())), 'shabbat': dict(sorted(shabbat.items()))}
-path = os.path.join(os.path.dirname(__file__), '..', '_data', 'zmanim.json')
-with open(path, 'w', encoding='utf-8') as f:
-    json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+for d, v in days.items():
+    check('sunset' in v and 'mincha' in v, f'missing sunset for {d}')
+write('zmanim.json', {
+    'updated': today.isoformat(),
+    'source': 'Hebcal.com – פסגת זאב, ירושלים (מנחה: 5 דקות לפני השקיעה; הדלקת נרות: 40 דקות לפני השקיעה)',
+    'days': dict(sorted(days.items())), 'shabbat': dict(sorted(shabbat.items())), 'holidays': holidays(items)})
 print(len(days), 'days,', len(shabbat), 'shabbatot')
+try:
+    v = videos()
+    write('videos.json', {'updated': today.isoformat(), 'channel': YOUTUBE_CHANNEL, 'items': v})
+    print(len(v), 'videos')
+except Exception as e:   # יוטיוב לא זמין או פיד חריג – משאירים את הרשימה הקודמת
+    print('videos skipped:', e)

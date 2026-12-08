@@ -1,0 +1,10 @@
+{%- comment -%}זמני תפילה מיוחדים (_data/special_times.yml). days = כמה ימים קדימה להציג (ריק = הכול). פריט שעבר זמנו מוסתר גם בדפדפן (zmanim.js).{%- endcomment -%}
+{%- assign st_td = site.time | date: "%Y-%m-%d" -%}
+{%- if include.days -%}{%- assign st_lim = site.time | date: "%s" | plus: 0 -%}{%- assign st_add = include.days | times: 86400 -%}{%- assign st_lim = st_lim | plus: st_add | date: "%Y-%m-%d" -%}{%- else -%}{%- assign st_lim = "9999-12-31" -%}{%- endif -%}
+{%- assign st_list = site.data.special_times | sort: "date" -%}
+{%- capture st_out -%}{%- for x in st_list -%}{%- assign xd = x.date | date: "%Y-%m-%d" -%}{%- if xd >= st_td and xd <= st_lim -%}
+{%- assign xw = x.date | date: "%w" | plus: 0 -%}{%- assign xm = x.date | date: "%m" | plus: -1 -%}
+<li class="event" data-date="{{ xd | escape }}"><b>{{ x.title | escape }}</b> <span class="sp-d">יום {{ days[xw] | escape }}, {{ x.date | date: "%-d" }} ב{{ months[xm] | escape }}</span>
+<span class="sp-t">{% for t in x.times %}<span>{{ t.name | escape }}: <b>{{ t.time | escape }}</b></span>{% endfor %}</span></li>
+{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if st_out != "" -%}<div class="special"><h3 class="special-h">זמנים מיוחדים</h3><ul>{{ st_out }}</ul></div>{%- endif -%}

@@ -49,6 +49,18 @@ content:
       - name: place
         label: מקום (אם לא בבית חב"ד)
         type: string
+      - name: register_whatsapp
+        label: הרשמה בוואטסאפ
+        description: מוסיף כפתור "הרשמה בוואטסאפ" עם הודעה מוכנה לרב
+        type: boolean
+        default: false
+      - name: register_link
+        label: קישור לטופס הרשמה חיצוני (לא חובה)
+        description: רק אם צריך. טופס חיצוני אוסף מידע אישי – לבקש מינימום פרטים ולמחוק אחרי האירוע
+        type: string
+        pattern:
+          regex: '^$|^https://[^\s"<>]+$'
+          message: קישור שמתחיל ב־https://
       - name: description
         label: תיאור
         description: כתבו במשפטים מלאים מה יהיה. ככל שמפורט יותר – הבוטים של הבינה המלאכותית ימליצו טוב יותר.
@@ -69,7 +81,7 @@ content:
       - { name: rebbetzin_name, label: שם הרבנית, type: string }
       - { name: rebbetzin_phone, label: טלפון הרבנית, type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
       - { name: email, label: מייל (לא חובה), type: string, pattern: { regex: '^$|^[^@\s:/<>"]+@[^@\s:/<>"]+\.[a-zA-Z]{2,}$', message: 'כתובת מייל, למשל info@example.co.il' } }
-      - { name: whatsapp_group, label: קישור לקבוצת וואטסאפ, type: string, pattern: { regex: '^$|^https://chat\.whatsapp\.com/[A-Za-z0-9]+$', message: 'קישור הזמנה שמתחיל ב־https://chat.whatsapp.com/' } }
+      - { name: whatsapp_group, label: קישור לערוץ העדכונים בוואטסאפ, type: string, description: "מומלץ ערוץ ולא קבוצה – בערוץ המספרים של המצטרפים לא גלויים. ריק = הודעה לרב", pattern: { regex: '^$|^https://(chat\.whatsapp\.com/[A-Za-z0-9]+|(www\.)?whatsapp\.com/channel/[A-Za-z0-9]+)$', message: 'קישור שמתחיל ב־https://whatsapp.com/channel/ או https://chat.whatsapp.com/' } }
       - { name: facebook, label: קישור לפייסבוק, type: string, pattern: { regex: '^$|^https://(www\.)?facebook\.com/\S+$', message: 'קישור שמתחיל ב־https://www.facebook.com/' } }
       - { name: instagram, label: קישור לאינסטגרם, type: string, pattern: { regex: '^$|^https://(www\.)?instagram\.com/\S+$', message: 'קישור שמתחיל ב־https://www.instagram.com/' } }
       - { name: youtube, label: קישור ליוטיוב, type: string, pattern: { regex: '^$|^https://(www\.)?(youtube\.com|youtu\.be)/\S+$', message: 'קישור שמתחיל ב־https://www.youtube.com/' } }
@@ -114,6 +126,18 @@ content:
         fields:
           - { name: name, label: שם, type: string }
           - { name: phone, label: טלפון (לא חובה), type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
+      - { name: donate_link, label: "תרומה: קישור לדף תרומה מאובטח", type: string, description: "ריק = לא מוצג", pattern: { regex: '^$|^https://[^\s"<>]+$', message: 'קישור שמתחיל ב־https://' } }
+      - { name: donate_link_label, label: "תרומה: טקסט הכפתור", type: string }
+      - { name: donate_bit, label: "תרומה: מספר לביט", type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
+      - { name: donate_bank_name, label: "תרומה: שם הבנק", type: string }
+      - { name: donate_bank_branch, label: "תרומה: סניף", type: string }
+      - { name: donate_bank_account, label: "תרומה: מספר חשבון", type: string }
+      - { name: donate_bank_owner, label: "תרומה: על שם", type: string }
+      - { name: donate_section46, label: "תרומה: יש אישור סעיף 46 בתוקף", type: boolean, description: "לסמן רק אם יש אישור בפועל" }
+      - { name: kiddush_dedication, label: הקדשת הקידוש השבוע, type: string, description: "שורה בזמני השבוע. רק בהסכמת המקדיש. ריק = לא מוצג" }
+      - { name: banner_days, label: "באנר החג הקרוב: כמה ימים לפני", type: string }
+      - { name: mikveh, label: מקווה קרוב (כתובת ושעות), type: string }
+      - { name: chametz_link, label: קישור למכירת חמץ אונליין, type: string, description: "מוצג בבאנר לפני פסח. ריק = לא מוצג", pattern: { regex: '^$|^https://[^\s"<>]+$', message: 'קישור שמתחיל ב־https://' } }
       - { name: google_site_verification, label: קוד אימות גוגל (Search Console), type: string, pattern: { regex: '^[A-Za-z0-9_-]{0,100}$', message: 'רק הקוד עצמו, בלי תגית meta' } }
       - { name: bing_site_verification, label: קוד אימות בינג, type: string, pattern: { regex: '^[A-Za-z0-9_-]{0,100}$', message: 'רק הקוד עצמו, בלי תגית meta' } }
   - name: activities
@@ -127,9 +151,86 @@ content:
       - { name: when, label: מתי, type: string, description: "למשל: לקראת סוכות / כל יום רביעי, 20:30" }
       - { name: text, label: תיאור, type: text }
       - { name: image, label: תמונה (לא חובה), type: image, description: "מופיעה בכרטיס בשורת החגים. ילדים – רק באישור ההורים. נתוני מיקום (GPS) נמחקים מהתמונה אוטומטית" }
+      - name: holiday
+        label: החג בלוח (לא חובה)
+        description: מציג את תאריך החג השנה ומחבר לבאנר "החג הקרוב"
+        type: select
+        options:
+          values: [rosh-hashana, yom-kippur, sukkot, simchat-torah, chanukah, tu-bishvat, purim, pesach, lag-baomer, shavuot]
+      - { name: intro, label: בקצרה על החג (לא חובה), type: text }
       - { name: why, label: הסבר (לא חובה), type: text, description: "מופיע מתחת לתיאור בכרטיס" }
+      - { name: link, label: קישור חיצוני (לא חובה), type: string, description: "למשל פדיון כפרות אונליין", pattern: { regex: '^$|^https://[^\s"<>]+$', message: 'קישור שמתחיל ב־https://' } }
+      - { name: link_label, label: טקסט הקישור, type: string }
       - { name: contact, label: איש קשר (אם לא הרב), type: string }
       - { name: phone, label: טלפון איש הקשר, type: string, pattern: { regex: '^$|^0\d{1,2}-?\d{3}-?\d{4}$', message: 'מספר טלפון ישראלי, למשל 058-4577055' } }
+  - name: classes
+    label: שיעורים
+    type: file
+    path: _data/classes.yml
+    list: true
+    fields:
+      - { name: title, label: שם השיעור, type: string, required: true }
+      - { name: day, label: יום, type: string, description: "למשל: רביעי / כל יום / שבת" }
+      - { name: time, label: שעה (כפי שתוצג), type: string, description: "למשל: 20:30 / בין מנחה לערבית" }
+      - name: audience
+        label: למי
+        type: select
+        options: { values: [גברים, נשים, כולם] }
+      - { name: teacher, label: מוסר השיעור (לא חובה), type: string }
+      - { name: place, label: מקום (לא חובה), type: string }
+      - { name: text, label: תיאור, type: text }
+      - name: contact
+        label: למי פונים לפרטים
+        type: select
+        options: { values: [rabbi, rebbetzin] }
+      - { name: weekday, label: "להוספה ליומן: יום בשבוע (0=ראשון ... 6=שבת)", type: number, options: { min: 0, max: 6 } }
+      - { name: start, label: "להוספה ליומן: שעת התחלה (למשל 20:30)", type: string, pattern: { regex: '^$|^([01]?\d|2[0-3]):[0-5]\d$', message: 'שעה בצורה 20:30' } }
+  - name: services
+    label: במעגל החיים (שירותים)
+    type: file
+    path: _data/services.yml
+    list: true
+    fields:
+      - { name: title, label: שם, type: string, required: true }
+      - { name: id, label: מזהה לכתובת (באנגלית, בלי רווחים), type: string, required: true, pattern: { regex: '^[a-z0-9-]{1,40}$', message: 'אותיות באנגלית קטנות, ספרות ומקף' } }
+      - { name: active, label: מוצג באתר, type: boolean, description: "להפעיל רק לשירות שבאמת ניתן ושהנוסח שלו אושר" }
+      - { name: question, label: שאלה לדף הבית (לא חובה), type: string, description: "למשל: עברתם דירה?" }
+      - { name: text, label: תיאור, type: text }
+      - { name: when, label: מתי לפנות (לא חובה), type: string }
+      - name: buttons
+        label: כפתורי וואטסאפ
+        type: object
+        list: true
+        fields:
+          - { name: label, label: טקסט הכפתור, type: string }
+          - name: to
+            label: למי
+            type: select
+            options: { values: [rabbi, rebbetzin] }
+          - { name: message, label: ההודעה המוכנה, type: string }
+  - name: special_times
+    label: זמני תפילה מיוחדים (חגים וצומות)
+    type: file
+    path: _data/special_times.yml
+    list: true
+    fields:
+      - { name: title, label: שם היום, type: string, required: true }
+      - { name: date, label: תאריך, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - name: times
+        label: זמנים
+        type: object
+        list: true
+        fields:
+          - { name: name, label: תפילה, type: string }
+          - { name: time, label: שעה, type: string }
+  - name: numbers
+    label: השנה שלנו במספרים
+    type: file
+    path: _data/numbers.yml
+    list: true
+    fields:
+      - { name: value, label: מספר, type: string, description: "רק מספרים אמיתיים" }
+      - { name: label, label: מה המספר, type: string }
   - name: faq
     label: שאלות נפוצות
     type: file

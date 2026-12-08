@@ -64,3 +64,21 @@ Image fields were removed from the CMS (`.pages.yml`); only the logo field remai
 `/year/` לאורך השנה (4‑column card grid), `/events/` אירועים (expanding panels + countdown), `/about/` עלינו ("מעל 30 שנה" + people),
 `/faq/` שאלות נפוצות. Each inner page opens with `.page-head` (two‑tone 64px h1 + link, burgundy rule). Shared Liquid setup in
 `_includes/vars.html`; the footer (contact) is on every page and "צרו קשר" links to `#contact`.
+
+## Additions (Dec 2026, after the Chabad-sites survey)
+`/services/` במעגל החיים (from `_data/services.yml`; only `active: true` items show; drafts wait for the rabbi), `/donate/`
+לתרומה והקדשות (every payment field in `site.yml` hidden while empty), `/calendar.ics` (subscribable iCal of events +
+weekly classes). Home: holiday strip (`.hol`, from Hebcal holidays in `_data/zmanim.json`), Hebrew date + parasha next to
+the times, special times (`_data/special_times.yml`), "במה אפשר לעזור?" chips, 8 tiles (4×2). Weekly: classes table with
+audience filter (`_data/classes.yml`), recorded lessons (`_data/videos.json`, YouTube player loads only on click –
+CSP `frame-src https://www.youtube-nocookie.com`), print styles. Year: holiday dates this year + "בקצרה". Events: Google
+Calendar / .ics buttons, optional WhatsApp/form registration. Header nav: 8 links at 16px/18px gap (15px/13px ≤1180px), "בית"
+only in the burger menu. Behaviour in `assets/site.js`; no data leaves the browser.
+Gallery was not added: the owner decided on no photos.
+
+## Hero image (owner-supplied, Dec 2026)
+The 150px slogan strip was replaced by the owner's night image of Pisgat Ze'ev East with golden streets and a "בית חב"ד" pin
+(`assets/images/hero-map-1920/1280.webp`, portrait crop `hero-map-mobile.webp` around the pin). The image's own lettering
+(top-left) was removed by inpainting; on it sits our text in Fredoka: "כל הלב" 300 white / "לכל אחד" 700 gold #f3c565,
+hairline + "בית חב"ד פסגת זאב מזרח" (hidden on mobile so the pin stays clear). Mobile adds a dark top gradient for contrast.
+This is the one photo on the site; the "no photos" rule still holds elsewhere.

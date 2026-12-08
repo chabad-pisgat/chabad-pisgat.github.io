@@ -1,0 +1,45 @@
+# טבלת השיעורים בעמוד "תפילות ושיעורים". audience: גברים / נשים / כולם.
+# weekday (0=ראשון ... 6=שבת) ו-start (למשל 20:30) – לא חובה; אם שניהם מלאים, אפשר להוסיף את השיעור ליומן.
+# teacher / place – לא חובה. contact: rabbi / rebbetzin – למי שולחים הודעה לפרטים.
+- title: שיעור יומי
+  day: כל יום
+  time: בין מנחה לערבית
+  audience: גברים
+  teacher: ""
+  place: בית הכנסת
+  text: שיעור קצר בכל יום, בין מנחה לערבית.
+  contact: rabbi
+- title: שיחת הרבי על פרשת השבוע
+  day: רביעי
+  weekday: 3
+  time: "20:30"
+  start: "20:30"
+  audience: גברים
+  teacher: ""
+  place: בית הכנסת
+  text: לימוד בשיחה של הרבי על פרשת השבוע. אפשר להצטרף בכל שבוע, גם בלי ידע קודם.
+  contact: rabbi
+- title: שיעור בשבת בבוקר
+  day: שבת
+  time: שעה לפני התפילה
+  audience: גברים
+  teacher: ""
+  place: בית הכנסת
+  text: שיעור בשבת, שעה לפני התפילה.
+  contact: rabbi
+- title: שיעור הלכה בשבת (שעון קיץ)
+  day: שבת
+  time: שעה לפני מנחה
+  audience: גברים
+  teacher: ""
+  place: בית הכנסת
+  text: בשעון קיץ – שיעור הלכה בשבת, שעה לפני תפילת מנחה.
+  contact: rabbi
+- title: תניא לנשים
+  day: ראשון
+  time: לפרטים – הרבנית
+  audience: נשים
+  teacher: ""
+  place: ""
+  text: שיעור תניא לנשים בכל יום ראשון. לפרטים על השעה והמקום – דברו עם הרבנית אילה.
+  contact: rebbetzin

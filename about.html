@@ -50,3 +50,11 @@ description: "בית חב\"ד פסגת זאב מזרח – מעל 30 שנה בש
 </article>{% endif %}
 </div>
 </section>
+{%- assign nums = site.data.numbers -%}
+{%- if nums and nums.size > 0 %}
+
+<section class="sec wrap" id="numbers" aria-labelledby="numbers-h">
+<div class="sec-head"><h2 id="numbers-h" class="h2 rv"><span class="lt">השנה שלנו</span> <b>במספרים</b></h2><a class="lnk rv" href="{{ '/donate/' | relative_url }}">להיות שותפים{{ arr }}</a></div>
+<ul class="stats nums">{% for x in nums %}<li class="rv"><b data-count>{{ x.value | escape }}</b><span>{{ x.label | escape }}</span></li>{% endfor %}</ul>
+</section>
+{%- endif %}

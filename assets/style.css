@@ -424,3 +424,269 @@ main > .about:nth-child(2),main > .adv,main > .news-sec,main > .faq-sec{padding-
 .stats small{display:block;font-size:15px;line-height:1.35;color:var(--mute);margin-top:2px}
 .stats-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:var(--mute)}
 @media (max-width:767px){.stats ul{grid-template-columns:1fr 1fr;gap:28px 16px}.stats b{font-size:24px}.stats-foot{flex-direction:column;align-items:flex-start}}
+
+/* ===== תוספות: באנר חג, תאריך עברי, שאלות מהירות, זמנים מיוחדים ===== */
+/* כותרת עם 8 קישורים: צפוף יותר, כדי שהכול ייכנס ב־1040px */
+.hd-in{gap:24px}
+.nav{gap:18px;margin-inline-start:16px}
+.nav a{font-size:16px}
+.nav a.nav-don{font-weight:700}
+.hd-cta .arr,.hd-cta:hover .arr{width:40px}
+@media (max-width:1180px){.nav{gap:13px;margin-inline-start:8px}.nav a{font-size:15px}}
+.hol{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--navy)}
+.hol-in{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.hol-k{font-size:34px;line-height:1;font-weight:700;color:var(--navy)}
+.hol-t{font-size:20px}
+.hol-links{display:flex;gap:12px 32px;flex-wrap:wrap}
+.hol-links .lnk .arr{width:48px}
+.stats-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:22px}
+.stats-top .stats-h{margin:0}
+.stats-date{display:flex;flex-wrap:wrap;font-size:17px;color:var(--ink)}
+.stats-date>span{padding-inline-end:12px;margin-inline-end:12px;border-inline-end:1px solid var(--navy)}
+.stats-date>span:last-child{border:0;margin:0;padding:0}
+.week-top{padding-top:24px}
+.week-top .stats-date{font-size:18px}
+.special{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.special-h{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.special li{padding:8px 0;font-size:17px;border-bottom:1px solid var(--line)}
+.sp-d{color:var(--mute);margin-inline-start:8px}
+.sp-t{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:4px}
+.dedic{margin-top:18px;font-size:16px;color:var(--ink);padding-inline-start:12px;border-inline-start:3px solid var(--lime)}
+.asks{padding-top:56px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--navy);color:var(--navy);text-decoration:none;font-size:17px;transition:background .3s,color .3s}
+.chips a:hover,.chips a:focus-visible{background:var(--navy);color:#fff}
+.pages-grid{grid-template-columns:repeat(4,1fr)!important}
+.head-links{display:flex;gap:12px 32px;flex-wrap:wrap;align-items:center}
+.print-btn{font-weight:400;text-decoration:none;color:var(--navy);font-size:18px}
+
+/* ===== שיעורים ===== */
+.cls-sec{padding-top:72px}
+.cls-filter{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.cls-filter[hidden]{display:none}
+.cls-filter button{min-height:44px;padding:8px 18px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:17px;cursor:pointer}
+.cls-filter button[aria-pressed=true]{background:var(--navy);color:#fff}
+.cls-tbl table{font-size:17px}
+.cls-tbl th[scope=row]{font-weight:700;color:var(--navy);min-width:180px}
+.cls-t{display:block;font-weight:400;color:var(--mute);font-size:15px;margin-top:4px}
+.cls-tbl td b{color:var(--navy)}
+.cls-act{white-space:nowrap}
+.cls-act a,.cls-act .linkbtn{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--navy);margin-inline-end:16px}
+.cls-tbl tr[hidden]{display:none}
+
+/* ===== שיעורים מוקלטים ===== */
+.vid-sec{padding-top:160px}
+.vid-note{font-size:15px;color:var(--mute);margin-top:20px;max-width:760px}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px;margin-top:40px}
+.vid h3{font-size:18px;line-height:1.3;font-weight:600;margin-top:12px;color:var(--ink)}
+.vid-box{position:relative;aspect-ratio:16/9;background:var(--deep);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:12px;color:#fff}
+.vid-play{position:absolute;inset-inline-start:50%;top:42%;width:64px;height:64px;transform:translate(50%,-50%);border:2px solid #fff;border-radius:50%}
+.vid-play::after{content:"";position:absolute;left:24px;top:18px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vid-out{color:#fff;font-size:15px;z-index:1}
+.vid-btn{z-index:1;min-height:44px;padding:8px 16px;background:#fff;color:var(--navy);border:0;font:inherit;font-weight:700;cursor:pointer}
+.vid-box.on{padding:0}
+.vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ===== במעגל החיים / תרומה ===== */
+.svc-sec{padding-top:56px}
+.svc-lead{font-size:20px;line-height:1.5;max-width:760px}
+.svc-lead a,.svc-more a,.don a:not(.btn):not(.lnk){color:var(--navy);font-weight:600}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:48px}
+.svc-i{padding:32px 0;border-top:1px solid var(--navy);scroll-margin-top:24px}
+.svc-i h2{font-size:26px;line-height:1.15;font-weight:700}
+.svc-i p{font-size:17px;line-height:1.5;margin-top:10px}
+.svc-when{color:var(--mute)}
+.svc-btns{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:16px!important}
+.svc-btns .lnk{font-size:18px;min-height:44px}
+.svc-btns .lnk .arr{width:48px}
+.svc-more{margin-top:32px;font-size:18px}
+.svc-links{padding-top:120px}
+.svc-links .uline{margin-top:24px;max-width:760px}
+.svc-links .uline span{display:block;padding:18px 18px 12px;color:var(--ink);font-size:18px}
+.don{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;padding-top:56px;align-items:start}
+.don-h{font-size:28px;font-weight:700;color:var(--navy);padding-bottom:16px;border-bottom:1px solid var(--navy)}
+.don-ways li{padding:24px 0;border-bottom:1px solid var(--line)}
+.don-ways h3{font-size:22px;font-weight:700}
+.don-ways p{margin-top:8px;font-size:17px;line-height:1.5}
+.don-ways .btn{margin-top:12px;display:inline-flex;padding:0 24px}
+.don-num{font-size:26px;font-weight:700;color:var(--navy)}
+.don-note{font-size:15px;color:var(--mute);margin-top:10px}
+.don-legal{font-size:15px;margin-top:16px}
+.don-list li{padding:16px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5}
+.don-list b{color:var(--navy)}
+.don-ded{padding-top:120px}
+.don-ded .svc-lead{margin-top:24px}
+
+/* ===== לאורך השנה / אירועים ===== */
+.card-date{font-size:16px;font-weight:600;color:var(--navy);margin-top:8px}
+.card-intro{font-size:15px;line-height:1.45;margin-top:8px;color:var(--ink)}
+.card-intro b{color:var(--navy)}
+.card-link-out{margin-top:10px}
+.card-link-out .lnk{font-size:16px}.card-link-out .lnk .arr{width:40px}
+.cards>li[id]{scroll-margin-top:24px}
+.year-more,.cal-sub{margin-top:48px;font-size:17px}
+.year-more a,.cal-sub a{color:var(--navy);font-weight:600}
+.nw-act{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:15px;max-height:0;opacity:0;overflow:hidden;transition:opacity .4s,max-height .6s var(--ease)}
+.nw:first-child .nw-act,.news:hover .nw:hover .nw-act,.nw:focus-within .nw-act{max-height:120px;opacity:1}
+.news:hover .nw:first-child:not(:hover) .nw-act{max-height:0;opacity:0}
+.nw-act a,.nw-act .linkbtn{color:#fff;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.nums{border:0;padding-top:56px}
+@media (max-width:1100px){.pages-grid{grid-template-columns:repeat(2,1fr)!important}.vids{grid-template-columns:1fr 1fr}.svc{gap:0 32px}}
+@media (max-width:767px){
+  .hol-k{font-size:28px}.hol{padding:18px 0}
+  .svc,.don{grid-template-columns:1fr;gap:32px}
+  .vids{grid-template-columns:1fr}
+  .vid-sec,.svc-links,.don-ded{padding-top:96px}
+  .nw-act{max-height:none!important;opacity:1!important}
+  .cls-tbl thead{display:none}
+  .cls-tbl tr{display:grid;grid-template-columns:1fr 1fr;padding:14px 0;border-bottom:1px solid var(--navy)}
+  .cls-tbl th,.cls-tbl td{border:0;padding:4px 0}
+  .cls-tbl th[scope=row]{grid-column:1/-1;min-width:0}
+  .cls-act{grid-column:1/-1}
+}
+@media print{
+  .hd,.ft,.a11y-btn,.a11y-panel,.mosaic,.vid-sec,.cls-filter,.cls-act,.head-links,.skip,.pv{display:none!important}
+  body{font-size:13pt}.js .rv{opacity:1!important;transform:none!important}
+  .adv,.cls-sec{padding-top:16pt}.adv{display:block}.acc details{display:block}.acc details>*{display:block}
+  .page-head{padding:0 0 8pt}.page-head h1{font-size:28pt}
+  a{text-decoration:none}
+}
+a[href^="tel:"]{white-space:nowrap}
+
+/* ===== פתיח: תמונת השכונה בלילה (במקום הפס) ===== */
+.hero-art.hero-map{aspect-ratio:1920/1072;background:#0b1630}
+.hero-map .scene{position:absolute;inset:0}
+.hero-map .scene img{width:100%;height:100%;object-fit:cover;object-position:center;animation:heroin 1.4s var(--ease) both}
+.hero-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 45%,rgba(8,16,40,.35) 100%)}
+.hero-slogan{position:absolute;z-index:2;left:6%;top:9%;width:44%;margin:0;text-align:right;color:#fff;line-height:.9;animation:fadein 1.2s .2s var(--ease) both}
+.hero-slogan .lt,.hero-slogan b{display:block}
+.hero-slogan .lt{font-size:clamp(40px,7vw,96px);font-weight:300;color:#fff}
+.hero-slogan b{font-size:clamp(44px,7.6vw,104px);font-weight:700;color:#f3c565;text-shadow:0 0 28px rgba(255,170,40,.35)}
+.hero-slogan small{display:block;font-size:clamp(15px,1.6vw,22px);font-weight:400;line-height:1.3;margin-top:18px;padding-top:12px;border-top:1px solid rgba(243,197,101,.6);color:#f2e6cf}
+@keyframes heroin{from{opacity:0;transform:scale(1.06)}}
+@media (max-width:767px){
+  .hero-art.hero-map{aspect-ratio:4/5}
+  .hero-map::after{background:linear-gradient(180deg,rgba(6,12,32,.88) 0%,rgba(6,12,32,.55) 28%,transparent 48%)}
+  .hero-slogan{left:24px;right:24px;top:28px;width:auto}
+  .hero-slogan .lt{font-size:44px}.hero-slogan b{font-size:50px}
+}
+@media (max-width:767px){.hero-slogan small{display:none}}
+
+/* ===== צפיפות (בקשת הבעלים, דצמבר 2026): פחות אוויר, הכול קרוב יותר ===== */
+.hero-top{padding:28px 0 24px;gap:24px}
+.hero h1{font-size:60px}
+.hero-sub{font-size:20px}
+.hero-art.hero-map{aspect-ratio:21/9}
+.hero-map .scene img{object-position:center 45%}
+.hero-slogan{top:7%}
+.hero-slogan .lt{font-size:clamp(36px,5.4vw,72px)}.hero-slogan b{font-size:clamp(40px,6vw,80px)}
+.hero-slogan small{margin-top:10px;padding-top:8px}
+.hol{padding:12px 0}.hol-k{font-size:28px}
+.stats{padding:24px 0}.stats-top{margin-bottom:12px}.stats-foot{margin-top:14px}
+.asks{padding-top:24px}.chips a{min-height:40px;padding:6px 14px;font-size:16px}
+.sec{padding-top:64px}
+.sec-head{padding-bottom:16px}
+.h2{font-size:34px}
+.cards{margin-top:28px}
+.cards.cards-grid{gap:28px 20px}
+.pages-grid .tile{aspect-ratio:242/150}
+.pages-grid .tile-w.big-w{font-size:26px}
+.pages-grid .tile-f{bottom:40px;width:60%;left:12px}
+.pages-grid .notch{width:64px;height:36px}.pages-grid .notch .arr{width:44px;margin-left:10px}
+.card h2,.card h3,.person h3{font-size:20px;margin-top:10px}
+.card-t{font-size:15px;margin-top:4px}
+.inner-sec .cards-grid .tile{aspect-ratio:242/190}
+.about{padding-top:56px;gap:48px}.about .h2{margin-bottom:24px}.big{font-size:88px;margin-bottom:16px}
+.ab-text .reveal{font-size:30px}.ab-text .reveal+.reveal{margin-top:20px}
+.adv{padding-top:56px}
+.mosaic{grid-template-rows:150px 150px}
+.acc summary{padding:20px 0}
+.acc h2,.acc h3{font-size:21px}
+.acc details[open] summary{padding-bottom:8px}
+.acc-b{padding-bottom:20px;font-size:17px}
+.faq-sec{padding-top:56px;gap:48px}.faq-sec .acc summary{padding:16px 0}.faq-sec .acc-b{padding-bottom:16px}.faq-lead{margin-top:12px}
+.news-sec{padding-top:56px}.news{height:330px}.count{margin:0 0 16px}
+.nw-in{bottom:56px}
+.people{padding-top:28px;gap:20px}.person .tile{aspect-ratio:331/150}
+.ft{margin-top:80px}.sq{margin:20px 0 24px}.ft-col{gap:10px}.ft-col a,.ft-brand p{font-size:16px}
+.uline a{padding:10px 12px 8px;font-size:16px}.btn{margin-top:20px;height:46px}
+.ft-legal{margin-top:28px}.ft-bar{margin-top:20px;padding:14px 0 20px}
+.page-head{padding:32px 0 16px}.page-head h1{font-size:46px}
+main > .about:nth-child(2),main > .adv,main > .news-sec,main > .faq-sec,.page-head + .about,.page-head + .adv,.page-head + .news-sec,.page-head + .faq-sec,.page-head + .wrap + .adv{padding-top:36px}
+.page-head + .about + .sec{padding-top:64px}
+.week-top{padding-top:16px}.today{margin-top:8px}
+.cls-sec{padding-top:40px}.cls-filter{margin:16px 0 4px}.cls-tbl th,.cls-tbl td{padding:8px}
+.vid-sec{padding-top:64px}.vids{gap:24px 20px;margin-top:20px}.vid-note{margin-top:12px}
+.svc-sec{padding-top:24px}.svc-lead{font-size:18px}.svc{margin-top:20px;gap:0 40px}.svc-i{padding:18px 0}.svc-i h2{font-size:22px}.svc-i p{margin-top:6px;font-size:16px}.svc-btns{margin-top:8px!important}.svc-more{margin-top:16px}
+.svc-links{padding-top:56px}.svc-links .uline{margin-top:12px}
+.don{padding-top:28px;gap:40px}.don-h{font-size:24px;padding-bottom:10px}.don-ways li{padding:14px 0}.don-list li{padding:10px 0}
+.don-ded{padding-top:56px}.don-ded .svc-lead{margin-top:12px}
+.year-more,.cal-sub{margin-top:24px}
+.band{padding-top:40px}.page h1{font-size:46px;margin-bottom:24px;padding-bottom:16px}.page h2{margin:28px 0 8px;font-size:24px}
+@media (max-width:767px){
+  .hero-top{padding:20px 0 16px;gap:10px}.hero h1{font-size:42px}.hero-sub{font-size:18px}
+  .hero-art.hero-map{aspect-ratio:1/1}
+  .hero-map .scene img{object-position:center 55%}
+  .hero-slogan{top:18px}.hero-slogan .lt{font-size:36px}.hero-slogan b{font-size:42px}
+  .stats{padding:20px 0}.stats ul{gap:16px}
+  .sec,.news-sec,.about,.adv,.vid-sec,.svc-links,.don-ded{padding-top:44px}
+  .sec-head{gap:12px}.h2{font-size:28px}
+  .cards{margin-top:20px}.cards.cards-grid,.pages-grid{gap:20px 12px}
+  .pages-grid .tile{aspect-ratio:1/0.7}.pages-grid .tile-w.big-w{font-size:20px}
+  .cards.cards-grid .tile{aspect-ratio:342/180}
+  .big{font-size:60px}.ab-text .reveal{font-size:20px}
+  .mosaic{grid-template-rows:110px 110px}
+  .acc summary{padding:16px 0}
+  .nw{min-height:220px}.nw-in{padding:70px 20px 56px}
+  .people{gap:28px}
+  .ft{margin-top:56px}.ft-grid{gap:24px}
+  .page-head{padding:24px 0 12px}.page-head h1{font-size:36px}
+}
+@media (max-width:767px){
+  .cards.cards-grid.pages-grid{grid-template-columns:1fr 1fr!important;gap:16px 12px}
+  .pages-grid .tile{aspect-ratio:1/0.6}.pages-grid .tile-f{display:none}
+  .pages-grid .tile-w.big-w{font-size:19px;top:12px;right:12px}
+  .pages-grid .notch{width:48px;height:30px}.pages-grid .notch .arr{width:30px;margin-left:8px}
+  .pages-grid .card-t{display:none}.pages-grid h3{font-size:16px;margin-top:6px}
+  .hero-top .lnk{display:none}
+  .chips{gap:8px}
+}
+
+/* ===== פתיח: סיכה בתלת־ממד מרחפת + התמונה נמוגה לכחול הלילה (בלי חיתוך חד) ===== */
+/* התמונה נמוגה לכחול, והכחול עצמו מטושטש ונמרח החוצה אל הלבן (ענן כחול מטושטש מאחורי התמונה) */
+main{overflow-x:clip}
+.hero-map::after{display:none}
+.hero-slogan{text-shadow:0 2px 18px rgba(4,10,26,.85)}
+.hero-art.hero-map{
+  --night:#08172f;
+  overflow:visible;background:transparent;margin-inline:-60px;isolation:isolate;
+  margin-block:84px 76px;
+}
+.hero-map .scene{overflow:hidden}
+.hero-map::before{
+  content:"";position:absolute;z-index:-1;inset:-60px -9vw;pointer-events:none;
+  background:var(--night);border-radius:160px;filter:blur(38px);
+}
+.hero-map .scene{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%);
+  mask-composite:intersect;
+}
+.hero-slogan{top:15%;left:11%}
+.pin3d{position:absolute;z-index:1;display:block;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+.hero-map.pin-on .pin3d{opacity:1}
+@media (max-width:1159px){.hero-art.hero-map{margin-inline:-24px}}
+@media (max-width:767px){
+  .hero-art.hero-map{aspect-ratio:4/5}
+  .hero-art.hero-map{margin-block:56px 52px}
+  .hero-map::before{inset:-40px -40px;filter:blur(24px);border-radius:80px}
+  .hero-map .scene{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 82%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 82%,transparent 100%);
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  .hero-slogan{top:9%;left:24px}
+  .hero-map .scene img{object-position:center 0}
+}
+@media print{.hero-map .scene{-webkit-mask-image:none;mask-image:none}.hero-art.hero-map{margin-inline:0}.hero-map::before,.pin3d{display:none}}

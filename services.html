@@ -1,0 +1,35 @@
+---
+layout: default
+title: במעגל החיים
+permalink: /services/
+description: "שירותים של בית חב\"ד פסגת זאב: בדיקת תפילין ומזוזות, הכשרת מטבח, עזרה ליולדות (שפרה ופועה), עזרה לנזקקים, כתיבה לרבי ושאלה לרב."
+---
+{% include vars.html %}
+<header class="page-head wrap">
+<h1 class="h2 rv"><span class="lt">במעגל</span> <b>החיים</b></h1>
+<a class="lnk rv" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, יש לי שאלה:" %}" rel="noopener noreferrer">שאלה לרב בוואטסאפ{{ arr }}</a>
+</header>
+<section class="wrap svc-sec" aria-label="שירותים">
+<p class="svc-lead">ברגעים הגדולים ובימים הרגילים – אנחנו כאן. בחרו נושא ושלחו הודעה מוכנה בוואטסאפ, או התקשרו: {{ s.rabbi_name | escape }} <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone | escape }}</a>, {{ s.rebbetzin_name | escape }} <a href="tel:{% include tel.html p=s.rebbetzin_phone %}">{{ s.rebbetzin_phone | escape }}</a>.</p>
+<ul class="svc">
+{%- for v in site.data.services -%}{% if v.active %}
+<li class="svc-i rv" id="{{ v.id | escape }}">
+<h2>{{ v.title | escape }}</h2>
+<p>{{ v.text | escape }}</p>
+{% if v.when != "" and v.when %}<p class="svc-when"><b>מתי לפנות:</b> {{ v.when | escape }}</p>{% endif %}
+<p class="svc-btns">{% for b in v.buttons %}{% if b.to == "rebbetzin" %}{% assign bp = s.rebbetzin_phone %}{% else %}{% assign bp = s.rabbi_phone %}{% endif %}<a class="lnk" href="{% include wa-link.html p=bp t=b.message %}" rel="noopener noreferrer">{{ b.label | escape }}{{ arr }}</a>{% endfor %}</p>
+</li>
+{% endif %}{%- endfor -%}
+</ul>
+<p class="svc-more">לא מצאתם את מה שחיפשתם? <a href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, רציתי לשאול אם אפשר לעזור לי ב:" %}" rel="noopener noreferrer">שלחו לרב הודעה</a> – נשמח לעזור בכל עניין.</p>
+</section>
+
+<section class="wrap svc-links" aria-labelledby="links-h">
+<h2 id="links-h" class="h2 one rv"><b>קישורים</b> <span class="lt">שימושיים</span></h2>
+<ul class="uline">
+{% if s.mikveh != "" and s.mikveh %}<li><span>מקווה: {{ s.mikveh | escape }}</span></li>{% endif %}
+<li><a href="https://he.chabad.org/holidays/default.htm" rel="noopener noreferrer">מדריכים לחגים – באתר חב"ד</a></li>
+<li><a href="https://www.chabad.org/jewish-centers" rel="noopener noreferrer">נוסעים? מצאו בית חב"ד בכל מקום בעולם</a></li>
+<li><a href="{{ '/donate/' | relative_url }}">לתרומה ולהקדשות</a></li>
+</ul>
+</section>
