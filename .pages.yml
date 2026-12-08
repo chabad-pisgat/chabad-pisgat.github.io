@@ -117,7 +117,7 @@ content:
       - { name: google_site_verification, label: קוד אימות גוגל (Search Console), type: string, pattern: { regex: '^[A-Za-z0-9_-]{0,100}$', message: 'רק הקוד עצמו, בלי תגית meta' } }
       - { name: bing_site_verification, label: קוד אימות בינג, type: string, pattern: { regex: '^[A-Za-z0-9_-]{0,100}$', message: 'רק הקוד עצמו, בלי תגית meta' } }
   - name: activities
-    label: פעילות קבועה
+    label: חגים ופעילות קבועה
     type: file
     path: _data/activities.yml
     list: true
