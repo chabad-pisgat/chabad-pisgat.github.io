@@ -21,7 +21,7 @@ description: "חגים ומועדים בבית חב\"ד פסגת זאב: ימי�
 {%- endif -%}
 {%- endif -%}
 <li class="card rv"{% if aid != "" %} id="{{ aid | escape }}"{% endif %}>
-{% capture img %}{% include safe-url.html u=a.image p="/assets/images/" %}{% endcapture %}<div class="tile t{% cycle '1','2','3','4' %}{% if img != "" %} has-img{% endif %}" aria-hidden="true">{% if img != "" %}<img src="{{ img | relative_url | escape }}" alt="" loading="lazy">{% endif %}<span class="tile-w">{{ a.when | escape }}</span>{% unless img != "" %}<span class="tile-f">{% include flag.html %}</span>{% endunless %}</div>
+<div class="tile t{% cycle '1','2','3','4' %}" aria-hidden="true"><span class="tile-w">{{ a.when | escape }}</span><span class="tile-i">{% include year-icon.html a=a %}</span></div>
 <h2>{{ a.title | escape }}</h2>
 {% if hdate != "" %}<p class="card-date">{{ hh.name | escape }}: {{ hdate }}</p>{% endif %}
 {% if a.intro != "" and a.intro %}<p class="card-intro"><b>בקצרה:</b> {{ a.intro | escape }}</p>{% endif %}

@@ -1,0 +1,17 @@
+{%- comment -%}אייקון לשירות לפי ה-id שלו ב-_data/services.yml. שירות חדש בלי התאמה מקבל לב ביד.{%- endcomment -%}
+{%- case include.id -%}
+{%- when "tefillin" -%}{%- assign _ic = "scroll" -%}
+{%- when "kashering" -%}{%- assign _ic = "cooking-pot" -%}
+{%- when "shifra" -%}{%- assign _ic = "baby-carriage" -%}
+{%- when "needy" -%}{%- assign _ic = "basket" -%}
+{%- when "rebbe" -%}{%- assign _ic = "envelope-simple" -%}
+{%- when "ask" -%}{%- assign _ic = "scales" -%}
+{%- when "brit" -%}{%- assign _ic = "baby" -%}
+{%- when "bar-mitzvah" -%}{%- assign _ic = "book-open-text" -%}
+{%- when "bat-mitzvah" -%}{%- assign _ic = "flower-tulip" -%}
+{%- when "wedding" -%}{%- assign _ic = "heart" -%}
+{%- when "home" -%}{%- assign _ic = "house-line" -%}
+{%- when "mourning" -%}{%- assign _ic = "flame" -%}
+{%- else -%}{%- assign _ic = "hand-heart" -%}
+{%- endcase -%}
+{%- include icon.html n=_ic -%}

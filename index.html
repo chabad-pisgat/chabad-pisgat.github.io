@@ -43,11 +43,11 @@ layout: default
 </div>
 </section>
 
-{%- capture qs -%}{%- for v in site.data.services -%}{% if v.active and v.question != "" and v.question %}<li><a href="{{ '/services/' | relative_url }}#{{ v.id | escape }}">{{ v.question | escape }}</a></li>{% endif %}{%- endfor -%}{%- endcapture -%}
+{%- capture qs -%}{%- for v in site.data.services -%}{% if v.active and v.question != "" and v.question %}<li><a href="{{ '/services/' | relative_url }}#{{ v.id | escape }}"><span class="chip-ic">{% include svc-icon.html id=v.id %}</span>{{ v.question | escape }}</a></li>{% endif %}{%- endfor -%}{%- endcapture -%}
 {%- if qs != "" -%}
 <section class="wrap asks" aria-labelledby="asks-h">
 <h2 class="stats-h" id="asks-h">במה אפשר לעזור?</h2>
-<ul class="chips">{{ qs }}<li><a href="{{ '/services/' | relative_url }}">כל השירותים</a></li></ul>
+<ul class="chips">{{ qs }}<li><a href="{{ '/services/' | relative_url }}"><span class="chip-ic">{% include icon.html n="hand-heart" %}</span>כל השירותים</a></li></ul>
 </section>
 {%- endif %}
 

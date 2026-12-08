@@ -147,6 +147,13 @@ h1,h2,h3,.h2,.big,.brand,.stats b,.lnk,.nav a,.ft-h,.meta.links a,.reveal .c.on,
 .card:hover .tile-i,.card-link:focus-visible .tile-i{transform:translateY(-4px)}
 @media (max-width:767px){.tile-i{width:44px;height:44px;left:12px;bottom:12px}}
 @media (prefers-reduced-motion:reduce){.tile-i{transition:none}.card:hover .tile-i{transform:none}}
+/* אייקונים קטנים ליד כותרות: שירותים, דרכי תרומה, כפתורי "במה אפשר לעזור?" */
+.svc-ic,.don-ic,.chip-ic{display:inline-block;flex:none;color:var(--navy)}
+.svc-ic .ico,.don-ic .ico,.chip-ic .ico{display:block;width:100%;height:100%}
+.svc-i h2,.don-ways h3{display:flex;align-items:center;gap:12px}
+.svc-ic{width:36px;height:36px}.don-ic{width:28px;height:28px}
+.chip-ic{width:20px;height:20px;margin-left:8px;color:inherit}
+@media (max-width:767px){.svc-ic{width:30px;height:30px}.don-ic{width:24px;height:24px}.chip-ic{width:18px;height:18px}}
 
 /* גרפיקה במקום תמונה */
 .ph-art{position:absolute;inset:0;display:grid;place-items:center;background:
