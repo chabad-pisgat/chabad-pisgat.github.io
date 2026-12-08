@@ -1,4 +1,5 @@
-{%- comment -%}אייקון לפעילות ב"לאורך השנה" לפי החג (holiday ב-_data/activities.yml). בסוכות: "סוכה" בשם = סוכה, אחרת ארבעת המינים.{%- endcomment -%}
+{%- comment -%}אייקון לפעילות ב"לאורך השנה" לפי השדה icon, ואם הוא ריק – לפי החג (holiday ב-_data/activities.yml). בסוכות: "סוכה" בשם = סוכה, אחרת ארבעת המינים.{%- endcomment -%}
+{%- if include.a.icon != "" and include.a.icon -%}{%- assign _ic = include.a.icon -%}{%- else -%}
 {%- case include.a.holiday -%}
 {%- when "rosh-hashana" -%}{%- assign _ic = "shofar" -%}
 {%- when "yom-kippur" -%}{%- assign _ic = "hand-coins" -%}
@@ -12,4 +13,5 @@
 {%- when "shavuot" -%}{%- assign _ic = "tablets" -%}
 {%- else -%}{%- if include.a.title contains "התוועד" -%}{%- assign _ic = "users-three" -%}{%- else -%}{%- assign _ic = "calendar-dots" -%}{%- endif -%}
 {%- endcase -%}
+{%- endif -%}
 {%- include icon.html n=_ic -%}

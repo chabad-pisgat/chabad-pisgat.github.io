@@ -1,4 +1,5 @@
-{%- comment -%}אייקון לשירות לפי ה-id שלו ב-_data/services.yml. שירות חדש בלי התאמה מקבל לב ביד.{%- endcomment -%}
+{%- comment -%}אייקון לשירות לפי השדה icon, ואם הוא ריק – לפי ה-id שלו ב-_data/services.yml. שירות חדש בלי התאמה מקבל לב ביד.{%- endcomment -%}
+{%- if include.ic != "" and include.ic -%}{%- assign _ic = include.ic -%}{%- else -%}
 {%- case include.id -%}
 {%- when "tefillin" -%}{%- assign _ic = "scroll" -%}
 {%- when "kashering" -%}{%- assign _ic = "cooking-pot" -%}
@@ -14,4 +15,5 @@
 {%- when "mourning" -%}{%- assign _ic = "flame" -%}
 {%- else -%}{%- assign _ic = "hand-heart" -%}
 {%- endcase -%}
+{%- endif -%}
 {%- include icon.html n=_ic -%}
