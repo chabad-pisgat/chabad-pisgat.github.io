@@ -14,6 +14,6 @@ description: "שאלות ותשובות על בית חב\"ד פסגת זאב: ת
 <p class="faq-lead">לא מצאתם תשובה? <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone | escape }}</a></p>
 </div>
 <div class="acc">
-{% for f in site.data.faq %}<details name="faq"><summary><h2>{{ arr }}{{ f.q | escape }}</h2></summary><div class="acc-b"><p>{{ f.a | escape }}</p></div></details>
+{% for f in site.data.faq %}<details name="faq"><summary><h2>{{ f.q | escape }}</h2></summary><div class="acc-b"><p>{{ f.a | escape }}</p></div></details>
 {% endfor %}</div>
 </section>

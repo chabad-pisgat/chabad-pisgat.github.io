@@ -7,7 +7,7 @@ description: "חגים ומועדים בבית חב\"ד פסגת זאב: ימי�
 {% include vars.html %}{%- assign zz = site.data.zmanim -%}{%- assign used = "," -%}
 <header class="page-head wrap">
 <h1 class="h2 rv"><span class="lt">לאורך</span> <b>השנה</b></h1>
-<a class="lnk rv" href="{{ '/events/' | relative_url }}">לאירועים הקרובים{{ arr }}</a>
+<a class="lnk rv" href="{{ '/events/' | relative_url }}">לאירועים הקרובים</a>
 </header>
 <section class="inner-sec wrap" aria-label="חגים ומועדים">
 <ul class="cards cards-grid">
@@ -21,13 +21,13 @@ description: "חגים ומועדים בבית חב\"ד פסגת זאב: ימי�
 {%- endif -%}
 {%- endif -%}
 <li class="card rv"{% if aid != "" %} id="{{ aid | escape }}"{% endif %}>
-{% capture img %}{% include safe-url.html u=a.image p="/assets/images/" %}{% endcapture %}<div class="tile t{% cycle '1','2','3','4' %}{% if img != "" %} has-img{% endif %}" aria-hidden="true">{% if img != "" %}<img src="{{ img | relative_url | escape }}" alt="" loading="lazy">{% endif %}<span class="tile-w">{{ a.when | escape }}</span>{% unless img != "" %}<span class="tile-f">{% include flag.html %}</span>{% endunless %}<span class="notch">{{ arr }}</span></div>
+{% capture img %}{% include safe-url.html u=a.image p="/assets/images/" %}{% endcapture %}<div class="tile t{% cycle '1','2','3','4' %}{% if img != "" %} has-img{% endif %}" aria-hidden="true">{% if img != "" %}<img src="{{ img | relative_url | escape }}" alt="" loading="lazy">{% endif %}<span class="tile-w">{{ a.when | escape }}</span>{% unless img != "" %}<span class="tile-f">{% include flag.html %}</span>{% endunless %}</div>
 <h2>{{ a.title | escape }}</h2>
 {% if hdate != "" %}<p class="card-date">{{ hh.name | escape }}: {{ hdate }}</p>{% endif %}
 {% if a.intro != "" and a.intro %}<p class="card-intro"><b>בקצרה:</b> {{ a.intro | escape }}</p>{% endif %}
 <p class="card-t">{{ a.text | escape }}{% if a.phone %} {% if a.contact %}{{ a.contact | escape }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone | escape }}</a>{% endif %}</p>
 {% if a.why != "" and a.why %}<p class="card-why">{{ a.why | escape }}</p>{% endif %}
-{% capture al %}{% include safe-url.html u=a.link p="https://" %}{% endcapture %}{% if al != "" %}<p class="card-link-out"><a class="lnk" href="{{ al | escape }}" rel="noopener noreferrer">{{ a.link_label | default: "לפרטים" | escape }}{{ arr }}</a></p>{% endif %}
+{% capture al %}{% include safe-url.html u=a.link p="https://" %}{% endcapture %}{% if al != "" %}<p class="card-link-out"><a class="lnk" href="{{ al | escape }}" rel="noopener noreferrer">{{ a.link_label | default: "לפרטים" | escape }}</a></p>{% endif %}
 </li>
 {% endif %}{% endfor %}</ul>
 <p class="year-more">רוצים לקרוא עוד על החגים? <a href="https://he.chabad.org/holidays/default.htm" rel="noopener noreferrer">מדריכים לכל חגי השנה באתר חב"ד</a>.</p>

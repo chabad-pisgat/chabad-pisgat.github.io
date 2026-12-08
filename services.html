@@ -7,7 +7,7 @@ description: "שירותים של בית חב\"ד פסגת זאב: בדיקת ת
 {% include vars.html %}
 <header class="page-head wrap">
 <h1 class="h2 rv"><span class="lt">במעגל</span> <b>החיים</b></h1>
-<a class="lnk rv" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, יש לי שאלה:" %}" rel="noopener noreferrer">שאלה לרב בוואטסאפ{{ arr }}</a>
+<a class="lnk rv" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, יש לי שאלה:" %}" rel="noopener noreferrer">שאלה לרב בוואטסאפ</a>
 </header>
 <section class="wrap svc-sec" aria-label="שירותים">
 <p class="svc-lead">ברגעים הגדולים ובימים הרגילים – אנחנו כאן. בחרו נושא ושלחו הודעה מוכנה בוואטסאפ, או התקשרו: {{ s.rabbi_name | escape }} <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone | escape }}</a>, {{ s.rebbetzin_name | escape }} <a href="tel:{% include tel.html p=s.rebbetzin_phone %}">{{ s.rebbetzin_phone | escape }}</a>.</p>
@@ -17,7 +17,7 @@ description: "שירותים של בית חב\"ד פסגת זאב: בדיקת ת
 <h2>{{ v.title | escape }}</h2>
 <p>{{ v.text | escape }}</p>
 {% if v.when != "" and v.when %}<p class="svc-when"><b>מתי לפנות:</b> {{ v.when | escape }}</p>{% endif %}
-<p class="svc-btns">{% for b in v.buttons %}{% if b.to == "rebbetzin" %}{% assign bp = s.rebbetzin_phone %}{% else %}{% assign bp = s.rabbi_phone %}{% endif %}<a class="lnk" href="{% include wa-link.html p=bp t=b.message %}" rel="noopener noreferrer">{{ b.label | escape }}{{ arr }}</a>{% endfor %}</p>
+<p class="svc-btns">{% for b in v.buttons %}{% if b.to == "rebbetzin" %}{% assign bp = s.rebbetzin_phone %}{% else %}{% assign bp = s.rabbi_phone %}{% endif %}<a class="lnk" href="{% include wa-link.html p=bp t=b.message %}" rel="noopener noreferrer">{{ b.label | escape }}</a>{% endfor %}</p>
 </li>
 {% endif %}{%- endfor -%}
 </ul>
