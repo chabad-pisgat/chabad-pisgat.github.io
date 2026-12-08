@@ -5,7 +5,8 @@
 (`assets/images/*`) and CSS/SVG graphics. Our emblem (`_includes/emblem.svg`) is the Chabad‑colored flame.
 
 ## Measured spec (1280px, from live capture)
-- **Container** 1040px centered (120px gutters); mobile 24px gutters.
+- **Container** 1320px standard site width (Dec 2026, owner's request – was 1040px): `--w:1320px`, side gutters
+  `--gut:clamp(24px,3vw,40px)` → 1203px at 1280, 1320px at 1440; mobile 24px gutters (unchanged).
 - **Header** 80px, transparent on white; navy 1px rule at the bottom of the container. Right: emblem + two‑line name
   (light / regular, 30–33px, tight). Nav 18px, 32px gaps, underline grows on hover. Far left: "צרו קשר" + long thin arrow (72px line).
   ≤1100px: burger (`<details>`).
@@ -82,3 +83,12 @@ The 150px slogan strip was replaced by the owner's night image of Pisgat Ze'ev E
 (top-left) was removed by inpainting; on it sits our text in Fredoka: "כל הלב" 300 white / "לכל אחד" 700 gold #f3c565,
 hairline + "בית חב"ד פסגת זאב מזרח" (hidden on mobile so the pin stays clear). Mobile adds a dark top gradient for contrast.
 This is the one photo on the site; the "no photos" rule still holds elsewhere.
+
+## Standard width, no fade (Dec 2026, owner's request)
+- The site is no longer a narrow centered column: `.wrap` = `min(1320px, 100% − 2×clamp(24px,3vw,40px))`. Header, hero,
+  prayer times, grids and footer all span it. Nav grows to 17px / 28px gaps from 1360px.
+- Rebalanced for the wider column: home grid 4×2, year cards 4 columns, recorded lessons 4 columns (≥1200px),
+  accordion + mosaic 1fr/1fr, about 1fr/560px, FAQ 480px/1fr, footer 1.4fr/1fr/1fr/380px. ≤1100px and mobile as before.
+- **Hero image: no fade.** Clean rectangle with sharp edges, inside the container on desktop, full-bleed on mobile (4:5).
+  No mask, no blurred navy "cloud", no overlay gradient – on any screen. Slogan readability comes from a text-shadow on the
+  letters only. Do not reintroduce `mask-image`/`filter:blur` halos around images anywhere on the site.
