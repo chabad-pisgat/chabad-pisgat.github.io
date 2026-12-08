@@ -651,3 +651,27 @@ main > .about:nth-child(2),main > .adv,main > .news-sec,main > .faq-sec,.page-he
   .hero-top .lnk{display:none}
   .chips{gap:8px}
 }
+
+/* ===== פתיח: סיכה בתלת־ממד מרחפת + התמונה נמוגה לתוך העמוד (בלי חיתוך חד) ===== */
+.hero-art.hero-map{
+  overflow:hidden;background:transparent;margin-inline:-60px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 5%,#000 14%,#000 80%,rgba(0,0,0,.6) 92%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 5%,#000 14%,#000 80%,rgba(0,0,0,.6) 92%,transparent 100%);
+  mask-composite:intersect;
+}
+.hero-slogan{top:15%;left:11%}
+.pin3d{position:absolute;z-index:1;display:block;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+.hero-map.pin-on .pin3d{opacity:1}
+@media (max-width:1159px){.hero-art.hero-map{margin-inline:-24px}}
+@media (max-width:767px){
+  .hero-art.hero-map{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 84%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 84%,transparent 100%);
+    aspect-ratio:4/5;
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  .hero-slogan{top:9%;left:24px}
+  .hero-map .scene img{object-position:center 0}
+}
+@media print{.hero-art.hero-map{-webkit-mask-image:none;mask-image:none;margin-inline:0}.pin3d{display:none}}
