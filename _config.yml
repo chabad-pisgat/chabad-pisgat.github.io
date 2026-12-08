@@ -1,7 +1,9 @@
-# הגדרות טכניות. לשנות רק את url אם הכתובת של האתר משתנה.
+# הגדרות טכניות.
 title: בית חב"ד פסגת זאב
-url: "https://yehudakalimian.github.io"
-baseurl: "/chabad-pisgat"
+# url ו־baseurl לא מוגדרים כאן בכוונה: GitHub Pages קובע אותם לבד –
+# https://yehudakalimian.github.io/chabad-pisgat/ לפני חיבור הדומיין, ו־https://chabad-pisgat.co.il/ אחרי שמגדירים
+# Custom domain בהגדרות Pages. ככה האתר עובד נכון בשני המצבים בלי לשנות קוד.
+# בבנייה מקומית: jekyll build --baseurl ""
 lang: he
 timezone: Asia/Jerusalem
 markdown: kramdown
