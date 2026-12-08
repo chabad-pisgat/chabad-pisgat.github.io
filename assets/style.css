@@ -652,12 +652,17 @@ main > .about:nth-child(2),main > .adv,main > .news-sec,main > .faq-sec,.page-he
   .chips{gap:8px}
 }
 
-/* ===== פתיח: סיכה בתלת־ממד מרחפת + התמונה נמוגה לתוך העמוד (בלי חיתוך חד) ===== */
+/* ===== פתיח: סיכה בתלת־ממד מרחפת + התמונה נמוגה לכחול הלילה (בלי חיתוך חד) ===== */
+/* רצועה כחולה לכל רוחב המסך (box-shadow + clip-path – בלי גלילה אופקית), והתמונה נמוגה לתוכה */
 .hero-art.hero-map{
-  overflow:hidden;background:transparent;margin-inline:-60px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 5%,#000 14%,#000 80%,rgba(0,0,0,.6) 92%,transparent 100%);
+  --night:#08172f;
+  overflow:hidden;background:var(--night);margin-inline:-60px;
+  box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);
+}
+.hero-map .scene{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%);
   -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 5%,#000 14%,#000 80%,rgba(0,0,0,.6) 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 78%,transparent 100%);
   mask-composite:intersect;
 }
 .hero-slogan{top:15%;left:11%}
@@ -665,13 +670,13 @@ main > .about:nth-child(2),main > .adv,main > .news-sec,main > .faq-sec,.page-he
 .hero-map.pin-on .pin3d{opacity:1}
 @media (max-width:1159px){.hero-art.hero-map{margin-inline:-24px}}
 @media (max-width:767px){
-  .hero-art.hero-map{
-    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 84%,transparent 100%);
-    mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 84%,transparent 100%);
-    aspect-ratio:4/5;
+  .hero-art.hero-map{aspect-ratio:4/5}
+  .hero-map .scene{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 82%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 82%,transparent 100%);
     -webkit-mask-composite:source-over;mask-composite:add;
   }
   .hero-slogan{top:9%;left:24px}
   .hero-map .scene img{object-position:center 0}
 }
-@media print{.hero-art.hero-map{-webkit-mask-image:none;mask-image:none;margin-inline:0}.pin3d{display:none}}
+@media print{.hero-map .scene{-webkit-mask-image:none;mask-image:none}.hero-art.hero-map{margin-inline:0;box-shadow:none;clip-path:none}.pin3d{display:none}}
