@@ -1,0 +1,5 @@
+{%- comment -%}זהות הגוף מ-legal.yml: "שם העמותה (ע״ר 58xxxxxxx)". אם השם עדיין [TODO] – לא מוצג כלום (המקום שקורא לזה מחליט מה להציג במקום). אם רק המספר חסר – מוצג השם בלבד.{%- endcomment -%}
+{%- assign L = site.data.legal -%}
+{%- capture _on %}{% include lv.html v=L.org_name fallback="" %}{% endcapture -%}
+{%- capture _oi %}{% include lv.html v=L.org_id fallback="" %}{% endcapture -%}
+{%- if _on != "" -%}{{ _on }}{%- if _oi != "" -%}{%- if L.org_type == "עמותה" %} (ע״ר {{ _oi }}){% else %} ({{ L.org_type | escape }} מספר {{ _oi }}){% endif -%}{%- endif -%}{%- endif -%}

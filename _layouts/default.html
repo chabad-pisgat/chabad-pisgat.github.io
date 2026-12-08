@@ -87,7 +87,8 @@
 </div>
 </div>
 <nav class="ft-legal" aria-label="מידע משפטי"><a href="{{ '/terms/' | relative_url }}">תנאי שימוש</a><a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a><a href="{{ '/accessibility/' | relative_url }}">הצהרת נגישות</a><a href="{{ '/privacy/#settings' | relative_url }}" data-privacy-open>הגדרות פרטיות ועוגיות</a></nav>
-<div class="ft-bar"><p>© {{ site.time | date: "%Y" }} {{ s.name | escape }} · {{ s.area | escape }}, {{ s.city | escape }}</p><p lang="en" dir="ltr">{{ s.name_en | escape }} · Everyone welcome</p></div>
+{%- capture orgid %}{% include org-id.html %}{% endcapture -%}
+<div class="ft-bar"><p>© {{ site.time | date: "%Y" }} {{ s.name | escape }} · {{ s.area | escape }}, {{ s.city | escape }}{% if orgid != "" %}<br>{{ orgid }}{% endif %}</p><p lang="en" dir="ltr">{{ s.name_en | escape }} · Everyone welcome</p></div>
 </div></footer>
 <button class="a11y-btn" id="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">נגישות</span></button>
 <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="true" aria-labelledby="a11y-h" hidden>

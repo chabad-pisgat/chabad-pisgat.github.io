@@ -5,8 +5,6 @@ permalink: /donate/
 description: "איך תורמים לבית חב\"ד פסגת זאב: קמחא דפסחא, עזרה לנזקקים, שפרה ופועה והקדשות."
 ---
 {% include vars.html %}{% assign L = site.data.legal %}
-{%- capture org %}{% include lv.html v=L.org_name fallback="" %}{% endcapture -%}
-{%- capture oid %}{% include lv.html v=L.org_id fallback="" %}{% endcapture -%}
 <header class="page-head wrap">
 <h1 class="h2 rv"><span class="lt">לתרומה</span> <b>ולהקדשות</b></h1>
 <a class="lnk rv" href="tel:{% include tel.html p=s.rabbi_phone %}">שאלות? {{ s.rabbi_phone | escape }}</a>
@@ -21,7 +19,7 @@ description: "איך תורמים לבית חב\"ד פסגת זאב: קמחא ד
 <li><h3><span class="don-ic">{% include icon.html n="phone" %}</span>ישירות מול הרב</h3><p>במזומן, בצ'ק או בכל דרך אחרת – דברו עם {{ s.rabbi_name | escape }}: <a href="tel:{% include tel.html p=s.rabbi_phone %}">{{ s.rabbi_phone | escape }}</a>.</p><p><a class="lnk" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, אני רוצה לתרום לבית חב״ד." %}" rel="noopener noreferrer">הודעה לרב בוואטסאפ</a></p></li>
 </ul>
 {% if s.donate_section46 %}<p class="don-legal">התרומות מוכרות לצורכי מס לפי סעיף 46 לפקודת מס הכנסה.</p>{% endif %}
-{% if org != "" %}<p class="don-legal">{{ org }}{% if oid != "" %} · {{ L.org_type | escape }} מספר {{ oid }}{% endif %}</p>{% endif %}
+{%- capture orgid %}{% include org-id.html %}{% endcapture -%}{% if orgid != "" %}<p class="don-legal">התרומות מתקבלות על ידי {{ orgid }}.</p>{% endif %}
 </div>
 <div class="don-side">
 <h2 class="don-h">לאן התרומה הולכת</h2>

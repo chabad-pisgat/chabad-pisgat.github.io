@@ -11,7 +11,8 @@ description: תנאי השימוש באתר בית חב"ד פסגת זאב.
 
 <p class="page-meta">עודכנו בתאריך {{ L.terms_updated | date: "%d/%m/%Y" }}</p>
 
-האתר הוא אתר מידע של {% include lv.html v=L.org_name fallback=s.name %}, {{ L.address | escape }}. הגלישה באתר היא בחינם ולא מחייבת הרשמה. השימוש באתר כפוף לתנאים האלה ול[מדיניות הפרטיות]({{ '/privacy/' | relative_url }}).
+{%- capture orgid %}{% include org-id.html %}{% endcapture -%}
+האתר הוא אתר מידע של {% if orgid != "" %}{{ orgid }}{% else %}{{ s.name | escape }}{% endif %}, {{ L.address | escape }}. הגלישה באתר היא בחינם ולא מחייבת הרשמה. השימוש באתר כפוף לתנאים האלה ול[מדיניות הפרטיות]({{ '/privacy/' | relative_url }}).
 
 ## המידע באתר
 - זמני התפילות, השיעורים והאירועים מתעדכנים מדי פעם ועשויים להשתנות. לפני שמגיעים – כדאי לוודא בטלפון.
