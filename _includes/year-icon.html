@@ -1,0 +1,17 @@
+{%- comment -%}אייקון לפעילות ב"לאורך השנה" לפי השדה icon, ואם הוא ריק – לפי החג (holiday ב-_data/activities.yml). בסוכות: "סוכה" בשם = סוכה, אחרת ארבעת המינים.{%- endcomment -%}
+{%- if include.a.icon != "" and include.a.icon -%}{%- assign _ic = include.a.icon -%}{%- else -%}
+{%- case include.a.holiday -%}
+{%- when "rosh-hashana" -%}{%- assign _ic = "shofar" -%}
+{%- when "yom-kippur" -%}{%- assign _ic = "hand-coins" -%}
+{%- when "sukkot" -%}{%- if include.a.title contains "סוכה" -%}{%- assign _ic = "sukkah" -%}{%- else -%}{%- assign _ic = "leaf" -%}{%- endif -%}
+{%- when "simchat-torah" -%}{%- assign _ic = "scroll" -%}
+{%- when "chanukah" -%}{%- assign _ic = "menorah" -%}
+{%- when "tu-bishvat" -%}{%- assign _ic = "tree" -%}
+{%- when "purim" -%}{%- assign _ic = "mask-happy" -%}
+{%- when "pesach" -%}{%- assign _ic = "matzah" -%}
+{%- when "lag-baomer" -%}{%- assign _ic = "campfire" -%}
+{%- when "shavuot" -%}{%- assign _ic = "tablets" -%}
+{%- else -%}{%- if include.a.title contains "התוועד" -%}{%- assign _ic = "users-three" -%}{%- else -%}{%- assign _ic = "calendar-dots" -%}{%- endif -%}
+{%- endcase -%}
+{%- endif -%}
+{%- include icon.html n=_ic -%}

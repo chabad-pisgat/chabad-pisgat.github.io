@@ -70,6 +70,7 @@ end
 img_ok.call('site.logo', s['logo'])
 Array(data['activities']).each_with_index do |a, i|
   img_ok.call("activities[#{i}].image", a['image'])
+  err.call("activities[#{i}].icon", 'אייקון לא מוכר') unless a['icon'].to_s.empty? || %w[shofar hand-coins leaf sukkah scroll menorah matzah campfire tablets tree mask-happy wine users-three book-open flame tzedakah-box heart calendar-dots].include?(a['icon'].to_s)
   ln = a['link'].to_s
   err.call("activities[#{i}].link", 'קישור לא תקין (רק https://)') unless ln.empty? || ln =~ %r{\Ahttps://[^\s"<>]+\z}
   ph = a['phone'].to_s
@@ -87,6 +88,7 @@ Array(data['events']).each_with_index do |ev, i|
 end
 Array(data['services']).each_with_index do |sv, i|
   err.call("services[#{i}].id", 'מזהה לא תקין (a-z, 0-9, -)') unless sv['id'].to_s =~ /\A[a-z0-9-]{1,40}\z/
+  err.call("services[#{i}].icon", 'אייקון לא מוכר') unless sv['icon'].to_s.empty? || %w[scroll cooking-pot baby-carriage basket envelope-simple scales baby book-open-text flower-tulip heart house-line flame hand-heart tzedakah-box phone users-three].include?(sv['icon'].to_s)
   Array(sv['buttons']).each_with_index { |b, j| err.call("services[#{i}].buttons[#{j}].to", 'ערך לא מוכר') unless %w[rabbi rebbetzin].include?(b['to'].to_s) }
 end
 Array(data['classes']).each_with_index do |c, i|

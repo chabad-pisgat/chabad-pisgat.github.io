@@ -150,7 +150,30 @@ content:
       - { name: category, label: סוג, type: select, options: { values: [מועדים, שירותים] }, description: "מועדים = לפי סדר השנה; שירותים = כל השנה" }
       - { name: when, label: מתי, type: string, description: "למשל: לקראת סוכות / כל יום רביעי, 20:30" }
       - { name: text, label: תיאור, type: text }
-      - { name: image, label: תמונה (לא חובה), type: image, description: "מופיעה בכרטיס בשורת החגים. ילדים – רק באישור ההורים. נתוני מיקום (GPS) נמחקים מהתמונה אוטומטית" }
+      - name: icon
+        label: אייקון
+        description: "מופיע באריח בעמוד לאורך השנה. ריק = נבחר אוטומטית לפי החג"
+        type: select
+        options:
+          values:
+            - { value: shofar, label: שופר }
+            - { value: hand-coins, label: יד עם מטבעות }
+            - { value: leaf, label: עלה (ארבעת המינים) }
+            - { value: sukkah, label: סוכה }
+            - { value: scroll, label: ספר תורה / מגילה }
+            - { value: menorah, label: חנוכייה }
+            - { value: matzah, label: מצה }
+            - { value: campfire, label: מדורה }
+            - { value: tablets, label: לוחות הברית }
+            - { value: tree, label: עץ }
+            - { value: mask-happy, label: מסכה }
+            - { value: wine, label: כוס יין }
+            - { value: users-three, label: אנשים (התוועדות) }
+            - { value: book-open, label: ספר פתוח }
+            - { value: flame, label: נר / להבה }
+            - { value: tzedakah-box, label: קופת צדקה }
+            - { value: heart, label: לב }
+            - { value: calendar-dots, label: לוח שנה }
       - name: holiday
         label: החג בלוח (לא חובה)
         description: מציג את תאריך החג השנה ומחבר לבאנר "החג הקרוב"
@@ -195,6 +218,28 @@ content:
       - { name: id, label: מזהה לכתובת (באנגלית, בלי רווחים), type: string, required: true, pattern: { regex: '^[a-z0-9-]{1,40}$', message: 'אותיות באנגלית קטנות, ספרות ומקף' } }
       - { name: active, label: מוצג באתר, type: boolean, description: "להפעיל רק לשירות שבאמת ניתן ושהנוסח שלו אושר" }
       - { name: question, label: שאלה לדף הבית (לא חובה), type: string, description: "למשל: עברתם דירה?" }
+      - name: icon
+        label: אייקון
+        description: "מופיע ליד שם השירות ובכפתור בדף הבית. ריק = יד עם לב"
+        type: select
+        options:
+          values:
+            - { value: scroll, label: מגילה (תפילין ומזוזות) }
+            - { value: cooking-pot, label: סיר }
+            - { value: baby-carriage, label: עגלת תינוק }
+            - { value: basket, label: סל }
+            - { value: envelope-simple, label: מעטפה }
+            - { value: scales, label: מאזניים }
+            - { value: baby, label: תינוק }
+            - { value: book-open-text, label: ספר }
+            - { value: flower-tulip, label: פרח }
+            - { value: heart, label: לב }
+            - { value: house-line, label: בית }
+            - { value: flame, label: נר / להבה }
+            - { value: hand-heart, label: יד עם לב }
+            - { value: tzedakah-box, label: קופת צדקה }
+            - { value: phone, label: טלפון }
+            - { value: users-three, label: אנשים }
       - { name: text, label: תיאור, type: text }
       - { name: when, label: מתי לפנות (לא חובה), type: string }
       - name: buttons

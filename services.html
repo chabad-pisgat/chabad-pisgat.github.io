@@ -14,7 +14,7 @@ description: "שירותים של בית חב\"ד פסגת זאב: בדיקת ת
 <ul class="svc">
 {%- for v in site.data.services -%}{% if v.active %}
 <li class="svc-i rv" id="{{ v.id | escape }}">
-<h2>{{ v.title | escape }}</h2>
+<h2><span class="svc-ic">{% include svc-icon.html id=v.id ic=v.icon %}</span>{{ v.title | escape }}</h2>
 <p>{{ v.text | escape }}</p>
 {% if v.when != "" and v.when %}<p class="svc-when"><b>מתי לפנות:</b> {{ v.when | escape }}</p>{% endif %}
 <p class="svc-btns">{% for b in v.buttons %}{% if b.to == "rebbetzin" %}{% assign bp = s.rebbetzin_phone %}{% else %}{% assign bp = s.rabbi_phone %}{% endif %}<a class="lnk" href="{% include wa-link.html p=bp t=b.message %}" rel="noopener noreferrer">{{ b.label | escape }}</a>{% endfor %}</p>

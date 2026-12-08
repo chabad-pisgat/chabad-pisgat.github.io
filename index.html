@@ -43,11 +43,11 @@ layout: default
 </div>
 </section>
 
-{%- capture qs -%}{%- for v in site.data.services -%}{% if v.active and v.question != "" and v.question %}<li><a href="{{ '/services/' | relative_url }}#{{ v.id | escape }}">{{ v.question | escape }}</a></li>{% endif %}{%- endfor -%}{%- endcapture -%}
+{%- capture qs -%}{%- for v in site.data.services -%}{% if v.active and v.question != "" and v.question %}<li><a href="{{ '/services/' | relative_url }}#{{ v.id | escape }}"><span class="chip-ic">{% include svc-icon.html id=v.id ic=v.icon %}</span>{{ v.question | escape }}</a></li>{% endif %}{%- endfor -%}{%- endcapture -%}
 {%- if qs != "" -%}
 <section class="wrap asks" aria-labelledby="asks-h">
 <h2 class="stats-h" id="asks-h">במה אפשר לעזור?</h2>
-<ul class="chips">{{ qs }}<li><a href="{{ '/services/' | relative_url }}">כל השירותים</a></li></ul>
+<ul class="chips">{{ qs }}<li><a href="{{ '/services/' | relative_url }}"><span class="chip-ic">{% include icon.html n="hand-heart" %}</span>כל השירותים</a></li></ul>
 </section>
 {%- endif %}
 
@@ -57,13 +57,13 @@ layout: default
 <a class="lnk rv" href="#contact">צרו קשר</a>
 </div>
 <ul class="cards cards-grid pages-grid">
-<li class="card rv"><a class="card-link" href="{{ '/weekly/' | relative_url }}"><div class="tile t1" aria-hidden="true"><span class="tile-w big-w">תפילות<br>ושיעורים</span><span class="tile-f">{% include flag.html %}</span></div><h3>תפילות ושיעורים</h3><p class="card-t">זמני התפילות בחול ובשבת, שיעורים לגברים ולנשים, ומה עוד יש כל השבוע.</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/year/' | relative_url }}"><div class="tile t2" aria-hidden="true"><span class="tile-w big-w">לאורך<br>השנה</span><span class="tile-f">{% include flag.html %}</span></div><h3>לאורך השנה</h3><p class="card-t">מהימים הנוראים, דרך הסוכה והחנוכייה בכיכר, ועד ל"ג בעומר ושבועות.</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/events/' | relative_url }}"><div class="tile t3" aria-hidden="true"><span class="tile-w big-w">אירועים<br>קרובים</span><span class="tile-f">{% include flag.html %}</span></div><h3>אירועים קרובים</h3><p class="card-t">{% if nx %}הבא בתור: {{ nx.title | escape }}, {{ nx.date | date: "%-d.%-m" }}.{% else %}מסיבות, הדלקות נרות, תהלוכות והתוועדויות.{% endif %}</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/services/' | relative_url }}"><div class="tile t4" aria-hidden="true"><span class="tile-w big-w">במעגל<br>החיים</span><span class="tile-f">{% include flag.html %}</span></div><h3>במעגל החיים</h3><p class="card-t">בדיקת מזוזות, הכשרת מטבח, עזרה ליולדות ולמשפחות, ושאלה לרב.</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/donate/' | relative_url }}"><div class="tile t1" aria-hidden="true"><span class="tile-w big-w">לתרומה</span><span class="tile-f">{% include flag.html %}</span></div><h3>לתרומה</h3><p class="card-t">קמחא דפסחא, עזרה לנזקקים והקדשות. כל הדרכים לתרום.</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/about/' | relative_url }}"><div class="tile t2" aria-hidden="true"><span class="tile-w big-w">עלינו</span><span class="tile-f">{% include flag.html %}</span></div><h3>עלינו</h3><p class="card-t">מעל {{ s.years | default: "30" | escape }} שנה בשכונה. הרב, הרבנית והגבאים.</p></a></li>
-<li class="card rv"><a class="card-link" href="{{ '/faq/' | relative_url }}"><div class="tile t3" aria-hidden="true"><span class="tile-w big-w">שאלות<br>נפוצות</span><span class="tile-f">{% include flag.html %}</span></div><h3>שאלות נפוצות</h3><p class="card-t">צריך להיות דתי? איך מגיעים? איך תורמים? כל התשובות.</p></a></li>
-<li class="card rv"><a class="card-link" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, יש לי שאלה:" %}" rel="noopener noreferrer"><div class="tile t4" aria-hidden="true"><span class="tile-w big-w">שאלה<br>לרב</span><span class="tile-f">{% include flag.html %}</span></div><h3>שאלה לרב</h3><p class="card-t">שאלה בהלכה או צריכים עצה? שלחו לרב הודעה בוואטסאפ.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/weekly/' | relative_url }}"><div class="tile t1" aria-hidden="true"><span class="tile-w big-w">תפילות<br>ושיעורים</span><span class="tile-i">{% include icon.html n="book-open" %}</span></div><h3>תפילות ושיעורים</h3><p class="card-t">זמני התפילות בחול ובשבת, שיעורים לגברים ולנשים, ומה עוד יש כל השבוע.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/year/' | relative_url }}"><div class="tile t2" aria-hidden="true"><span class="tile-w big-w">לאורך<br>השנה</span><span class="tile-i">{% include icon.html n="calendar-dots" %}</span></div><h3>לאורך השנה</h3><p class="card-t">מהימים הנוראים, דרך הסוכה והחנוכייה בכיכר, ועד ל"ג בעומר ושבועות.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/events/' | relative_url }}"><div class="tile t3" aria-hidden="true"><span class="tile-w big-w">אירועים<br>קרובים</span><span class="tile-i">{% include icon.html n="confetti" %}</span></div><h3>אירועים קרובים</h3><p class="card-t">{% if nx %}הבא בתור: {{ nx.title | escape }}, {{ nx.date | date: "%-d.%-m" }}.{% else %}מסיבות, הדלקות נרות, תהלוכות והתוועדויות.{% endif %}</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/services/' | relative_url }}"><div class="tile t4" aria-hidden="true"><span class="tile-w big-w">במעגל<br>החיים</span><span class="tile-i">{% include icon.html n="hand-heart" %}</span></div><h3>במעגל החיים</h3><p class="card-t">בדיקת מזוזות, הכשרת מטבח, עזרה ליולדות ולמשפחות, ושאלה לרב.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/donate/' | relative_url }}"><div class="tile t1" aria-hidden="true"><span class="tile-w big-w">לתרומה</span><span class="tile-i">{% include icon.html n="tzedakah-box" %}</span></div><h3>לתרומה</h3><p class="card-t">קמחא דפסחא, עזרה לנזקקים והקדשות. כל הדרכים לתרום.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/about/' | relative_url }}"><div class="tile t2" aria-hidden="true"><span class="tile-w big-w">עלינו</span><span class="tile-i">{% include icon.html n="house" %}</span></div><h3>עלינו</h3><p class="card-t">מעל {{ s.years | default: "30" | escape }} שנה בשכונה. הרב, הרבנית והגבאים.</p></a></li>
+<li class="card rv"><a class="card-link" href="{{ '/faq/' | relative_url }}"><div class="tile t3" aria-hidden="true"><span class="tile-w big-w">שאלות<br>נפוצות</span><span class="tile-i">{% include icon.html n="question" %}</span></div><h3>שאלות נפוצות</h3><p class="card-t">צריך להיות דתי? איך מגיעים? איך תורמים? כל התשובות.</p></a></li>
+<li class="card rv"><a class="card-link" href="{% include wa-link.html p=s.rabbi_phone t="שלום הרב, יש לי שאלה:" %}" rel="noopener noreferrer"><div class="tile t4" aria-hidden="true"><span class="tile-w big-w">שאלה<br>לרב</span><span class="tile-i">{% include icon.html n="scales" %}</span></div><h3>שאלה לרב</h3><p class="card-t">שאלה בהלכה או צריכים עצה? שלחו לרב הודעה בוואטסאפ.</p></a></li>
 </ul>
 </section>
