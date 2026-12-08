@@ -4,4 +4,3 @@
 {%- assign months = "ינואר,פברואר,מרץ,אפריל,מאי,יוני,יולי,אוגוסט,ספטמבר,אוקטובר,נובמבר,דצמבר" | split: "," -%}
 {%- assign evs = site.data.events | sort: "date" -%}
 {%- for e in evs -%}{% assign d = e.date | date: "%Y-%m-%d" %}{% if d >= today and nx == nil %}{% assign nx = e %}{% endif %}{%- endfor -%}
-{%- capture arr %}<span class="arr" aria-hidden="true"></span>{% endcapture -%}

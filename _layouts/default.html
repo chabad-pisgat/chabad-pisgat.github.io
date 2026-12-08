@@ -30,7 +30,6 @@
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
-{%- capture arr %}<span class="arr" aria-hidden="true"></span>{% endcapture -%}
 <header class="hd"><div class="wrap hd-in">
 <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ s.name | escape }} – דף הבית">
 {% if logo != "" %}<img class="logo" src="{{ logo | relative_url | escape }}" alt="" width="1182" height="312">{% else %}{% include flag.html %}
@@ -45,7 +44,7 @@
 <a href="{{ '/faq/' | relative_url }}"{% if page.url == "/faq/" %} aria-current="page"{% endif %}>שאלות נפוצות</a>
 <a class="nav-don" href="{{ '/donate/' | relative_url }}"{% if page.url == "/donate/" %} aria-current="page"{% endif %}>לתרומה</a>
 </nav>
-<a class="lnk hd-cta" href="#contact">צרו קשר{{ arr }}</a>
+<a class="lnk hd-cta" href="#contact">צרו קשר</a>
 <details class="menu"><summary aria-label="תפריט"><span class="burger" aria-hidden="true"></span></summary>
 <nav class="menu-pop" aria-label="תפריט">
 <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>בית</a>
@@ -84,7 +83,7 @@
 {% if fb != "" %}<li><a href="{{ fb | escape }}" rel="noopener noreferrer">הפייסבוק שלנו</a></li>{% endif %}
 <li><a href="{{ '/calendar.ics' | relative_url }}" download>יומן האירועים (ליומן שלכם)</a></li>
 </ul>
-<a class="btn" href="tel:{% include tel.html p=s.rabbi_phone %}">חייגו לרב{{ arr }}</a>
+<a class="btn" href="tel:{% include tel.html p=s.rabbi_phone %}">חייגו לרב</a>
 </div>
 </div>
 <nav class="ft-legal" aria-label="מידע משפטי"><a href="{{ '/terms/' | relative_url }}">תנאי שימוש</a><a href="{{ '/privacy/' | relative_url }}">מדיניות פרטיות</a><a href="{{ '/accessibility/' | relative_url }}">הצהרת נגישות</a><a href="{{ '/privacy/#settings' | relative_url }}" data-privacy-open>הגדרות פרטיות ועוגיות</a></nav>
