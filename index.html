@@ -2,17 +2,18 @@
 layout: default
 ---
 {% include vars.html %}{% include hday.html %}
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-top">
-<h1 id="hero-title" class="rv"><span class="lt">בית חב"ד</span> <b>פסגת זאב</b></h1>
-<p class="hero-sub rv">בית כנסת, שיעורי תורה ופעילות<br>לכל המשפחה. בואו כמו שאתם.</p>
-<a class="lnk rv" href="{{ '/about/' | relative_url }}">על בית חב"ד</a>
-</div>
-<div class="hero-art hero-map" data-hero="{{ s.hero_style | default: 'auto' | escape }}" data-three="{{ '/assets/vendor/three.module.min.js' | relative_url }}">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-art hero-map hero-full" data-hero="{{ s.hero_style | default: 'auto' | escape }}" data-three="{{ '/assets/vendor/three.module.min.js' | relative_url }}">
 <picture class="scene"><source media="(max-width:767px)" srcset="{{ '/assets/images/hero-map-mobile.webp' | relative_url }}"><source media="(max-width:1300px)" srcset="{{ '/assets/images/hero-map-1280.webp' | relative_url }}"><img src="{{ '/assets/images/hero-map-1920.webp' | relative_url }}" alt="פסגת זאב מזרח מלמעלה בלילה: הרחובות מוארים באור זהוב, ובמרכזם סימון של בית חב&quot;ד" width="1920" height="1072" fetchpriority="high"></picture>
-<p class="hero-slogan"><span class="lt">כל הלב</span> <b>לכל אחד</b><small>בית חב"ד פסגת זאב מזרח</small></p>
+<div class="hero-ov">
+<h1 id="hero-title"><span class="lt">בית חב"ד</span> <b>פסגת זאב</b></h1>
+<p class="hero-tag">כל הלב לכל אחד</p>
+<p class="hero-sub2">בית כנסת, שיעורי תורה ופעילות לכל המשפחה. בואו כמו שאתם.</p>
+<p class="hero-btns"><a class="hbtn" href="#times">זמני תפילה</a><a class="hbtn alt" href="#contact">צרו קשר</a></p>
+</div>
 <p class="hero-cap" hidden></p>
 </div>
+<div class="wrap">
 {%- assign bdays = s.banner_days | default: "14" | plus: 0 -%}
 {%- if hd_hol and hd_hol_days <= bdays -%}
 {%- assign hact = nil -%}{%- for a in site.data.activities -%}{% if a.holiday == hd_hol.key and hact == nil %}{% assign hact = a %}{% endif %}{%- endfor -%}
@@ -40,6 +41,7 @@ layout: default
 {% include special-times.html days=7 %}
 {% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication | escape }}</p>{% endif %}
 <p class="stats-foot"><span>הזמנים מתעדכנים אוטומטית כל יום לפי השקיעה בפסגת זאב.</span> <a class="lnk" href="{{ '/weekly/' | relative_url }}">כל הזמנים והשיעורים</a></p>
+</div>
 </div>
 </section>
 

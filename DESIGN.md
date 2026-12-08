@@ -92,3 +92,9 @@ This is the one photo on the site; the "no photos" rule still holds elsewhere.
 - **Hero image: no fade.** Clean rectangle with sharp edges, inside the container on desktop, full-bleed on mobile (4:5).
   No mask, no blurred navy "cloud", no overlay gradient – on any screen. Slogan readability comes from a text-shadow on the
   letters only. Do not reintroduce `mask-image`/`filter:blur` halos around images anywhere on the site.
+
+## Hero – full‑bleed (Dec 2026)
+The night‑map photo spans the full browser width under the header (height clamp(520px,46vw,720px); mobile 4:5), no fade.
+The page h1 "בית חב"ד / פסגת זאב" sits inside the photo on its dark left side (white light + gold #f3c565 bold), with
+"כל הלב לכל אחד", one line of intro and two buttons (gold "זמני תפילה", outline "צרו קשר"). The separate title block
+above the photo was removed (no repetition). Mobile: title at the top of the photo, buttons at its bottom.
