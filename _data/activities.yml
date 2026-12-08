@@ -57,6 +57,12 @@
   text: מצות שמורות עבודת יד מהודרות לליל הסדר. להזמנות –
   contact: יעקב איתמר קלימיאן
   phone: 058-4577044
+- title: מכירת חמץ
+  icon: matzah
+  category: מועדים
+  when: לקראת פסח
+  holiday: pesach
+  text: מוכרים את החמץ אצל הרב, בבית הכנסת. בואו לפני פסח.
 - title: תהלוכת ל"ג בעומר
   icon: campfire
   category: מועדים

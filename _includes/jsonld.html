@@ -23,7 +23,7 @@
   "areaServed": ["פסגת זאב", "פסגת זאב מזרח", "צפון ירושלים", "ירושלים"],
   "employee": [
     {"@type": "Person", "name": {{ s.rabbi_name | jsonify | replace: "<", "\u003c" }}, "jobTitle": {{ s.rabbi_title | default: 'שליח חב"ד' | jsonify | replace: "<", "\u003c" }}},
-    {"@type": "Person", "name": {{ s.rebbetzin_name | jsonify | replace: "<", "\u003c" }}, "jobTitle": "שלוחה"}
+    {"@type": "Person", "name": {{ s.rebbetzin_name | jsonify | replace: "<", "\u003c" }}, "jobTitle": "שליחה"}
   ]
   {%- assign same = "" | split: "" -%}
   {%- assign _links = "" | split: "" | push: s.facebook | push: s.instagram | push: s.youtube -%}
