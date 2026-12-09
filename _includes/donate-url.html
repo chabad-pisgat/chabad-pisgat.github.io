@@ -1,0 +1,12 @@
+{%- comment -%}מחזיר את קישור התרומה (include.u) רק אם הוא https:// לדומיין מ־site.donate_hosts ב־_config.yml (או תת־דומיין שלו). אחרת – כלום. הפלט לא מוברח – להוסיף | escape במקום השימוש.{%- endcomment -%}
+{%- capture _du %}{% include safe-url.html u=include.u p="https://" %}{% endcapture -%}
+{%- assign _ok = false -%}
+{%- if _du != "" -%}
+{%- assign _dh = _du | remove_first: "https://" | split: "/" | first | split: "?" | first | split: "#" | first | downcase -%}
+{%- unless _dh contains "@" or _dh contains ":" or _dh contains "\" or _dh == "" -%}
+{%- for _d in site.donate_hosts -%}{%- assign _dd = _d | downcase | strip -%}{%- assign _sf = "." | append: _dd -%}{%- assign _n = _sf.size | times: -1 -%}
+{%- if _dd != "" and _dh == _dd -%}{%- assign _ok = true -%}{%- elsif _dd != "" and _dh.size > _sf.size -%}{%- assign _tail = _dh | slice: _n, _sf.size -%}{%- if _tail == _sf -%}{%- assign _ok = true -%}{%- endif -%}{%- endif -%}
+{%- endfor -%}
+{%- endunless -%}
+{%- endif -%}
+{%- if _ok -%}{{ _du }}{%- endif -%}

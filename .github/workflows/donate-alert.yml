@@ -1,0 +1,65 @@
+# התראה על כל שינוי בפרטי התרומה (קישור, ביט, פרטי בנק), ברשימת הדומיינים המותרים או בקוד שמציג אותם.
+# פותח Issue במאגר – GitHub שולח עליו מייל למי שעוקב אחרי המאגר (בעל המאגר עוקב כברירת מחדל).
+# אם השינוי היה שלכם – פשוט סוגרים את ה־Issue. אם לא – מחזירים את הפרטים ומחליפים סיסמה מיד.
+name: donate-alert
+on:
+  push:
+    branches: [main]
+    paths: ["_data/site.yml", "_config.yml", "donate.html", "_includes/donate-url.html", "_includes/safe-url.html", "scripts/validate_data.rb"]
+permissions: {}
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: השוואת פרטי התרומה
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          FORCED: ${{ github.event.forced }}
+        run: |
+          ruby -Eutf-8 -ryaml -rdate - <<'RUBY' > "$RUNNER_TEMP/body.md"
+          # encoding: utf-8
+          Encoding.default_external = Encoding::UTF_8
+          before, after = ENV['BEFORE'].to_s, ENV['AFTER'].to_s
+          show = ->(rev, path) { rev =~ /\A[0-9a-f]{40}\z/ && rev !~ /\A0+\z/ ? IO.popen(['git', 'show', "#{rev}:#{path}"], err: File::NULL, &:read) : '' }
+          load = ->(txt) { (YAML.safe_load(txt.to_s, permitted_classes: [Date], aliases: false) rescue nil) || {} }
+          known = before !~ /\A0+\z/ && system('git', 'cat-file', '-e', "#{before}^{commit}", err: File::NULL)
+          rows, files = [], []
+          if known
+            a, b = load.(show.(before, '_data/site.yml')), load.(show.(after, '_data/site.yml'))
+            (a.keys | b.keys).grep(/\Adonate_/).sort.each { |k| rows << ["site.yml: #{k}", a[k], b[k]] if a[k] != b[k] }
+            ca, cb = load.(show.(before, '_config.yml')), load.(show.(after, '_config.yml'))
+            rows << ['_config.yml: donate_hosts', Array(ca['donate_hosts']).join(', '), Array(cb['donate_hosts']).join(', ')] if ca['donate_hosts'] != cb['donate_hosts']
+            files = IO.popen(['git', 'diff', '--name-only', before, after], &:read).split("\n") & %w[donate.html _includes/donate-url.html _includes/safe-url.html scripts/validate_data.rb]
+          end
+          forced = ENV['FORCED'] == 'true'
+          exit 0 if known && rows.empty? && files.empty? && !forced
+          esc = ->(v) { v.nil? || v.to_s.empty? ? '(ריק)' : '`' + v.to_s.gsub(/[`\r\n|]/, ' ')[0, 300] + '`' }
+          puts "בוצע שינוי שנוגע לתרומות באתר. **אם זה לא אתם – זה חשוד.**", ''
+          puts "- מי דחף: `#{ENV['ACTOR'].to_s.gsub(/[^A-Za-z0-9_\[\]-]/, '')}`"
+          puts "- קומיט: #{after}"
+          puts "- **דחיפה בכוח (force push) – ההיסטוריה שוכתבה**" if forced
+          puts '- לא ניתן היה להשוות לגרסה הקודמת (ענף חדש או היסטוריה ששוכתבה). כדאי לבדוק ידנית.' unless known
+          unless rows.empty?
+            puts '', '| שדה | לפני | אחרי |', '|---|---|---|'
+            rows.each { |k, x, y| puts "| #{k} | #{esc.(x)} | #{esc.(y)} |" }
+          end
+          puts '', 'קבצי קוד ששונו: ' + files.map { |f| "`#{f}`" }.join(', ') unless files.empty?
+          puts '', 'אם השינוי שלכם – סגרו את ה־Issue. אם לא: החזירו את הפרטים, החליפו סיסמה ב־GitHub ובדקו את Settings → Sessions ו־Applications.'
+          RUBY
+          if [ -s "$RUNNER_TEMP/body.md" ]; then echo "changed=1" >> "$GITHUB_ENV"; else echo "no donation change"; fi
+      - name: פתיחת Issue
+        if: env.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "התראה: שינוי בפרטי התרומה באתר" --body-file "$RUNNER_TEMP/body.md"

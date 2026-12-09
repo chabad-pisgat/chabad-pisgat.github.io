@@ -1,5 +1,8 @@
 /* תפריט נגישות קטן ומובנה (לא "תוסף"): הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן פשוט, עצירת אנימציות.
    ההעדפות נשמרות במכשיר של המבקר בלבד. נטען בראש העמוד כדי שההגדרות יחולו לפני הציור. */
+/* הגנה מ־clickjacking: GitHub Pages לא מאפשר כותרת X-Frame-Options, ודפדפנים חוסמים יציאה ממסגרת.
+   לכן אם האתר נטען בתוך מסגרת של אתר אחר – מסתירים את התוכן ומציגים הודעה (style.css, html.framed) */
+try { if (window.top !== window.self) document.documentElement.classList.add('framed'); } catch (e) { document.documentElement.classList.add('framed'); }
 (function () {
   var KEY = 'a11y-prefs', html = document.documentElement, prefs = {};
   try { prefs = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}

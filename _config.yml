@@ -12,3 +12,6 @@ include: [".well-known"]
 # סטטיסטיקה (GoatCounter): שם החשבון בלבד (אותיות לטיניות קטנות, ספרות ומקף), למשל chabad-pisgat. ריק = כבוי.
 # בכוונה לא באפליקציית הניהול: הערך נכנס למדיניות האבטחה (CSP) של האתר.
 goatcounter: ""
+# קישור התרומה (donate_link ב־site.yml) יוצג באתר רק אם הוא לאחד הדומיינים האלה (או תת־דומיין שלהם).
+# בכוונה לא באפליקציית הניהול. מוסיפים דומיין רק אחרי בדיקה מול חברת הסליקה שזו הכתובת הרשמית שלה.
+donate_hosts: [jgive.com, charidy.com, paypal.com, paypal.me, matara.pro, cardcom.solutions, tranzila.com, chabad.org.il]

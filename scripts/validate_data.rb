@@ -53,12 +53,13 @@ url_rules = {
 }
 url_rules.each { |k, re| v = s[k].to_s; err.call("site.#{k}", "קישור לא תקין: #{v}") unless v.empty? || v =~ re }
 # קישור התרומה: רק לחברות סליקה/תרומה מוכרות (הדומיין עצמו או תת־דומיין שלו).
-# מוסיפים כאן דומיין רק אחרי שבדקתם מול חברת הסליקה שזו הכתובת הרשמית שלה.
-DONATE_HOSTS = %w[jgive.com charidy.com paypal.com paypal.me matara.pro cardcom.solutions tranzila.com chabad.org.il].freeze
+# הרשימה ב־_config.yml (donate_hosts) – אותה רשימה שהתבנית donate.html אוכפת.
+DONATE_HOSTS = Array(load_yaml(File.join(ROOT, '_config.yml'))['donate_hosts']).map { |d| d.to_s.downcase.strip }.reject(&:empty?)
+err.call('_config.yml donate_hosts', 'דומיין לא תקין') unless DONATE_HOSTS.all? { |d| d =~ /\A[a-z0-9-]+(\.[a-z0-9-]+)+\z/ }
 dv = s['donate_link'].to_s
 unless dv.empty?
   host = dv[%r{\Ahttps://([^/?#:@\s]+)(?=[/?#]|\z)}, 1].to_s.downcase
-  err.call('site.donate_link', "הדומיין #{host.empty? ? '(לא זוהה)' : host} לא ברשימת הדומיינים המוכרים לתרומה (scripts/validate_data.rb, DONATE_HOSTS)") unless DONATE_HOSTS.any? { |d| host == d || host.end_with?(".#{d}") }
+  err.call('site.donate_link', "הדומיין #{host.empty? ? '(לא זוהה)' : host} לא ברשימת הדומיינים המוכרים לתרומה (_config.yml, donate_hosts)") unless DONATE_HOSTS.any? { |d| host == d || host.end_with?(".#{d}") }
 end
 # פרטי בנק: ספרות בלבד (סניף 3 ספרות, חשבון עד 13 ספרות, מותר מקף)
 err.call('site.donate_bank_branch', 'סניף: 3 ספרות') unless s['donate_bank_branch'].to_s.empty? || s['donate_bank_branch'].to_s =~ /\A\d{3}\z/

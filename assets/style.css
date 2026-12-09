@@ -715,3 +715,7 @@ main{overflow-x:clip}
   .hero-sub2{display:none}
   .hbtn{min-height:44px;padding:0 18px;font-size:16px}
 }
+
+/* הגנה מ־clickjacking: כשהאתר מוטמע במסגרת של אתר אחר (a11y.js מוסיף html.framed) – לא מציגים אותו */
+html.framed body > * { display: none !important; }
+html.framed body::before { content: "האתר של בית חב״ד פסגת זאב נפתח כאן בתוך אתר אחר. כדי לגלוש בבטחה, היכנסו לאתר ישירות."; display: block; padding: 2rem 1rem; font: 1.1rem/1.6 system-ui, sans-serif; text-align: center; }
