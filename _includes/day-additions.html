@@ -1,0 +1,19 @@
+{%- comment -%}
+  מה מוסיפים או משנים בתפילה היום (מנהג חב"ד). הטקסט מ־_data/special_days.yml – רק שורות עם approved: true.
+  איזה מפתח חל באיזה יום – _data/zmanim.json (days[...].add, נכתב ע"י scripts/update_zmanim.py).
+  כל השורות המאושרות נכתבות לעמוד, וזו של היום גלויה; assets/zmanim.js מעדכן לפי התאריך בדפדפן (למקרה שהאתר לא נבנה מחדש היום).
+{%- endcomment -%}
+{%- assign da_td = site.time | date: "%Y-%m-%d" -%}{%- assign da_day = site.data.zmanim.days[da_td] -%}
+{%- assign da_any = false -%}{%- assign da_ph = "{omer}" -%}{%- capture da_items -%}
+{%- for r in site.data.special_days -%}{%- if r.approved == true -%}
+{%- assign da_on = false -%}{%- if da_day.add contains r.key -%}{%- assign da_on = true -%}{%- assign da_any = true -%}{%- endif -%}
+{%- capture da_omer %}<span data-omer>{{ da_day.omer | default: "" }}</span>{% endcapture -%}
+<li data-k="{{ r.key | escape }}"{% unless da_on %} hidden{% endunless %}><b>{{ r.title | escape }}</b> {{ r.text | escape | replace: da_ph, da_omer }}</li>
+{%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+{%- if da_items != "" %}
+<div class="day-add" data-add{% unless da_any %} hidden{% endunless %}>
+<h3 class="day-add-h">היום בתפילה</h3>
+<ul>{{ da_items }}</ul>
+</div>
+{%- endif -%}

@@ -12,10 +12,34 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <div class="wrap week-top">
 <p class="stats-date">{% if hd_hebrew %}<span data-z="hebrew">{{ hd_hebrew | escape }}</span>{% endif %}{% if hd_parasha != "" and hd_parasha %}<span data-z="parasha">{{ hd_parasha | escape }}</span>{% endif %}</p>
 <p class="today" id="today-mincha" hidden></p>
-<p class="today" id="shabbat-note" hidden></p>
+{%- assign td = site.time | date: "%Y-%m-%d" -%}{%- assign zd = site.data.zmanim.days[td] -%}
+{%- assign nsh = nil -%}{%- for x in site.data.zmanim.shabbat -%}{% if x[0] >= td and nsh == nil %}{% assign nsh = x[1] %}{% endif %}{%- endfor -%}
+{%- assign ks = s.kabbalat_shabbat | strip -%}{%- assign ks_fixed = false -%}{%- if ks.size >= 4 and ks.size <= 5 and ks contains ":" -%}{%- assign ks_fixed = true -%}{%- endif -%}
+{%- if ks_fixed %}{% assign ks_time = ks %}{% else %}{% assign ks_time = nsh.tzeit %}{% endif %}
+<p class="today" id="shabbat-note"{% if ks_fixed %} data-kabbalat="{{ ks | escape }}"{% endif %}{% unless nsh.candles %} hidden{% endunless %}>{% if nsh.candles %}השבת: כניסת שבת (הדלקת נרות) ב־{{ nsh.candles | escape }}, ומנחה באותה שעה.{% if ks_time %} קבלת שבת ב־{{ ks_time | escape }}{% unless ks_fixed %} (צאת הכוכבים){% endunless %}.{% endif %}{% if nsh.havdalah %} צאת שבת ב־{{ nsh.havdalah | escape }}, וערבית מיד אחר כך.{% endif %}{% endif %}</p>
 {% include special-times.html %}
 {% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication | escape }}</p>{% endif %}
 </div>
+
+{%- if zd.z %}
+<section class="wrap zm-sec" id="zmanim" aria-labelledby="zmanim-h">
+<div class="sec-head one"><h2 id="zmanim-h" class="h2 one rv"><b>זמני</b> <span class="lt">היום</span></h2></div>
+<p class="zm-date"><span data-z="zm-date">{{ zd.hebrew | escape }}</span> · פסגת זאב, ירושלים</p>
+{% include day-additions.html %}
+<ul class="zm">
+<li><span>עלות השחר</span><b data-zm="alot">{{ zd.z.alot | escape }}</b></li>
+<li><span>הנץ החמה</span><b data-zm="netz">{{ zd.z.netz | escape }}</b></li>
+<li><span>סוף זמן קריאת שמע</span><b data-zm="shema">{{ zd.z.shema | escape }}</b></li>
+<li><span>סוף זמן תפילה</span><b data-zm="tfila">{{ zd.z.tfila | escape }}</b></li>
+<li><span>חצות היום</span><b data-zm="chatzot">{{ zd.z.chatzot | escape }}</b></li>
+<li><span>מנחה גדולה</span><b data-zm="gedola">{{ zd.z.gedola | escape }}</b></li>
+<li><span>פלג המנחה</span><b data-zm="plag">{{ zd.z.plag | escape }}</b></li>
+<li><span>שקיעה</span><b data-zm="sunset">{{ zd.sunset | escape }}</b></li>
+<li><span>צאת הכוכבים</span><b data-zm="tzeit">{{ zd.z.tzeit | escape }}</b></li>
+</ul>
+<p class="zm-note">הזמנים מחושבים לפי שיטת אדמו"ר הזקן (בעל התניא), כנהוג בחב"ד וכמו בלוח של chabad.org: עלות השחר כשהשמש 16.9° מתחת לאופק; סוף זמן קריאת שמע ותפילה לפי שעות זמניות מהנץ האמיתי עד השקיעה האמיתית; צאת הכוכבים כשהשמש 6° מתחת לאופק; צאת שבת כשהשמש 8.5° מתחת לאופק. הנתונים מ־Hebcal. מומלץ לא להשאיר לרגע האחרון – כדאי להקדים (או לאחר) בשתי דקות לפחות.</p>
+</section>
+{%- endif %}
 
 <section class="wrap cls-sec" id="classes" aria-labelledby="classes-h">
 <div class="sec-head one"><h2 id="classes-h" class="h2 one rv"><b>שיעורי</b> <span class="lt">תורה</span></h2></div>
@@ -46,7 +70,7 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <h2 id="weekly-h" class="h2 one rv"><b>פעילות</b> <span class="lt">קבועה</span></h2>
 <div class="acc">
 {% assign k = 0 %}{% for a in site.data.activities %}{% if a.category == "שירותים" %}<details name="weekly"{% if k == 0 %} open{% endif %}>{% assign k = 1 %}<summary><h3>{{ a.title | escape }}</h3></summary><div class="acc-b"><p>{% if a.when %}<b>{{ a.when | escape }}.</b> {% endif %}{{ a.text | escape }}{% if a.phone %} {% if a.contact %}{{ a.contact | escape }}: {% endif %}<a href="tel:{% include tel.html p=a.phone %}">{{ a.phone | escape }}</a>{% endif %}</p></div></details>
-{% endif %}{% endfor %}<details name="weekly"><summary><h3>בית הכנסת</h3></summary><div class="acc-b"><p>בבית הכנסת שלנו מתפללים בכל יום, באווירה חמה ופשוטה. {% for p in s.prayers %}{{ p.name | escape }}: {{ p.time | escape }}. {% endfor %}קבלת שבת: {% if s.kabbalat_shabbat != "" and s.kabbalat_shabbat %}{{ s.kabbalat_shabbat | escape }}{% else %}מתעדכן כל שבוע{% endif %}. {% for p in s.shabbat_prayers %}{{ p.name | escape }}: {{ p.time | escape }}{% if p.note != "" and p.note %} ({{ p.note | escape }}){% endif %}. {% endfor %}התוועדות מיד אחרי שחרית בשבת.</p></div></details>
+{% endif %}{% endfor %}<details name="weekly"><summary><h3>בית הכנסת</h3></summary><div class="acc-b"><p>בבית הכנסת שלנו מתפללים בכל יום, באווירה חמה ופשוטה. {% for p in s.prayers %}{{ p.name | escape }}: {{ p.time | escape }}. {% endfor %}קבלת שבת: {% if ks_fixed %}{{ ks | escape }}{% elsif nsh.tzeit %}בצאת הכוכבים (השבת ב־{{ nsh.tzeit | escape }}){% elsif ks != "" %}{{ ks | escape }}{% else %}מתעדכן כל שבוע{% endif %}. {% for p in s.shabbat_prayers %}{{ p.name | escape }}: {{ p.time | escape }}{% if p.note != "" and p.note %} ({{ p.note | escape }}){% endif %}. {% endfor %}התוועדות מיד אחרי שחרית בשבת.</p></div></details>
 </div>
 </div>
 </section>

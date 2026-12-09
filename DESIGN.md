@@ -98,3 +98,10 @@ The night‑map photo spans the full browser width under the header (height clam
 The page h1 "בית חב"ד / פסגת זאב" sits inside the photo on its dark left side (white light + gold #f3c565 bold), with
 "כל הלב לכל אחד", one line of intro and two buttons (gold "זמני תפילה", outline "צרו קשר"). The separate title block
 above the photo was removed (no repetition). Mobile: title at the top of the photo, buttons at its bottom.
+
+## Zmanim & prayer additions (Dec 2026)
+- Home times card: 3×2 grid – weekday row (שחרית, מנחה וערבית, שחרית שבת) and Shabbat row (כניסת שבת, קבלת שבת בצאת הכוכבים, צאת שבת).
+- `/weekly/#zmanim` "זמני היום": 9 rows (name right, time left, light rules), 3 columns desktop / 2 tablet / 1 phone, method note under it.
+  Times follow the Alter Rebbe (Hebcal `*BaalHatanya` fields = chabad.org's method).
+- "היום בתפילה" box (`_includes/day-additions.html`): burgundy start-border, very light burgundy tint, title bold burgundy + one line.
+  Text only from `_data/special_days.yml` rows with `approved: true`.

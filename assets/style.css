@@ -87,7 +87,7 @@ h1,h2,h3,.h2,.big,.brand,.stats b,.lnk,.nav a,.ft-h,.meta.links a,.reveal .c.on,
 
 
 .stats{padding:48px 0 48px;border-bottom:1px solid var(--navy)}
-.stats ul{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stats ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
 .stats b{display:block;font-size:25.6px;line-height:1;font-weight:700}
 .stats span{display:block;font-size:18px;line-height:1.4;margin-top:2px}
 .today{margin-top:20px;font-size:16px;color:var(--mute)}
@@ -719,3 +719,25 @@ main{overflow-x:clip}
 /* הגנה מ־clickjacking: כשהאתר מוטמע במסגרת של אתר אחר (a11y.js מוסיף html.framed) – לא מציגים אותו */
 html.framed body > * { display: none !important; }
 html.framed body::before { content: "האתר של בית חב״ד פסגת זאב נפתח כאן בתוך אתר אחר. כדי לגלוש בבטחה, היכנסו לאתר ישירות."; display: block; padding: 2rem 1rem; font: 1.1rem/1.6 system-ui, sans-serif; text-align: center; }
+/* זמני היום (עמוד תפילות ושיעורים) */
+.zm-sec{padding-top:48px}
+.zm-date{font-size:18px;color:var(--ink);margin:4px 0 20px}
+.zm{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:1px solid var(--navy)}
+.zm li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+.zm b{font-size:22px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.zm-note{font-size:15px;line-height:1.55;color:var(--mute);margin-top:16px;max-width:860px}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+@media (max-width:900px){.zm{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.zm{grid-template-columns:1fr}}
+@media print{.zm-sec{padding-top:12px}.zm li{padding:4px 0;font-size:14px}.zm b{font-size:15px}}
+
+/* היום בתפילה – תוספות לימים מיוחדים */
+.day-add{margin:24px 0 4px;padding:16px 20px;border-inline-start:4px solid var(--navy);background:#faf5f6}
+.day-add-h{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.day-add li{font-size:17px;line-height:1.5;color:var(--ink);padding:3px 0}
+.day-add li b{color:var(--navy);margin-inline-end:4px}
+.zm-sec .day-add{margin:0 0 20px}
+html.a11y-contrast .day-add{background:#fff;border-color:#000}
+.stats .day-add ul{display:block}
+.stats .day-add b{display:inline;font-size:inherit;line-height:inherit}
+.day-add span{display:inline;font-size:inherit;margin:0}
