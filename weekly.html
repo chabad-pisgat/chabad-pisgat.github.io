@@ -25,6 +25,7 @@ description: "זמני תפילה בחול ובשבת ושיעורי תורה ל
 <section class="wrap zm-sec" id="zmanim" aria-labelledby="zmanim-h">
 <div class="sec-head one"><h2 id="zmanim-h" class="h2 one rv"><b>זמני</b> <span class="lt">היום</span></h2></div>
 <p class="zm-date"><span data-z="zm-date">{{ zd.hebrew | escape }}</span> · פסגת זאב, ירושלים</p>
+{% include day-additions.html %}
 <ul class="zm">
 <li><span>עלות השחר</span><b data-zm="alot">{{ zd.z.alot | escape }}</b></li>
 <li><span>הנץ החמה</span><b data-zm="netz">{{ zd.z.netz | escape }}</b></li>

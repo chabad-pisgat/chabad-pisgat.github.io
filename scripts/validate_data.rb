@@ -137,6 +137,8 @@ begin
     err.call("zmanim.days.#{d}", 'תאריך לא תקין') unless d =~ /\A\d{4}-\d{2}-\d{2}\z/
     v.each do |k, t|
       ok = if %w[sunset mincha].include?(k) then t =~ HM
+           elsif k == 'add' then t.is_a?(Array) && t.all? { |x| x.to_s =~ /\A[a-z0-9_]{2,40}\z/ }
+           elsif k == 'omer' then t.is_a?(Integer) && t.between?(1, 49)
            elsif k == 'z' then t.is_a?(Hash) && t.keys.sort == %w[alot chatzot gedola netz plag shema tfila tzeit] && t.values.all? { |x| x.to_s =~ HM }
            else %w[hebrew candles_tonight].include?(k) && t =~ /\A[\u0590-\u05FF0-9 '"״׳:()\-–,.]{1,60}\z/
            end
@@ -153,6 +155,36 @@ begin
   end
   Array(z['holidays']).each_with_index do |h, i|
     err.call("zmanim.holidays[#{i}]", 'ערך לא תקין') unless h['key'].to_s =~ /\A[a-z-]{1,30}\z/ && h['name'].to_s =~ heb && h['start'].to_s =~ /\A\d{4}-\d{2}-\d{2}\z/ && h['end'].to_s =~ /\A\d{4}-\d{2}-\d{2}\z/
+  end
+rescue => ex
+  err.call('_data/zmanim.json', "לא תקין: #{ex.message}")
+end
+
+# תוספות לימים מיוחדים (_data/special_days.yml): מבנה, מפתחות ייחודיים, וכל מפתח שהסקריפט משבץ קיים בטבלה
+sd = data['special_days']
+sd_keys = []
+if sd.is_a?(Array)
+  sd.each_with_index do |r, i|
+    w = "special_days[#{i}]"
+    unless r.is_a?(Hash) && r['key'].to_s =~ /\A[a-z0-9_]{2,40}\z/
+      err.call(w, 'חסר key תקין (אותיות לטיניות קטנות, ספרות וקו תחתון)')
+      next
+    end
+    err.call(w, "המפתח #{r['key']} מופיע פעמיים") if sd_keys.include?(r['key'])
+    sd_keys << r['key']
+    %w[title text].each { |k| err.call("#{w}.#{k}", 'חסר טקסט') if r[k].to_s.strip.empty? }
+    err.call("#{w}.title", 'כותרת ארוכה מדי (עד 60 תווים)') if r['title'].to_s.size > 60
+    err.call("#{w}.text", 'טקסט ארוך מדי (עד 300 תווים)') if r['text'].to_s.size > 300
+    err.call("#{w}.approved", 'approved חייב להיות true או false') unless [true, false].include?(r['approved'])
+    err.call("#{w}.text", '{omer} מותר רק בשורת omer') if r['text'].to_s.include?('{') && !(r['key'] == 'omer' && r['text'].to_s.gsub('{omer}', '') !~ /[{}]/)
+  end
+elsif !sd.nil?
+  err.call('_data/special_days.yml', 'צריך להיות רשימה')
+end
+begin
+  zj = JSON.parse(File.read(File.join(ROOT, '_data', 'zmanim.json')))
+  zj.fetch('days').each do |d, v|
+    Array(v['add']).each { |k| err.call("zmanim.days.#{d}.add", "המפתח #{k} חסר ב־_data/special_days.yml") unless sd_keys.include?(k) }
   end
 rescue => ex
   err.call('_data/zmanim.json', "לא תקין: #{ex.message}")

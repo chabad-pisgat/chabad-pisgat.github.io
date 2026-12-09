@@ -727,3 +727,14 @@ main{overflow-x:clip}
 @media (max-width:900px){.zm{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.zm{grid-template-columns:1fr}}
 @media print{.zm-sec{padding-top:12px}.zm li{padding:4px 0;font-size:14px}.zm b{font-size:15px}}
+
+/* היום בתפילה – תוספות לימים מיוחדים */
+.day-add{margin:24px 0 4px;padding:16px 20px;border-inline-start:4px solid var(--navy);background:#faf5f6}
+.day-add-h{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.day-add li{font-size:17px;line-height:1.5;color:var(--ink);padding:3px 0}
+.day-add li b{color:var(--navy);margin-inline-end:4px}
+.zm-sec .day-add{margin:0 0 20px}
+html.a11y-contrast .day-add{background:#fff;border-color:#000}
+.stats .day-add ul{display:block}
+.stats .day-add b{display:inline;font-size:inherit;line-height:inherit}
+.day-add span{display:inline;font-size:inherit;margin:0}

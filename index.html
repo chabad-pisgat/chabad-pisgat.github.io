@@ -41,6 +41,7 @@ layout: default
 <li class="rv">{% if ks_fixed %}<b>{{ ks | escape }}</b>{% else %}<b data-z="kabbalat">{% if nsh.tzeit %}{{ nsh.tzeit | escape }}{% else %}–{% endif %}</b>{% endif %}<span>קבלת שבת<br><small>{% if ks_fixed %}ערב שבת{% else %}בצאת הכוכבים{% endif %}</small></span></li>
 <li class="rv"><b data-z="havdalah">{% if nsh.havdalah %}{{ nsh.havdalah | escape }}{% else %}–{% endif %}</b><span>צאת שבת<br><small>ערבית במוצאי שבת</small></span></li>
 </ul>
+{% include day-additions.html %}
 {% include special-times.html days=7 %}
 {% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication | escape }}</p>{% endif %}
 <p class="stats-foot"><span>הזמנים מתעדכנים אוטומטית לפי השקיעה בפסגת זאב.</span> <span class="foot-links"><a class="lnk" href="{{ '/weekly/' | relative_url }}#zmanim">זמני היום</a> <a class="lnk" href="{{ '/weekly/' | relative_url }}">כל הזמנים והשיעורים</a></span></p>

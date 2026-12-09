@@ -11,7 +11,7 @@
   document.querySelectorAll('.event[data-date]').forEach(function (li) { if (li.getAttribute('data-date') < td) li.hidden = true; });
   var el = document.getElementById('today-mincha'), sh = document.getElementById('shabbat-note');
   var zs = document.querySelectorAll('[data-z]');
-  if (!el && !sh && !zs.length && !document.querySelector('[data-zm]')) return;
+  if (!el && !sh && !zs.length && !document.querySelector('[data-zm],[data-add]')) return;
   var LAT = 31.827, LNG = 35.245, rad = Math.PI / 180;
   var fmt = new Intl.DateTimeFormat('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: tz });
   function sunsetUTC(date) {
@@ -35,6 +35,14 @@
     var candles = sb && sb.candles ? sb.candles : addMin(sunsetUTC(fri), -40);
     var havdalah = sb && sb.havdalah, kabbalat = sb && sb.tzeit;
     var zm = day && day.z;
+    document.querySelectorAll('[data-add]').forEach(function (box) {
+      var add = (day && day.add) || [], any = false;
+      box.querySelectorAll('[data-k]').forEach(function (li) {
+        var on = add.indexOf(li.getAttribute('data-k')) >= 0; li.hidden = !on; any = any || on;
+      });
+      box.querySelectorAll('[data-omer]').forEach(function (o) { if (day && day.omer) o.textContent = day.omer; });
+      if (day) box.hidden = !any;
+    });
     document.querySelectorAll('[data-zm]').forEach(function (x) {
       var k = x.getAttribute('data-zm'), v = k === 'sunset' ? (day && day.sunset) : (zm && zm[k]);
       if (v) x.textContent = v;
