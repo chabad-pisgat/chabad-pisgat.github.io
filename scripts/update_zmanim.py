@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """מעדכן את _data/zmanim.json ל־13 החודשים הקרובים, מ־Hebcal (פסגת זאב, ירושלים; לוח ארץ ישראל):
-- לכל יום: שקיעה, מנחה (5 דק' לפני השקיעה), תאריך עברי, ומה מדליקים הערב בחנוכה.
-- לכל שבת: הדלקת נרות (40 דקות לפני השקיעה), צאת שבת, ופרשת השבוע.
+- לכל יום: שקיעה, מנחה (5 דק' לפני השקיעה), תאריך עברי, מה מדליקים הערב בחנוכה,
+  וזמני היום (z) לפי שיטת אדמו"ר הזקן: עלות השחר, הנץ, סוף זמן ק"ש ותפילה, חצות, מנחה גדולה, פלג המנחה וצאת הכוכבים.
+- לכל שבת: כניסת שבת (הדלקת נרות, 40 דקות לפני השקיעה), צאת הכוכבים בערב שבת (לקבלת שבת), צאת שבת, ופרשת השבוע.
 - רשימת החגים הקרובים (לבאנר "החג הקרוב" ולעמוד "לאורך השנה").
 וגם את _data/videos.json – השיעורים האחרונים מערוץ היוטיוב של הרב (פיד RSS ציבורי).
 מורץ פעם בשבוע ע"י .github/workflows/update-zmanim.yml. רק ספריית התקן של פייתון.
@@ -11,6 +12,17 @@ import xml.etree.ElementTree as ET
 
 LAT, LNG, TZ = 31.827, 35.245, 'Asia/Jerusalem'
 MINCHA_BEFORE_SUNSET = 5
+# זמני היום לפי שיטת אדמו"ר הזקן (בעל התניא), כנהוג בחב"ד – השדות של Hebcal. key באתר ← שדה ב־Hebcal, וטווח סביר (שעון ישראל, כולל קיץ)
+ZMANIM = [
+    ('alot', 'alosBaalHatanya', '03:00', '06:15'),
+    ('netz', 'sunrise', '04:30', '07:00'),
+    ('shema', 'sofZmanShmaBaalHatanya', '07:30', '10:00'),
+    ('tfila', 'sofZmanTfilaBaalHatanya', '08:30', '11:00'),
+    ('chatzot', 'chatzot', '11:15', '13:00'),
+    ('gedola', 'minchaGedolaBaalHatanya', '11:40', '13:40'),
+    ('plag', 'plagHaminchaBaalHatanya', '15:00', '19:00'),
+    ('tzeit', 'tzaisBaalHatanya', '16:30', '20:45'),
+]
 YOUTUBE_CHANNEL = 'UCXIqBIQPPT0_9ivWZYvW5nA'   # https://www.youtube.com/@Rabbi-Siman-Kalmian
 HERE = os.path.dirname(__file__)
 MAX_BYTES = 2_000_000
@@ -92,7 +104,9 @@ def zmanim(today):
     days, shabbat, items = {}, {}, []
     for y, m, start, end in month_ranges(today):
         z = get(f'https://www.hebcal.com/zmanim?cfg=json&latitude={LAT}&longitude={LNG}&tzid={TZ}&start={start}&end={end}')
-        sunsets = z.get('times', {}).get('sunset', {})
+        times = z.get('times', {})
+        check(isinstance(times, dict), 'bad times')
+        sunsets = times.get('sunset', {})
         check(isinstance(sunsets, dict) and len(sunsets) <= 31, 'bad sunset list')
         for d, iso in sunsets.items():
             check(isinstance(d, str) and DATE_RE.match(d), f'bad date key: {d!r}')
@@ -100,6 +114,16 @@ def zmanim(today):
             check(t.date().isoformat() == d, 'sunset date mismatch')
             days[d] = {'sunset': hm_dt(t, '16:00', '20:15'),
                        'mincha': hm_dt(t - datetime.timedelta(minutes=MINCHA_BEFORE_SUNSET), '15:50', '20:10')}
+            zm = {}
+            for key, field, lo, hi in ZMANIM:
+                v = times.get(field, {})
+                check(isinstance(v, dict) and d in v, f'missing {field} for {d}')
+                tv = parse_dt(v[d])
+                check(tv.date().isoformat() == d, f'{field} date mismatch')
+                zm[key] = hm_dt(tv, lo, hi)
+            check(zm['alot'] < zm['netz'] < zm['shema'] < zm['tfila'] < zm['chatzot'] < zm['gedola'] < zm['plag']
+                  < days[d]['sunset'] < zm['tzeit'], f'zmanim out of order for {d}')
+            days[d]['z'] = {k: v.lstrip('0') if v[0] == '0' else v for k, v in zm.items()}   # 5:06 ולא 05:06, כמו בשאר האתר
         c = get(f'https://www.hebcal.com/converter?cfg=json&start={start}&end={end}&g2h=1')
         hd = c.get('hdates', {})
         check(isinstance(hd, dict) and len(hd) <= 31, 'bad hdates list')
@@ -118,6 +142,8 @@ def zmanim(today):
             day = dt.date().isoformat()
             if it['category'] == 'candles' and dt.weekday() == 4:   # ערב שבת
                 shabbat.setdefault(day, {})['candles'] = hm_dt(dt, '15:30', '19:45')
+                if day in days and 'z' in days[day]:   # קבלת שבת בצאת הכוכבים של ערב שבת
+                    shabbat[day]['tzeit'] = days[day]['z']['tzeit']   # תמיד אחרי 16:30, בלי אפס מוביל
             elif it['category'] == 'havdalah' and dt.weekday() == 5:  # מוצאי שבת
                 fri = (dt.date() - datetime.timedelta(days=1)).isoformat()
                 shabbat.setdefault(fri, {})['havdalah'] = hm_dt(dt, '16:30', '21:00')
@@ -176,10 +202,10 @@ days, shabbat, items = zmanim(today)
 check(300 <= len(days) <= 410, f'unexpected number of days: {len(days)}')
 check(40 <= len(shabbat) <= 60, f'unexpected number of shabbatot: {len(shabbat)}')
 for d, v in days.items():
-    check('sunset' in v and 'mincha' in v, f'missing sunset for {d}')
+    check('sunset' in v and 'mincha' in v and 'z' in v, f'missing sunset/zmanim for {d}')
 write('zmanim.json', {
     'updated': today.isoformat(),
-    'source': 'Hebcal.com – פסגת זאב, ירושלים (מנחה: 5 דקות לפני השקיעה; הדלקת נרות: 40 דקות לפני השקיעה)',
+    'source': 'Hebcal.com – פסגת זאב, ירושלים (מנחה: 5 דקות לפני השקיעה; הדלקת נרות: 40 דקות לפני השקיעה; זמני היום לפי שיטת אדמו״ר הזקן)',
     'days': dict(sorted(days.items())), 'shabbat': dict(sorted(shabbat.items())), 'holidays': holidays(items)})
 print(len(days), 'days,', len(shabbat), 'shabbatot')
 try:

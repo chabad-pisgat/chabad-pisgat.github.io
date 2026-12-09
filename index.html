@@ -36,11 +36,14 @@ layout: default
 <li class="rv"><b data-z="mincha">{% if zd %}{{ zd.mincha | escape }}{% else %}–{% endif %}</b><span>מנחה וערבית<br><small>היום</small></span></li>
 <li class="rv"><b data-z="shacharit-shabbat" data-winter="{{ sp[0].time | escape }}" data-summer="{{ sp[1].time | escape }}">{{ shs.time | escape }}</b><span>שחרית שבת<br><small data-z="mevarchim" data-winter="{{ sp[0].note | escape }}" data-summer="{{ sp[1].note | escape }}">{{ shs.note | escape }}</small></span></li>
 {%- assign nsh = nil -%}{%- for x in site.data.zmanim.shabbat -%}{% if x[0] >= td and nsh == nil %}{% assign nsh = x[1] %}{% endif %}{%- endfor -%}
-<li class="rv"><b data-z="mincha-shabbat">{% if nsh %}{{ nsh.candles | escape }}{% else %}–{% endif %}</b><span>מנחה בשבת<br><small data-z="havdalah-note">{% if nsh.havdalah %}ערבית במוצאי שבת: {{ nsh.havdalah | escape }}{% else %}ערבית בצאת השבת{% endif %}</small></span></li>
+{%- assign ks = s.kabbalat_shabbat | strip -%}{%- assign ks_fixed = false -%}{%- if ks.size >= 4 and ks.size <= 5 and ks contains ":" -%}{%- assign ks_fixed = true -%}{%- endif %}
+<li class="rv"><b data-z="candles">{% if nsh.candles %}{{ nsh.candles | escape }}{% else %}–{% endif %}</b><span>כניסת שבת<br><small>הדלקת נרות ומנחה</small></span></li>
+<li class="rv">{% if ks_fixed %}<b>{{ ks | escape }}</b>{% else %}<b data-z="kabbalat">{% if nsh.tzeit %}{{ nsh.tzeit | escape }}{% else %}–{% endif %}</b>{% endif %}<span>קבלת שבת<br><small>{% if ks_fixed %}ערב שבת{% else %}בצאת הכוכבים{% endif %}</small></span></li>
+<li class="rv"><b data-z="havdalah">{% if nsh.havdalah %}{{ nsh.havdalah | escape }}{% else %}–{% endif %}</b><span>צאת שבת<br><small>ערבית במוצאי שבת</small></span></li>
 </ul>
 {% include special-times.html days=7 %}
 {% if s.kiddush_dedication != "" and s.kiddush_dedication %}<p class="dedic">{{ s.kiddush_dedication | escape }}</p>{% endif %}
-<p class="stats-foot"><span>הזמנים מתעדכנים אוטומטית כל יום לפי השקיעה בפסגת זאב.</span> <a class="lnk" href="{{ '/weekly/' | relative_url }}">כל הזמנים והשיעורים</a></p>
+<p class="stats-foot"><span>הזמנים מתעדכנים אוטומטית לפי השקיעה בפסגת זאב.</span> <span class="foot-links"><a class="lnk" href="{{ '/weekly/' | relative_url }}#zmanim">זמני היום</a> <a class="lnk" href="{{ '/weekly/' | relative_url }}">כל הזמנים והשיעורים</a></span></p>
 </div>
 </div>
 </section>

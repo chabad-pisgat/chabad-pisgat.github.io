@@ -117,7 +117,7 @@ content:
           - { name: name, label: תפילה, type: string }
           - { name: time, label: שעה, type: string }
           - { name: note, label: הערה (למשל שבת מברכים), type: string }
-      - { name: kabbalat_shabbat, label: קבלת שבת השבוע, type: string, description: "השעה של השבוע (למשל 16:20). ריק = יוצג \"מתעדכן כל שבוע\"" }
+      - { name: kabbalat_shabbat, label: קבלת שבת, type: string, description: "ברירת המחדל: \"בצאת הכוכבים\" – האתר מציג לבד את השעה של כל שבוע. רק אם השבוע יש שעה אחרת, כתבו אותה (למשל 16:20) ואחרי השבת החזירו ל\"בצאת הכוכבים\"", pattern: { regex: '^$|^בצאת הכוכבים$|^([01]?\d|2[0-3]):[0-5]\d$', message: 'כתבו "בצאת הכוכבים" או שעה בצורה 16:20' } }
       - { name: years, label: כמה שנים בית חב"ד פועל בשכונה, type: string }
       - name: gabbaim
         label: גבאי בית הכנסת

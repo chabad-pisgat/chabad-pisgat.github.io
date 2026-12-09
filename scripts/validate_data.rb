@@ -68,6 +68,8 @@ err.call('site.email', 'מייל לא תקין') unless e.empty? || e =~ /\A[^@\
 %w[rabbi_phone rebbetzin_phone donate_bit].each { |k| err.call("site.#{k}", 'טלפון לא תקין') unless s[k].to_s.empty? || s[k].to_s =~ PHONE }
 Array(s['gabbaim']).each_with_index { |g, i| ph = g['phone'].to_s; err.call("site.gabbaim[#{i}].phone", 'טלפון לא תקין') unless ph.empty? || ph =~ PHONE }
 %w[google_site_verification bing_site_verification].each { |k| err.call("site.#{k}", 'קוד לא תקין') unless s[k].to_s =~ /\A[A-Za-z0-9_-]{0,100}\z/ }
+ks = s['kabbalat_shabbat'].to_s.strip
+err.call('site.kabbalat_shabbat', 'כתבו "בצאת הכוכבים" או שעה בצורה 16:20') unless ks.empty? || ks == 'בצאת הכוכבים' || ks =~ HM
 %w[none illustration auto menorah3d].tap { |ok| err.call('site.hero_style', 'ערך לא מוכר') unless s['hero_style'].nil? || ok.include?(s['hero_style']) }
 
 img_ok = lambda do |where, v|
@@ -134,7 +136,10 @@ begin
   z.fetch('days').each do |d, v|
     err.call("zmanim.days.#{d}", 'תאריך לא תקין') unless d =~ /\A\d{4}-\d{2}-\d{2}\z/
     v.each do |k, t|
-      ok = %w[sunset mincha].include?(k) ? t =~ HM : (%w[hebrew candles_tonight].include?(k) && t =~ /\A[\u0590-\u05FF0-9 '"״׳:()\-–,.]{1,60}\z/)
+      ok = if %w[sunset mincha].include?(k) then t =~ HM
+           elsif k == 'z' then t.is_a?(Hash) && t.keys.sort == %w[alot chatzot gedola netz plag shema tfila tzeit] && t.values.all? { |x| x.to_s =~ HM }
+           else %w[hebrew candles_tonight].include?(k) && t =~ /\A[\u0590-\u05FF0-9 '"״׳:()\-–,.]{1,60}\z/
+           end
       err.call("zmanim.days.#{d}.#{k}", 'ערך לא תקין') unless ok
     end
   end
@@ -142,7 +147,7 @@ begin
   z.fetch('shabbat').each do |d, v|
     err.call("zmanim.shabbat.#{d}", 'תאריך לא תקין') unless d =~ /\A\d{4}-\d{2}-\d{2}\z/
     v.each do |k, t|
-      ok = %w[candles havdalah].include?(k) ? t =~ HM : (k == 'parasha' && t =~ heb)
+      ok = %w[candles havdalah tzeit].include?(k) ? t =~ HM : (k == 'parasha' && t =~ heb)
       err.call("zmanim.shabbat.#{d}.#{k}", 'ערך לא תקין') unless ok
     end
   end
