@@ -52,6 +52,17 @@ url_rules = {
   'chametz_link' => %r{\Ahttps://[^\s"<>]+\z}
 }
 url_rules.each { |k, re| v = s[k].to_s; err.call("site.#{k}", "קישור לא תקין: #{v}") unless v.empty? || v =~ re }
+# קישור התרומה: רק לחברות סליקה/תרומה מוכרות (הדומיין עצמו או תת־דומיין שלו).
+# מוסיפים כאן דומיין רק אחרי שבדקתם מול חברת הסליקה שזו הכתובת הרשמית שלה.
+DONATE_HOSTS = %w[jgive.com charidy.com paypal.com paypal.me matara.pro cardcom.solutions tranzila.com chabad.org.il].freeze
+dv = s['donate_link'].to_s
+unless dv.empty?
+  host = dv[%r{\Ahttps://([^/?#:@\s]+)(?=[/?#]|\z)}, 1].to_s.downcase
+  err.call('site.donate_link', "הדומיין #{host.empty? ? '(לא זוהה)' : host} לא ברשימת הדומיינים המוכרים לתרומה (scripts/validate_data.rb, DONATE_HOSTS)") unless DONATE_HOSTS.any? { |d| host == d || host.end_with?(".#{d}") }
+end
+# פרטי בנק: ספרות בלבד (סניף 3 ספרות, חשבון עד 13 ספרות, מותר מקף)
+err.call('site.donate_bank_branch', 'סניף: 3 ספרות') unless s['donate_bank_branch'].to_s.empty? || s['donate_bank_branch'].to_s =~ /\A\d{3}\z/
+err.call('site.donate_bank_account', 'מספר חשבון: ספרות בלבד') unless s['donate_bank_account'].to_s.empty? || s['donate_bank_account'].to_s =~ /\A\d[\d-]{2,15}\z/
 e = s['email'].to_s
 err.call('site.email', 'מייל לא תקין') unless e.empty? || e =~ /\A[^@\s:\/<>"]+@[^@\s:\/<>"]+\.[a-zA-Z]{2,}\z/
 %w[rabbi_phone rebbetzin_phone donate_bit].each { |k| err.call("site.#{k}", 'טלפון לא תקין') unless s[k].to_s.empty? || s[k].to_s =~ PHONE }
