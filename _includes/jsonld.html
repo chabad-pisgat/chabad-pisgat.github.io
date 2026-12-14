@@ -38,8 +38,22 @@
 {%- if d >= today -%}
 {%- assign m = e.date | date: "%m" | plus: 0 -%}
 {%- if m >= 4 and m <= 10 %}{% assign off = "+03:00" %}{% else %}{% assign off = "+02:00" %}{% endif -%}
-{%- if e.start_time != "" and e.start_time %}{% assign sd = d | append: "T" | append: e.start_time | append: ":00" | append: off %}{% else %}{% assign sd = d %}{% endif -%}
-{%- if e.end_time != "" and e.end_time %}{% assign ed = d | append: "T" | append: e.end_time | append: ":00" | append: off %}{% else %}{% assign ed = "" %}{% endif %}
+{%- comment %}שעות בפורמט ISO: 9:00 → 09:00{% endcomment -%}
+{%- capture st %}{% if e.start_time != "" and e.start_time %}{{ e.start_time | prepend: "0" | slice: -5, 5 }}{% endif %}{% endcapture -%}
+{%- capture et %}{% if e.end_time != "" and e.end_time %}{{ e.end_time | prepend: "0" | slice: -5, 5 }}{% endif %}{% endcapture -%}
+{%- if st != "" %}{% assign sd = d | append: "T" | append: st | append: ":00" | append: off %}{% else %}{% assign sd = d %}{% endif -%}
+{%- comment %}שעת סיום: אם לא הוזנה – שעתיים אחרי ההתחלה (כמו בכפתור "יומן גוגל"); אירוע בלי שעה = כל היום{% endcomment -%}
+{%- if et != "" -%}
+{%- assign ed = d | append: "T" | append: et | append: ":00" | append: off -%}
+{%- elsif st != "" -%}
+{%- assign _sp = st | split: ":" -%}{%- assign eh = _sp.first | plus: 2 -%}{%- if eh > 23 %}{% assign eh = 23 %}{% endif -%}
+{%- capture ehs %}{{ eh | prepend: "0" | slice: -2, 2 }}{% endcapture -%}
+{%- assign ed = d | append: "T" | append: ehs | append: ":" | append: _sp.last | append: ":00" | append: off -%}
+{%- else -%}{%- assign ed = d -%}{%- endif -%}
+{%- comment %}מחיר: מספר ראשון בשדה "מחיר" (למשל "30 ₪ לילד" → 30){% endcomment -%}
+{%- assign pr = "" -%}{%- if e.free %}{% assign pr = "0" %}{% elsif e.price != "" and e.price %}{% assign _pw = e.price | replace: "₪", " " | replace: 'ש"ח', " " | split: " " %}{% for _w in _pw %}{% assign _n = _w | plus: 0 %}{% if _n > 0 %}{% assign pr = _n | append: "" %}{% break %}{% endif %}{% endfor %}{% endif -%}
+{%- capture img1 %}{{ base }}/assets/images/hero-map-1280.webp{% endcapture -%}
+{%- capture img2 %}{{ base }}{{ s.logo | default: "/assets/images/logo.webp" }}{% endcapture %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +61,8 @@
   "name": {{ e.title | append: " – " | append: s.name | jsonify | replace: "<", "\u003c" }},
   "description": {{ e.description | default: e.title | jsonify | replace: "<", "\u003c" }},
   "startDate": {{ sd | jsonify | replace: "<", "\u003c" }},
-  {%- if ed != "" %}"endDate": {{ ed | jsonify | replace: "<", "\u003c" }},{% endif %}
+  "endDate": {{ ed | jsonify | replace: "<", "\u003c" }},
+  "image": [{{ img1 | jsonify | replace: "<", "\u003c" }}, {{ img2 | jsonify | replace: "<", "\u003c" }}],
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "inLanguage": "he",
@@ -58,6 +73,19 @@
     "name": {{ e.place | default: s.name | jsonify | replace: "<", "\u003c" }},
     "address": {{ s.street | append: ", " | append: s.area | append: ", " | append: s.city | jsonify | replace: "<", "\u003c" }}
   },
+  {%- if pr != "" %}
+  "offers": {
+    "@type": "Offer",
+    "price": {{ pr | jsonify }},
+    "priceCurrency": "ILS",
+    "availability": "https://schema.org/InStock",
+    "url": {{ base | append: "/events/" | jsonify | replace: "<", "\u003c" }}
+  },{% endif %}
+  {%- if e.performer != "" and e.performer %}
+  "performer": {"@type": "PerformingGroup", "name": {{ e.performer | jsonify | replace: "<", "\u003c" }}},
+  {%- else %}
+  "performer": {"@type": "Organization", "name": {{ s.name | jsonify | replace: "<", "\u003c" }}},
+  {%- endif %}
   "organizer": {"@id": {{ base | append: "/#place" | jsonify | replace: "<", "\u003c" }}}
 }
 </script>

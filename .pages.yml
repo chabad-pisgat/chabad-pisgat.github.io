@@ -49,6 +49,10 @@ content:
       - name: place
         label: מקום (אם לא בבית חב"ד)
         type: string
+      - name: performer
+        label: מי מופיע או מעביר (לא חובה)
+        description: לדוגמה שם התיאטרון, הלהקה או המרצה. ריק = בית חב"ד. עוזר לגוגל להציג את האירוע בחיפוש
+        type: string
       - name: register_whatsapp
         label: הרשמה בוואטסאפ
         description: מוסיף כפתור "הרשמה בוואטסאפ" עם הודעה מוכנה לרב
